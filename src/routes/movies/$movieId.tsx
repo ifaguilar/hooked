@@ -25,13 +25,25 @@ import {
   MediaDetailsTrailers,
   MediaDetailsTrailersSkeleton,
 } from "@/features/media/components/media-details-trailers";
+import { mediaPageHeadData } from "@/features/media/utils/page-head-data";
 import { movieQueries } from "@/features/movies/api/queries";
+import { pageHead } from "@/lib/seo/page-head";
+import { parseTMDBIdParam } from "@/lib/tmdb/utils/parse-tmdb-id-param";
 
 export const Route = createFileRoute("/movies/$movieId")({
-  component: MovieDetailsPage,
-  loader: ({ context, params }) => {
-    context.queryClient.prefetchQuery(movieQueries.details(params.movieId));
+  params: {
+    parse: (params) => ({ movieId: parseTMDBIdParam(params.movieId) }),
+    stringify: (params) => ({ movieId: String(params.movieId) }),
   },
+  component: MovieDetailsPage,
+  loader: async ({ context, params }) => {
+    const media = await context.queryClient.ensureQueryData(
+      movieQueries.details(params.movieId),
+    );
+
+    return mediaPageHeadData(media.title, media.release_date, media);
+  },
+  head: ({ loaderData }) => pageHead(loaderData),
 });
 
 function MovieDetailsPage() {
@@ -70,12 +82,12 @@ function MovieDetailsPage() {
   );
 }
 
-function MovieDetailsHero({ movieId }: { movieId: string }) {
+function MovieDetailsHero({ movieId }: { movieId: number }) {
   const { data: movie } = useSuspenseQuery(movieQueries.details(movieId));
   return <MediaDetailsHero type="movie" media={movie} />;
 }
 
-function MovieDetailsSections({ movieId }: { movieId: string }) {
+function MovieDetailsSections({ movieId }: { movieId: number }) {
   const { data: movie } = useSuspenseQuery(movieQueries.details(movieId));
 
   return (

@@ -10,72 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TvShowsTopRatedRouteImport } from './routes/tv-shows/top-rated'
-import { Route as TvShowsPopularRouteImport } from './routes/tv-shows/popular'
-import { Route as TvShowsOnTheAirRouteImport } from './routes/tv-shows/on-the-air'
-import { Route as TvShowsAiringTodayRouteImport } from './routes/tv-shows/airing-today'
-import { Route as TvShowsTvShowIdRouteImport } from './routes/tv-shows/$tvShowId'
-import { Route as PeoplePopularRouteImport } from './routes/people/popular'
-import { Route as PeoplePersonIdRouteImport } from './routes/people/$personId'
-import { Route as MoviesUpcomingRouteImport } from './routes/movies/upcoming'
-import { Route as MoviesTopRatedRouteImport } from './routes/movies/top-rated'
-import { Route as MoviesPopularRouteImport } from './routes/movies/popular'
-import { Route as MoviesNowPlayingRouteImport } from './routes/movies/now-playing'
 import { Route as MoviesMovieIdRouteImport } from './routes/movies/$movieId'
+import { Route as MoviesNowPlayingRouteImport } from './routes/movies/now-playing'
+import { Route as MoviesPopularRouteImport } from './routes/movies/popular'
+import { Route as MoviesTopRatedRouteImport } from './routes/movies/top-rated'
+import { Route as MoviesUpcomingRouteImport } from './routes/movies/upcoming'
+import { Route as PeoplePersonIdRouteImport } from './routes/people/$personId'
+import { Route as PeoplePopularRouteImport } from './routes/people/popular'
+import { Route as TvShowsTvShowIdRouteImport } from './routes/tv-shows/$tvShowId'
+import { Route as TvShowsAiringTodayRouteImport } from './routes/tv-shows/airing-today'
+import { Route as TvShowsOnTheAirRouteImport } from './routes/tv-shows/on-the-air'
+import { Route as TvShowsPopularRouteImport } from './routes/tv-shows/popular'
+import { Route as TvShowsTopRatedRouteImport } from './routes/tv-shows/top-rated'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TvShowsTopRatedRoute = TvShowsTopRatedRouteImport.update({
-  id: '/tv-shows/top-rated',
-  path: '/tv-shows/top-rated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TvShowsPopularRoute = TvShowsPopularRouteImport.update({
-  id: '/tv-shows/popular',
-  path: '/tv-shows/popular',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TvShowsOnTheAirRoute = TvShowsOnTheAirRouteImport.update({
-  id: '/tv-shows/on-the-air',
-  path: '/tv-shows/on-the-air',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TvShowsAiringTodayRoute = TvShowsAiringTodayRouteImport.update({
-  id: '/tv-shows/airing-today',
-  path: '/tv-shows/airing-today',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TvShowsTvShowIdRoute = TvShowsTvShowIdRouteImport.update({
-  id: '/tv-shows/$tvShowId',
-  path: '/tv-shows/$tvShowId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PeoplePopularRoute = PeoplePopularRouteImport.update({
-  id: '/people/popular',
-  path: '/people/popular',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PeoplePersonIdRoute = PeoplePersonIdRouteImport.update({
-  id: '/people/$personId',
-  path: '/people/$personId',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MoviesUpcomingRoute = MoviesUpcomingRouteImport.update({
-  id: '/movies/upcoming',
-  path: '/movies/upcoming',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MoviesTopRatedRoute = MoviesTopRatedRouteImport.update({
-  id: '/movies/top-rated',
-  path: '/movies/top-rated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MoviesPopularRoute = MoviesPopularRouteImport.update({
-  id: '/movies/popular',
-  path: '/movies/popular',
+const MoviesMovieIdRoute = MoviesMovieIdRouteImport.update({
+  id: '/movies/$movieId',
+  path: '/movies/$movieId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MoviesNowPlayingRoute = MoviesNowPlayingRouteImport.update({
@@ -83,9 +38,54 @@ const MoviesNowPlayingRoute = MoviesNowPlayingRouteImport.update({
   path: '/movies/now-playing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MoviesMovieIdRoute = MoviesMovieIdRouteImport.update({
-  id: '/movies/$movieId',
-  path: '/movies/$movieId',
+const MoviesPopularRoute = MoviesPopularRouteImport.update({
+  id: '/movies/popular',
+  path: '/movies/popular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoviesTopRatedRoute = MoviesTopRatedRouteImport.update({
+  id: '/movies/top-rated',
+  path: '/movies/top-rated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoviesUpcomingRoute = MoviesUpcomingRouteImport.update({
+  id: '/movies/upcoming',
+  path: '/movies/upcoming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PeoplePersonIdRoute = PeoplePersonIdRouteImport.update({
+  id: '/people/$personId',
+  path: '/people/$personId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PeoplePopularRoute = PeoplePopularRouteImport.update({
+  id: '/people/popular',
+  path: '/people/popular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsTvShowIdRoute = TvShowsTvShowIdRouteImport.update({
+  id: '/tv-shows/$tvShowId',
+  path: '/tv-shows/$tvShowId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsAiringTodayRoute = TvShowsAiringTodayRouteImport.update({
+  id: '/tv-shows/airing-today',
+  path: '/tv-shows/airing-today',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsOnTheAirRoute = TvShowsOnTheAirRouteImport.update({
+  id: '/tv-shows/on-the-air',
+  path: '/tv-shows/on-the-air',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsPopularRoute = TvShowsPopularRouteImport.update({
+  id: '/tv-shows/popular',
+  path: '/tv-shows/popular',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TvShowsTopRatedRoute = TvShowsTopRatedRouteImport.update({
+  id: '/tv-shows/top-rated',
+  path: '/tv-shows/top-rated',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -208,74 +208,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tv-shows/top-rated': {
-      id: '/tv-shows/top-rated'
-      path: '/tv-shows/top-rated'
-      fullPath: '/tv-shows/top-rated'
-      preLoaderRoute: typeof TvShowsTopRatedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tv-shows/popular': {
-      id: '/tv-shows/popular'
-      path: '/tv-shows/popular'
-      fullPath: '/tv-shows/popular'
-      preLoaderRoute: typeof TvShowsPopularRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tv-shows/on-the-air': {
-      id: '/tv-shows/on-the-air'
-      path: '/tv-shows/on-the-air'
-      fullPath: '/tv-shows/on-the-air'
-      preLoaderRoute: typeof TvShowsOnTheAirRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tv-shows/airing-today': {
-      id: '/tv-shows/airing-today'
-      path: '/tv-shows/airing-today'
-      fullPath: '/tv-shows/airing-today'
-      preLoaderRoute: typeof TvShowsAiringTodayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tv-shows/$tvShowId': {
-      id: '/tv-shows/$tvShowId'
-      path: '/tv-shows/$tvShowId'
-      fullPath: '/tv-shows/$tvShowId'
-      preLoaderRoute: typeof TvShowsTvShowIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/people/popular': {
-      id: '/people/popular'
-      path: '/people/popular'
-      fullPath: '/people/popular'
-      preLoaderRoute: typeof PeoplePopularRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/people/$personId': {
-      id: '/people/$personId'
-      path: '/people/$personId'
-      fullPath: '/people/$personId'
-      preLoaderRoute: typeof PeoplePersonIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/movies/upcoming': {
-      id: '/movies/upcoming'
-      path: '/movies/upcoming'
-      fullPath: '/movies/upcoming'
-      preLoaderRoute: typeof MoviesUpcomingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/movies/top-rated': {
-      id: '/movies/top-rated'
-      path: '/movies/top-rated'
-      fullPath: '/movies/top-rated'
-      preLoaderRoute: typeof MoviesTopRatedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/movies/popular': {
-      id: '/movies/popular'
-      path: '/movies/popular'
-      fullPath: '/movies/popular'
-      preLoaderRoute: typeof MoviesPopularRouteImport
+    '/movies/$movieId': {
+      id: '/movies/$movieId'
+      path: '/movies/$movieId'
+      fullPath: '/movies/$movieId'
+      preLoaderRoute: typeof MoviesMovieIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/movies/now-playing': {
@@ -285,11 +222,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MoviesNowPlayingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/movies/$movieId': {
-      id: '/movies/$movieId'
-      path: '/movies/$movieId'
-      fullPath: '/movies/$movieId'
-      preLoaderRoute: typeof MoviesMovieIdRouteImport
+    '/movies/popular': {
+      id: '/movies/popular'
+      path: '/movies/popular'
+      fullPath: '/movies/popular'
+      preLoaderRoute: typeof MoviesPopularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movies/top-rated': {
+      id: '/movies/top-rated'
+      path: '/movies/top-rated'
+      fullPath: '/movies/top-rated'
+      preLoaderRoute: typeof MoviesTopRatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movies/upcoming': {
+      id: '/movies/upcoming'
+      path: '/movies/upcoming'
+      fullPath: '/movies/upcoming'
+      preLoaderRoute: typeof MoviesUpcomingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/people/$personId': {
+      id: '/people/$personId'
+      path: '/people/$personId'
+      fullPath: '/people/$personId'
+      preLoaderRoute: typeof PeoplePersonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/people/popular': {
+      id: '/people/popular'
+      path: '/people/popular'
+      fullPath: '/people/popular'
+      preLoaderRoute: typeof PeoplePopularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows/$tvShowId': {
+      id: '/tv-shows/$tvShowId'
+      path: '/tv-shows/$tvShowId'
+      fullPath: '/tv-shows/$tvShowId'
+      preLoaderRoute: typeof TvShowsTvShowIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows/airing-today': {
+      id: '/tv-shows/airing-today'
+      path: '/tv-shows/airing-today'
+      fullPath: '/tv-shows/airing-today'
+      preLoaderRoute: typeof TvShowsAiringTodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows/on-the-air': {
+      id: '/tv-shows/on-the-air'
+      path: '/tv-shows/on-the-air'
+      fullPath: '/tv-shows/on-the-air'
+      preLoaderRoute: typeof TvShowsOnTheAirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows/popular': {
+      id: '/tv-shows/popular'
+      path: '/tv-shows/popular'
+      fullPath: '/tv-shows/popular'
+      preLoaderRoute: typeof TvShowsPopularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tv-shows/top-rated': {
+      id: '/tv-shows/top-rated'
+      path: '/tv-shows/top-rated'
+      fullPath: '/tv-shows/top-rated'
+      preLoaderRoute: typeof TvShowsTopRatedRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -315,10 +315,11 @@ export const routeTree = rootRouteImport
   ._addFileTypes<FileRouteTypes>()
 
 import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
+import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
   interface Register {
     ssr: true
     router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
   }
 }

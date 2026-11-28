@@ -25,13 +25,25 @@ import {
   MediaDetailsTrailers,
   MediaDetailsTrailersSkeleton,
 } from "@/features/media/components/media-details-trailers";
+import { mediaPageHeadData } from "@/features/media/utils/page-head-data";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
+import { pageHead } from "@/lib/seo/page-head";
+import { parseTMDBIdParam } from "@/lib/tmdb/utils/parse-tmdb-id-param";
 
 export const Route = createFileRoute("/tv-shows/$tvShowId")({
-  component: TvShowDetailsPage,
-  loader: ({ context, params }) => {
-    context.queryClient.prefetchQuery(tvShowQueries.details(params.tvShowId));
+  params: {
+    parse: (params) => ({ tvShowId: parseTMDBIdParam(params.tvShowId) }),
+    stringify: (params) => ({ tvShowId: String(params.tvShowId) }),
   },
+  component: TvShowDetailsPage,
+  loader: async ({ context, params }) => {
+    const media = await context.queryClient.ensureQueryData(
+      tvShowQueries.details(params.tvShowId),
+    );
+
+    return mediaPageHeadData(media.name, media.first_air_date, media);
+  },
+  head: ({ loaderData }) => pageHead(loaderData),
 });
 
 function TvShowDetailsPage() {
@@ -70,12 +82,12 @@ function TvShowDetailsPage() {
   );
 }
 
-function TvShowDetailsHero({ tvShowId }: { tvShowId: string }) {
+function TvShowDetailsHero({ tvShowId }: { tvShowId: number }) {
   const { data: tvShow } = useSuspenseQuery(tvShowQueries.details(tvShowId));
   return <MediaDetailsHero type="tv" media={tvShow} />;
 }
 
-function TvShowDetailsSections({ tvShowId }: { tvShowId: string }) {
+function TvShowDetailsSections({ tvShowId }: { tvShowId: number }) {
   const { data: tvShow } = useSuspenseQuery(tvShowQueries.details(tvShowId));
 
   return (

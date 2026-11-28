@@ -9,17 +9,22 @@ import { PageSection } from "@/components/layout/page-section";
 import { TypographyH2 } from "@/components/ui/typography";
 import { MediaCard } from "@/features/media/components/media-card";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
+import { redirectToCanonicalPage } from "@/lib/router/redirect-to-canonical-page";
+import { pageHead } from "@/lib/seo/page-head";
 import { TMDBListParamsSchema } from "@/lib/tmdb/utils/schemas";
 
 export const Route = createFileRoute("/tv-shows/airing-today")({
   component: AiringTodayTvShowsPage,
   validateSearch: TMDBListParamsSchema,
+  beforeLoad: ({ location, search }) =>
+    redirectToCanonicalPage(location, search.page),
   loaderDeps: ({ search }) => ({
     page: search.page,
   }),
-  loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(tvShowQueries.airingToday(deps));
+  loader: async ({ context, deps }) => {
+    await context.queryClient.ensureQueryData(tvShowQueries.airingToday(deps));
   },
+  head: () => pageHead({ title: "TV Shows Airing Today" }),
 });
 
 function AiringTodayTvShowsPage() {

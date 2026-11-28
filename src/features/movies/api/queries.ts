@@ -35,8 +35,7 @@ export const movieQueries = {
       queryFn: () => getUpcomingMovies({ data: params }),
     }),
 
-  /* TODO: change type? */
-  details: (movieId: string) =>
+  details: (movieId: number) =>
     queryOptions({
       queryKey: [...queryKeys.MOVIE_DETAILS, movieId],
       queryFn: () => getMovieDetails({ data: { movieId } }),

@@ -3,11 +3,11 @@ import { z } from "zod";
 
 import type { TMDBListResponse } from "@/lib/tmdb/types/api";
 import type { TvShow, TvShowDetails } from "@/lib/tmdb/types/model";
-import { TMDBListParamsSchema } from "@/lib/tmdb/utils/schemas";
+import { TMDBIdSchema, TMDBListInputSchema } from "@/lib/tmdb/utils/schemas";
 import { tmdbFetch } from "@/lib/tmdb/utils/tmdb-fetch";
 
 export const getPopularTvShows = createServerFn()
-  .validator(TMDBListParamsSchema)
+  .validator(TMDBListInputSchema)
   .handler(async ({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/popular", {
       params: data,
@@ -15,7 +15,7 @@ export const getPopularTvShows = createServerFn()
   });
 
 export const getAiringTodayTvShows = createServerFn()
-  .validator(TMDBListParamsSchema)
+  .validator(TMDBListInputSchema)
   .handler(async ({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/airing_today", {
       params: data,
@@ -23,7 +23,7 @@ export const getAiringTodayTvShows = createServerFn()
   });
 
 export const getOnTheAirTvShows = createServerFn()
-  .validator(TMDBListParamsSchema)
+  .validator(TMDBListInputSchema)
   .handler(async ({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/on_the_air", {
       params: data,
@@ -31,16 +31,15 @@ export const getOnTheAirTvShows = createServerFn()
   });
 
 export const getTopRatedTvShows = createServerFn()
-  .validator(TMDBListParamsSchema)
+  .validator(TMDBListInputSchema)
   .handler(async ({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/top_rated", {
       params: data,
     });
   });
 
-/* TODO: Check return type, zod schema and params */
 export const getTvShowDetails = createServerFn()
-  .validator(z.object({ tvShowId: z.string() }))
+  .validator(z.strictObject({ tvShowId: TMDBIdSchema }))
   .handler(async ({ data }) => {
     return tmdbFetch<TvShowDetails>(`/3/tv/${data.tvShowId}`, {
       params: { append_to_response: "credits,videos,similar" },

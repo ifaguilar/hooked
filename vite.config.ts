@@ -1,11 +1,11 @@
 import { fileURLToPath, URL } from "url";
 
-import netlify from "@netlify/vite-plugin-tanstack-start";
 import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
 const config = defineConfig({
@@ -20,13 +20,11 @@ const config = defineConfig({
   },
   plugins: [
     devtools(),
-    tanstackStart({ spa: { enabled: true } }),
+    tanstackStart(),
+    nitro(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
-    // The guard edge function rewrites pages to the built `_shell.html`, which
-    // doesn't exist in dev.
-    netlify({ dev: { edgeFunctions: { enabled: false } } }),
   ],
 });
 

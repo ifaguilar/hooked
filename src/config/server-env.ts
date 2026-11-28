@@ -3,7 +3,6 @@ import z from "zod";
 
 const getServerEnv = createServerOnlyFn(() => {
   const serverEnvSchema = z.object({
-    NODE_ENV: z.enum(["development", "production", "test"]),
     TMDB_API_BASE_URL: z.url(),
     TMDB_API_KEY: z.string(),
   });
