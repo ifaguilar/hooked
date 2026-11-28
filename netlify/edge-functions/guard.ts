@@ -39,7 +39,7 @@ export const config: Config = {
     "/*.svg",
   ],
   rateLimit: {
-    windowLimit: 100,
+    windowLimit: 60,
     windowSize: 60,
     aggregateBy: ["ip", "domain"],
   },
