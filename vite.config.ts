@@ -20,7 +20,7 @@ const config = defineConfig({
   },
   plugins: [
     devtools(),
-    tanstackStart({ spa: { enabled: true } }),
+    tanstackStart(),
     nitro(),
     react(),
     babel({ presets: [reactCompilerPreset()] }),

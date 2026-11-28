@@ -8,7 +8,10 @@ const ALLOWED_CRAWLERS =
 const BLOCKED_AGENTS =
   /bot|crawl|spider|scrape|slurp|headless|phantom|externalagent|python|curl|wget|go-http|java\/|okhttp|axios|node-fetch|undici|libwww|httpie|scanner|nuclei|nikto|zgrab|masscan|sqlmap/i;
 
-export default async (req: Request) => {
+// Netlify-only. Pages and data are served from the CDN cache; this turns away
+// self-identifying scrapers (some ignore robots.txt) and caps how fast one
+// client can walk uncached URLs.
+export default (req: Request) => {
   const userAgent = req.headers.get("user-agent")?.trim() ?? "";
 
   if (
@@ -18,20 +21,13 @@ export default async (req: Request) => {
     return new Response("Forbidden", { status: 403 });
   }
 
-  if (new URL(req.url).pathname.startsWith("/_serverFn/")) {
-    return;
-  }
-
-  // Every page is the same prerendered SPA shell served from the CDN, so page
-  // views never run the SSR function; only cached data requests do.
-  return new URL("/_shell.html", req.url);
+  return undefined;
 };
 
 export const config: Config = {
   path: "/*",
   excludedPath: [
     "/assets/*",
-    "/_shell.html",
     "/robots.txt",
     "/manifest.json",
     "/*.ico",

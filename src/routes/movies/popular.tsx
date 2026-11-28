@@ -9,17 +9,22 @@ import { PageSection } from "@/components/layout/page-section";
 import { TypographyH2 } from "@/components/ui/typography";
 import { MediaCard } from "@/features/media/components/media-card";
 import { movieQueries } from "@/features/movies/api/queries";
+import { redirectToCanonicalPage } from "@/lib/router/redirect-to-canonical-page";
+import { pageHead } from "@/lib/seo/page-head";
 import { TMDBListParamsSchema } from "@/lib/tmdb/utils/schemas";
 
 export const Route = createFileRoute("/movies/popular")({
   component: PopularMoviesPage,
   validateSearch: TMDBListParamsSchema,
+  beforeLoad: ({ location, search }) =>
+    redirectToCanonicalPage(location, search.page),
   loaderDeps: ({ search }) => ({
     page: search.page,
   }),
-  loader: ({ context, deps }) => {
-    void context.queryClient.prefetchQuery(movieQueries.popular(deps));
+  loader: async ({ context, deps }) => {
+    await context.queryClient.ensureQueryData(movieQueries.popular(deps));
   },
+  head: () => pageHead({ title: "Popular Movies" }),
 });
 
 function PopularMoviesPage() {
