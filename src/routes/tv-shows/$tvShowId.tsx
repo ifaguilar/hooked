@@ -35,7 +35,9 @@ export const Route = createFileRoute("/tv-shows/$tvShowId")({
   },
   component: TvShowDetailsPage,
   loader: ({ context, params }) => {
-    context.queryClient.prefetchQuery(tvShowQueries.details(params.tvShowId));
+    void context.queryClient.prefetchQuery(
+      tvShowQueries.details(params.tvShowId),
+    );
   },
 });
 

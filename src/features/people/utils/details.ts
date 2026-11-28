@@ -1,6 +1,6 @@
 import { linkOptions } from "@tanstack/react-router";
 
-import type { Person } from "@/lib/tmdb/types/images";
+import type { Person } from "@/lib/tmdb/types/model";
 
 export function getPersonDetails(person: Person) {
   const knownFor = person.known_for

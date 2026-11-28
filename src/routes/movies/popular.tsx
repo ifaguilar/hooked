@@ -18,7 +18,7 @@ export const Route = createFileRoute("/movies/popular")({
     page: search.page,
   }),
   loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(movieQueries.popular(deps));
+    void context.queryClient.prefetchQuery(movieQueries.popular(deps));
   },
 });
 

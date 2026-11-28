@@ -23,10 +23,10 @@ import { cn } from "@/utils/cn";
 export const Route = createFileRoute("/")({
   component: HomePage,
   loader: ({ context }) => {
-    context.queryClient.prefetchQuery(
+    void context.queryClient.prefetchQuery(
       movieQueries.popular({ page: FIRST_PAGE }),
     );
-    context.queryClient.prefetchQuery(
+    void context.queryClient.prefetchQuery(
       tvShowQueries.popular({ page: FIRST_PAGE }),
     );
 

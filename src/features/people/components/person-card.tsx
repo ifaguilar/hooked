@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getPersonDetails } from "@/features/people/utils/details";
-import type { Person } from "@/lib/tmdb/types/images";
+import type { Person } from "@/lib/tmdb/types/model";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 
 interface PersonCardProps {

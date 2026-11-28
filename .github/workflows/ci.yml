@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.task }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [format:check, lint, build]
+    env:
+      # Placeholders: the build and the SPA shell prerender never call TMDB.
+      NODE_ENV: production
+      TMDB_API_BASE_URL: https://api.themoviedb.org
+      TMDB_API_KEY: ci-placeholder
+      VITE_TMDB_IMAGE_BASE_URL: https://image.tmdb.org/t/p/
+      VITE_PORTFOLIO_URL: https://example.com
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ${{ matrix.task }}

@@ -4,15 +4,13 @@ import { setResponseHeader } from "@tanstack/react-start/server";
 import { serverEnv } from "@/config/server-env";
 import { DEFAULT_TMDB_PARAMS } from "@/lib/tmdb/utils/constants";
 
-export interface TMDBFetchOptions extends RequestInit {
+export interface TMDBFetchOptions {
   params?: Record<string, string | number | boolean>;
 }
 
 export const tmdbFetch = createServerOnlyFn(
-  async <T>(path: string, options: TMDBFetchOptions = {}): Promise<T> => {
+  async <T>(path: string, { params }: TMDBFetchOptions = {}): Promise<T> => {
     const url = new URL(`${serverEnv.TMDB_API_BASE_URL}${path}`);
-
-    const { params, ...requestOptions } = options;
 
     const mergedParams = {
       ...DEFAULT_TMDB_PARAMS,
@@ -26,11 +24,9 @@ export const tmdbFetch = createServerOnlyFn(
     });
 
     const response = await fetch(url, {
-      ...requestOptions,
       headers: {
         accept: "application/json",
         Authorization: `Bearer ${serverEnv.TMDB_API_KEY}`,
-        ...requestOptions.headers,
       },
     });
 

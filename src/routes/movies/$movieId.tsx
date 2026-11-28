@@ -35,7 +35,9 @@ export const Route = createFileRoute("/movies/$movieId")({
   },
   component: MovieDetailsPage,
   loader: ({ context, params }) => {
-    context.queryClient.prefetchQuery(movieQueries.details(params.movieId));
+    void context.queryClient.prefetchQuery(
+      movieQueries.details(params.movieId),
+    );
   },
 });
 

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/movies/top-rated")({
     page: search.page,
   }),
   loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(movieQueries.topRated(deps));
+    void context.queryClient.prefetchQuery(movieQueries.topRated(deps));
   },
 });
 

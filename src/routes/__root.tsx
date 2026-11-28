@@ -10,6 +10,7 @@ import {
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { RouterNotFound } from "@/components/router-states/router-not-found";
 import { THEME_SCRIPT } from "@/features/theme/utils/theme";
 import { devtoolsConfig } from "@/lib/tanstack-devtools/devtools-config";
 import { devtoolsPlugins } from "@/lib/tanstack-devtools/devtools-plugins";
@@ -70,6 +71,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ],
   }),
   shellComponent: RootComponent,
+  notFoundComponent: RouterNotFound,
 });
 
 function RootComponent() {
