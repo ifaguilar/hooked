@@ -1,44 +1,30 @@
-import useEmblaCarousel, {
-  type UseEmblaCarouselType,
-} from "embla-carousel-react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import {
   type ComponentProps,
   createContext,
-  type KeyboardEvent,
   useCallback,
   useContext,
-  useEffect,
+  useState,
   useSyncExternalStore,
 } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 
-export type CarouselApi = UseEmblaCarouselType[1];
-export type UseCarouselParameters = Parameters<typeof useEmblaCarousel>;
-export type CarouselOptions = UseCarouselParameters[0];
-export type CarouselPlugin = UseCarouselParameters[1];
+// Sub-pixel scroll offsets still count as "at the edge".
+const EDGE_TOLERANCE_PX = 1;
 
-export type CarouselProps = {
-  opts?: CarouselOptions;
-  plugins?: CarouselPlugin;
-  orientation?: "horizontal" | "vertical";
-  setApi?: (api: CarouselApi) => void;
-};
-
-export type CarouselContextProps = {
-  carouselRef: ReturnType<typeof useEmblaCarousel>[0];
-  api: ReturnType<typeof useEmblaCarousel>[1];
+type CarouselContextValue = {
+  setViewport: (element: HTMLDivElement | null) => void;
   scrollPrev: () => void;
   scrollNext: () => void;
   canScrollPrev: boolean;
   canScrollNext: boolean;
-} & CarouselProps;
+};
 
-export const CarouselContext = createContext<CarouselContextProps | null>(null);
+const CarouselContext = createContext<CarouselContextValue | null>(null);
 
-export function useCarousel() {
+function useCarousel() {
   const context = useContext(CarouselContext);
 
   if (!context) {
@@ -48,81 +34,58 @@ export function useCarousel() {
   return context;
 }
 
+// A native scroll-snap row: swipe, trackpad, keyboard and the scrollbar all
+// work without JavaScript; the buttons scroll one view at a time.
 export function Carousel({
-  orientation = "horizontal",
-  opts,
-  setApi,
-  plugins,
   className,
   children,
   ...props
-}: ComponentProps<"div"> & CarouselProps) {
-  const [carouselRef, api] = useEmblaCarousel(
-    {
-      ...opts,
-      axis: orientation === "horizontal" ? "x" : "y",
-    },
-    plugins,
-  );
+}: ComponentProps<"div">) {
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
+
   const subscribe = useCallback(
     (onChange: () => void) => {
-      if (!api) return () => {};
+      if (!viewport) return () => {};
 
-      api.on("select", onChange).on("reInit", onChange);
+      const resizeObserver = new ResizeObserver(onChange);
+      viewport.addEventListener("scroll", onChange, { passive: true });
+      resizeObserver.observe(viewport);
 
       return () => {
-        api.off("select", onChange).off("reInit", onChange);
+        viewport.removeEventListener("scroll", onChange);
+        resizeObserver.disconnect();
       };
     },
-    [api],
+    [viewport],
   );
 
   const canScrollPrev = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollPrev() ?? false,
+    () => (viewport?.scrollLeft ?? 0) > EDGE_TOLERANCE_PX,
     () => false,
   );
 
   const canScrollNext = useSyncExternalStore(
     subscribe,
-    () => api?.canScrollNext() ?? false,
+    () =>
+      viewport !== null &&
+      viewport.scrollLeft + viewport.clientWidth <
+        viewport.scrollWidth - EDGE_TOLERANCE_PX,
     () => false,
   );
 
   const scrollPrev = useCallback(() => {
-    api?.scrollPrev();
-  }, [api]);
+    viewport?.scrollBy({ left: -viewport.clientWidth });
+  }, [viewport]);
 
   const scrollNext = useCallback(() => {
-    api?.scrollNext();
-  }, [api]);
-
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent<HTMLDivElement>) => {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        scrollPrev();
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        scrollNext();
-      }
-    },
-    [scrollPrev, scrollNext],
-  );
-
-  useEffect(() => {
-    if (!api || !setApi) return;
-    setApi(api);
-  }, [api, setApi]);
+    viewport?.scrollBy({ left: viewport.clientWidth });
+  }, [viewport]);
 
   return (
     <CarouselContext.Provider
       value={{
-        carouselRef,
-        api: api,
-        opts,
-        orientation:
-          orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
+        setViewport,
         scrollPrev,
         scrollNext,
         canScrollPrev,
@@ -130,7 +93,6 @@ export function Carousel({
       }}
     >
       <div
-        onKeyDownCapture={handleKeyDown}
         className={cn("relative", className)}
         role="region"
         aria-roledescription="carousel"
@@ -147,37 +109,28 @@ export function CarouselContent({
   className,
   ...props
 }: ComponentProps<"div">) {
-  const { carouselRef, orientation } = useCarousel();
+  const { setViewport } = useCarousel();
 
   return (
     <div
-      ref={carouselRef}
-      className="overflow-hidden"
+      ref={setViewport}
+      className="snap-x snap-mandatory scroll-pl-1 scrollbar-thin overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth"
       data-slot="carousel-content"
     >
-      <div
-        className={cn(
-          "flex p-1",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
-          className,
-        )}
-        {...props}
-      />
+      <div className={cn("-ml-4 flex p-1", className)} {...props} />
     </div>
   );
 }
 
 export function CarouselItem({ className, ...props }: ComponentProps<"div">) {
-  const { orientation } = useCarousel();
-
   return (
     <div
       role="group"
       aria-roledescription="slide"
       data-slot="carousel-item"
       className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
+        // Snap to the content, not the gutter padding before it.
+        "min-w-0 shrink-0 grow-0 basis-full snap-start pl-4 -scroll-ml-4",
         className,
       )}
       {...props}
@@ -191,24 +144,16 @@ export function CarouselPrevious({
   size = "icon-sm",
   ...props
 }: ComponentProps<typeof Button>) {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel();
+  const { scrollPrev, canScrollPrev } = useCarousel();
 
   return (
-    <div
-      className={cn(
-        "absolute",
-        orientation === "horizontal"
-          ? "top-1/2 -left-12 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-      )}
-    >
+    <div className="absolute top-1/2 -left-12 -translate-y-1/2">
       <Button
         data-slot="carousel-previous"
         variant={variant}
         size={size}
         className={cn(
-          "touch-manipulation rounded-full hidden lg:flex",
-
+          "hidden touch-manipulation rounded-full lg:flex",
           className,
         )}
         disabled={!canScrollPrev}
@@ -228,23 +173,16 @@ export function CarouselNext({
   size = "icon-sm",
   ...props
 }: ComponentProps<typeof Button>) {
-  const { orientation, scrollNext, canScrollNext } = useCarousel();
+  const { scrollNext, canScrollNext } = useCarousel();
 
   return (
-    <div
-      className={cn(
-        "absolute",
-        orientation === "horizontal"
-          ? "top-1/2 -right-12 -translate-y-1/2"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
-      )}
-    >
+    <div className="absolute top-1/2 -right-12 -translate-y-1/2">
       <Button
         data-slot="carousel-next"
         variant={variant}
         size={size}
         className={cn(
-          "touch-manipulation rounded-full hidden lg:flex",
+          "hidden touch-manipulation rounded-full lg:flex",
           className,
         )}
         disabled={!canScrollNext}

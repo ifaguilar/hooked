@@ -1,5 +1,4 @@
 import { type LucideIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
-import z from "zod";
 
 export type ThemeValue = "light" | "dark" | "system";
 
@@ -17,7 +16,11 @@ export const THEME_OPTIONS: readonly ThemeOption[] = [
 
 export const THEME_STORAGE_KEY = "theme";
 
-export const themeSchema = z.enum(THEME_OPTIONS.map((theme) => theme.value));
+export const DEFAULT_THEME: ThemeValue = "system";
+
+function isThemeValue(value: unknown): value is ThemeValue {
+  return THEME_OPTIONS.some((theme) => theme.value === value);
+}
 
 // Runs before hydration so the stored theme is applied without a flash.
 export const THEME_SCRIPT = `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});document.documentElement.className=t==="light"||t==="dark"?t:"system"}catch(e){}`;
@@ -32,8 +35,8 @@ export function subscribeTheme(listener: () => void) {
 }
 
 export function getStoredTheme(): ThemeValue {
-  const parsed = themeSchema.safeParse(localStorage.getItem(THEME_STORAGE_KEY));
-  return parsed.success ? parsed.data : themeSchema.enum.system;
+  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  return isThemeValue(stored) ? stored : DEFAULT_THEME;
 }
 
 export function setTheme(theme: ThemeValue) {

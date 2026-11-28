@@ -5,9 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TypographyH1 } from "@/components/ui/typography";
+import { BackdropImage } from "@/features/media/components/backdrop-image";
 import type { MediaItem } from "@/features/media/types";
 import { getMediaDetails } from "@/features/media/utils/details";
-import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { cn } from "@/utils/cn";
 import { formatMediaYear, formatVoteAverage } from "@/utils/format";
 
@@ -20,12 +20,7 @@ export function MediaHero(props: MediaItem) {
 
   return (
     <div className="bg-muted relative h-[80svh] w-full overflow-hidden">
-      <img
-        src={getTMDBImageUrl(media.backdrop_path, "original")}
-        alt={title}
-        className="absolute inset-0 size-full object-cover object-top"
-        loading="eager"
-      />
+      <BackdropImage path={media.backdrop_path} className="object-top" />
 
       <div className="from-background via-background/40 absolute inset-0 bg-linear-to-t to-transparent" />
       <div className="from-background/40 absolute inset-0 bg-linear-to-r via-transparent to-transparent" />

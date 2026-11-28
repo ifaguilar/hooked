@@ -1,18 +1,19 @@
-import z from "zod";
-
-function getClientEnv() {
-  const clientEnvSchema = z.object({
-    VITE_TMDB_IMAGE_BASE_URL: z.url(),
-    VITE_PORTFOLIO_URL: z.url(),
-  });
-
-  const parsedClientEnv = clientEnvSchema.safeParse(import.meta.env);
-
-  if (!parsedClientEnv.success) {
-    throw new Error("Missing environment variables");
+function requireUrl(name: string, value: string | undefined): string {
+  if (!value || !URL.canParse(value)) {
+    throw new Error(`Missing or invalid environment variable: ${name}`);
   }
 
-  return parsedClientEnv.data;
+  return value;
 }
 
-export const clientEnv = getClientEnv();
+// Each variable is named in full so Vite inlines it at build time.
+export const clientEnv = {
+  VITE_TMDB_IMAGE_BASE_URL: requireUrl(
+    "VITE_TMDB_IMAGE_BASE_URL",
+    import.meta.env.VITE_TMDB_IMAGE_BASE_URL,
+  ),
+  VITE_PORTFOLIO_URL: requireUrl(
+    "VITE_PORTFOLIO_URL",
+    import.meta.env.VITE_PORTFOLIO_URL,
+  ),
+};

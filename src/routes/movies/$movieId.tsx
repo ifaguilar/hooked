@@ -28,7 +28,7 @@ import {
 import { mediaPageHeadData } from "@/features/media/utils/page-head-data";
 import { movieQueries } from "@/features/movies/api/queries";
 import { pageHead } from "@/lib/seo/page-head";
-import { parseTMDBIdParam } from "@/lib/tmdb/utils/parse-tmdb-id-param";
+import { parseTMDBIdParam } from "@/lib/tmdb/utils/route-params";
 
 export const Route = createFileRoute("/movies/$movieId")({
   params: {
