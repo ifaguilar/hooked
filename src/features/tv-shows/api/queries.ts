@@ -35,8 +35,7 @@ export const tvShowQueries = {
       queryFn: () => getTopRatedTvShows({ data: params }),
     }),
 
-  /* TODO: change type? */
-  details: (tvShowId: string) =>
+  details: (tvShowId: number) =>
     queryOptions({
       queryKey: [...queryKeys.TV_SHOW_DETAILS, tvShowId],
       queryFn: () => getTvShowDetails({ data: { tvShowId } }),

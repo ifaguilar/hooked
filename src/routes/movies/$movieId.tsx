@@ -26,8 +26,13 @@ import {
   MediaDetailsTrailersSkeleton,
 } from "@/features/media/components/media-details-trailers";
 import { movieQueries } from "@/features/movies/api/queries";
+import { parseTMDBIdParam } from "@/lib/tmdb/utils/parse-tmdb-id-param";
 
 export const Route = createFileRoute("/movies/$movieId")({
+  params: {
+    parse: (params) => ({ movieId: parseTMDBIdParam(params.movieId) }),
+    stringify: (params) => ({ movieId: String(params.movieId) }),
+  },
   component: MovieDetailsPage,
   loader: ({ context, params }) => {
     context.queryClient.prefetchQuery(movieQueries.details(params.movieId));
@@ -70,12 +75,12 @@ function MovieDetailsPage() {
   );
 }
 
-function MovieDetailsHero({ movieId }: { movieId: string }) {
+function MovieDetailsHero({ movieId }: { movieId: number }) {
   const { data: movie } = useSuspenseQuery(movieQueries.details(movieId));
   return <MediaDetailsHero type="movie" media={movie} />;
 }
 
-function MovieDetailsSections({ movieId }: { movieId: string }) {
+function MovieDetailsSections({ movieId }: { movieId: number }) {
   const { data: movie } = useSuspenseQuery(movieQueries.details(movieId));
 
   return (

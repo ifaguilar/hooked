@@ -13,7 +13,7 @@ export function getPersonDetails(person: Person) {
     knownFor,
     linkOptions: linkOptions({
       to: "/people/$personId",
-      params: { personId: String(person.id) },
+      params: { personId: person.id },
     }),
   };
 }

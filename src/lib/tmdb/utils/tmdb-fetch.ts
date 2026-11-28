@@ -1,5 +1,5 @@
 import { createServerOnlyFn } from "@tanstack/react-start";
-import { getResponseHeaders } from "@tanstack/react-start/server";
+import { setResponseHeader } from "@tanstack/react-start/server";
 
 import { serverEnv } from "@/config/server-env";
 import { DEFAULT_TMDB_PARAMS } from "@/lib/tmdb/utils/constants";
@@ -42,12 +42,11 @@ export const tmdbFetch = createServerOnlyFn(
     // URL per day is enough. `durable` shares the cache across all edge nodes,
     // and Netlify-Vary ignores any query params except the server fn payload so
     // random params can't bypass the cache.
-    const responseHeaders = getResponseHeaders();
-    responseHeaders.set(
+    setResponseHeader(
       "Netlify-CDN-Cache-Control",
       "public, durable, s-maxage=86400, stale-while-revalidate=604800",
     );
-    responseHeaders.set("Netlify-Vary", "query=payload");
+    setResponseHeader("Netlify-Vary", "query=payload");
 
     return response.json();
   },
