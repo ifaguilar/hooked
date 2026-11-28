@@ -23,7 +23,6 @@ jobs:
         task: [format:check, lint, build]
     env:
       # Placeholders: the build and the SPA shell prerender never call TMDB.
-      NODE_ENV: production
       TMDB_API_BASE_URL: https://api.themoviedb.org
       TMDB_API_KEY: ci-placeholder
       VITE_TMDB_IMAGE_BASE_URL: https://image.tmdb.org/t/p/
