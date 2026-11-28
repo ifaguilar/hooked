@@ -22,13 +22,15 @@ import { cn } from "@/utils/cn";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
-  loader: ({ context }) => {
-    void context.queryClient.prefetchQuery(
-      movieQueries.popular({ page: FIRST_PAGE }),
-    );
-    void context.queryClient.prefetchQuery(
-      tvShowQueries.popular({ page: FIRST_PAGE }),
-    );
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(
+        movieQueries.popular({ page: FIRST_PAGE }),
+      ),
+      context.queryClient.ensureQueryData(
+        tvShowQueries.popular({ page: FIRST_PAGE }),
+      ),
+    ]);
 
     return { randomMediaSeed: Math.random() };
   },

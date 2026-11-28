@@ -1,0 +1,45 @@
+const HOUR_SECONDS = 60 * 60;
+const DAY_SECONDS = 24 * HOUR_SECONDS;
+const WEEK_SECONDS = 7 * DAY_SECONDS;
+
+export interface CdnCachePolicy {
+  maxAge: number;
+  staleWhileRevalidate: number;
+}
+
+// TMDB data changes about once a day, so a page or a data response is rendered
+// at most once a day per URL; visitors and bots get the cached copy.
+export const DAILY_CACHE: CdnCachePolicy = {
+  maxAge: DAY_SECONDS,
+  staleWhileRevalidate: WEEK_SECONDS,
+};
+
+export const NOT_FOUND_CACHE: CdnCachePolicy = {
+  maxAge: HOUR_SECONDS,
+  staleWhileRevalidate: DAY_SECONDS,
+};
+
+/**
+ * Browsers always revalidate; shared caches keep the response. `CDN-Cache-Control`
+ * is the standard header most CDNs read. Netlify's own header adds `durable`,
+ * which shares one cached copy across all edge nodes; other hosts ignore it.
+ *
+ * `varyQuery` lists the only query params that make a different cache entry,
+ * so random extra params can't bypass the cache on Netlify.
+ */
+export function cdnCacheHeaders(
+  { maxAge, staleWhileRevalidate }: CdnCachePolicy,
+  varyQuery: string,
+): Record<string, string> {
+  const directives = `public, max-age=${maxAge}, stale-while-revalidate=${staleWhileRevalidate}`;
+
+  return {
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "CDN-Cache-Control": directives,
+    "Netlify-CDN-Cache-Control": directives.replace(
+      "public",
+      "public, durable",
+    ),
+    "Netlify-Vary": `query=${varyQuery}`,
+  };
+}

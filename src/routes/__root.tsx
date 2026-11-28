@@ -12,64 +12,50 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { RouterNotFound } from "@/components/router-states/router-not-found";
 import { THEME_SCRIPT } from "@/features/theme/utils/theme";
+import { pageHead, SITE_NAME } from "@/lib/seo/page-head";
 import { devtoolsConfig } from "@/lib/tanstack-devtools/devtools-config";
 import { devtoolsPlugins } from "@/lib/tanstack-devtools/devtools-plugins";
 
 import styles from "@/styles.css?url";
+
+// Match --background in styles.css, for the browser UI around the page.
+const LIGHT_BACKGROUND = "#ffffff";
+const DARK_BACKGROUND = "#0a0a0a";
 
 interface RouterContext {
   queryClient: QueryClient;
 }
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: () => ({
-    meta: [
-      {
-        charSet: "utf-8",
-      },
-      {
-        name: "viewport",
-        content: "width=device-width, initial-scale=1",
-      },
-      {
-        title: "Hooked",
-        name: "description",
-        content: "",
-      },
-      {
-        name: "keywords",
-        content: "",
-      },
-
-      // Open Graph
-      { property: "og:title", content: "" },
-      { property: "og:description", content: "" },
-      { property: "og:image", content: "" },
-      { property: "og:type", content: "website" },
-
-      // X (Twitter)
-      { name: "twitter:title", content: "" },
-      { name: "twitter:description", content: "" },
-      { name: "twitter:image", content: "" },
-      { name: "twitter:card", content: "" },
-    ],
-    links: [
-      { rel: "stylesheet", href: styles },
-      {
-        rel: "apple-touch-icon",
-        sizes: "180x180",
-        href: "/apple-touch-icon.png",
-      },
-      {
-        rel: "icon",
-        type: "image/png",
-        sizes: "96x96",
-        href: "/favicon-96x96.png",
-      },
-      { rel: "manifest", href: "/manifest.json", color: "#fffff" },
-      { rel: "icon", href: "/favicon.ico" },
-    ],
-  }),
+  head: () => {
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        ...pageHead().meta,
+        { property: "og:site_name", content: SITE_NAME },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [
+        { rel: "stylesheet", href: styles },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/apple-touch-icon.png",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "96x96",
+          href: "/favicon-96x96.png",
+        },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "manifest", href: "/manifest.json" },
+        { rel: "icon", href: "/favicon.ico" },
+      ],
+    };
+  },
   shellComponent: RootComponent,
   notFoundComponent: RouterNotFound,
 });
@@ -79,6 +65,17 @@ function RootComponent() {
     <html lang="en" className="system" suppressHydrationWarning>
       <head>
         <ScriptOnce>{THEME_SCRIPT}</ScriptOnce>
+        {/* Here, not in head(): head() keeps one tag per name. */}
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content={LIGHT_BACKGROUND}
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content={DARK_BACKGROUND}
+        />
         <HeadContent />
       </head>
       <body>
