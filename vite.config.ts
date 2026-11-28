@@ -20,11 +20,13 @@ const config = defineConfig({
   },
   plugins: [
     devtools(),
-    tanstackStart(),
+    tanstackStart({ spa: { enabled: true } }),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
-    netlify(),
+    // The guard edge function rewrites pages to the built `_shell.html`, which
+    // doesn't exist in dev.
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
   ],
 });
 

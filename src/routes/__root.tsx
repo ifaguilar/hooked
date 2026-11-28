@@ -4,12 +4,13 @@ import {
   Outlet,
   createRootRouteWithContext,
   HeadContent,
+  ScriptOnce,
   Scripts,
 } from "@tanstack/react-router";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { getTheme } from "@/features/theme/utils/theme";
+import { THEME_SCRIPT } from "@/features/theme/utils/theme";
 import { devtoolsConfig } from "@/lib/tanstack-devtools/devtools-config";
 import { devtoolsPlugins } from "@/lib/tanstack-devtools/devtools-plugins";
 
@@ -68,16 +69,14 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: "icon", href: "/favicon.ico" },
     ],
   }),
-  loader: () => getTheme(),
   shellComponent: RootComponent,
 });
 
 function RootComponent() {
-  const activeTheme = Route.useLoaderData();
-
   return (
-    <html lang="en" className={activeTheme} suppressHydrationWarning>
+    <html lang="en" className="system" suppressHydrationWarning>
       <head>
+        <ScriptOnce>{THEME_SCRIPT}</ScriptOnce>
         <HeadContent />
       </head>
       <body>
