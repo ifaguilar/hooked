@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { type Person, type TMDBListResponse } from "@/lib/tmdb/types/images";
+import type { TMDBListResponse } from "@/lib/tmdb/types/api";
+import type { Person } from "@/lib/tmdb/types/model";
 import { TMDBListInputSchema } from "@/lib/tmdb/utils/schemas";
 import { tmdbFetch } from "@/lib/tmdb/utils/tmdb-fetch";
 

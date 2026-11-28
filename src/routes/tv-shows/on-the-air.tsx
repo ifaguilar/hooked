@@ -18,7 +18,7 @@ export const Route = createFileRoute("/tv-shows/on-the-air")({
     page: search.page,
   }),
   loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(tvShowQueries.onTheAir(deps));
+    void context.queryClient.prefetchQuery(tvShowQueries.onTheAir(deps));
   },
 });
 

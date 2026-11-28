@@ -18,7 +18,7 @@ export const Route = createFileRoute("/movies/now-playing")({
     page: search.page,
   }),
   loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(movieQueries.nowPlaying(deps));
+    void context.queryClient.prefetchQuery(movieQueries.nowPlaying(deps));
   },
 });
 

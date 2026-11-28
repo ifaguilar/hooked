@@ -18,7 +18,7 @@ export const Route = createFileRoute("/tv-shows/airing-today")({
     page: search.page,
   }),
   loader: ({ context, deps }) => {
-    context.queryClient.prefetchQuery(tvShowQueries.airingToday(deps));
+    void context.queryClient.prefetchQuery(tvShowQueries.airingToday(deps));
   },
 });
 

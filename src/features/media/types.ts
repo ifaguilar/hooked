@@ -1,4 +1,4 @@
-import type { Movie, TvShow } from "@/lib/tmdb/types/images";
+import type { Movie, TvShow } from "@/lib/tmdb/types/model";
 
 export type MediaItem =
   | { type: "movie"; media: Movie }
