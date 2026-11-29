@@ -9,18 +9,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  DEFAULT_THEME,
   getStoredTheme,
   setTheme,
   subscribeTheme,
   THEME_OPTIONS,
-  themeSchema,
 } from "@/features/theme/utils/theme";
 
 export function ThemeDropdown(props: ComponentProps<typeof DropdownMenu>) {
   const activeTheme = useSyncExternalStore(
     subscribeTheme,
     getStoredTheme,
-    () => themeSchema.enum.system,
+    () => DEFAULT_THEME,
   );
 
   const ActiveIcon =

@@ -21,13 +21,14 @@ pnpm dev               # http://localhost:3000
 
 ## Scripts
 
-| Command                             | What it does                                               |
-| ----------------------------------- | ---------------------------------------------------------- |
-| `pnpm dev`                          | Dev server                                                 |
-| `pnpm build`                        | Production build (Nitro; picks the host preset on its own) |
-| `pnpm start`                        | Runs the Node build from `.output/`                        |
-| `pnpm lint`                         | oxlint, type-aware (also reports TypeScript errors)        |
-| `pnpm format` / `pnpm format:check` | oxfmt                                                      |
+| Command                             | What it does                                                     |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| `pnpm dev`                          | Dev server                                                       |
+| `pnpm build`                        | Production build (Nitro; picks the host preset on its own)       |
+| `pnpm start`                        | Runs the Node build from `.output/`                              |
+| `pnpm size`                         | After a build: fails if the client JS is over its gzipped budget |
+| `pnpm lint`                         | oxlint, type-aware (also reports TypeScript errors)              |
+| `pnpm format` / `pnpm format:check` | oxfmt                                                            |
 
 ## Deploying
 
@@ -35,7 +36,7 @@ The server runs on [Nitro](https://nitro.build/), so the same build deploys to a
 
 `netlify/edge-functions/guard.ts` is Netlify-only: bot filtering and a rate limit.
 
-CI runs `format:check`, `lint` and `build` on every pull request to `main` and `dev`.
+CI runs `format:check`, `lint` and `build` (then `size`) on every pull request to `main` and `dev`.
 
 ## Credits
 

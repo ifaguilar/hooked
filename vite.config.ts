@@ -21,7 +21,8 @@ const config = defineConfig({
   plugins: [
     devtools(),
     tanstackStart(),
-    nitro(),
+    // Pre-compressed .br and .gz copies of static files, served by any host.
+    nitro({ compressPublicAssets: true }),
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),

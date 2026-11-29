@@ -53,7 +53,12 @@ export function MobileNavigation() {
             Navigation menu for the website
           </SheetDescription>
 
-          <Link to="/" onClick={() => setIsOpen(false)}>
+          <Link
+            to="/"
+            aria-label="Hooked home"
+            className="self-start rounded-lg"
+            onClick={() => setIsOpen(false)}
+          >
             <HookedLogo className="text-foreground h-8 w-auto" />
           </Link>
         </SheetHeader>

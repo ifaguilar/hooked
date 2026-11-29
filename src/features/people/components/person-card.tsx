@@ -8,28 +8,29 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { PosterImage } from "@/features/media/components/poster-image";
 import { getPersonDetails } from "@/features/people/utils/details";
 import type { Person } from "@/lib/tmdb/types/model";
-import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 
 interface PersonCardProps {
   person: Person;
+  /** Load the photo at once: for cards visible when the page opens. */
+  priority?: boolean;
 }
 
-export function PersonCard({ person }: PersonCardProps) {
-  const imageUrl = getTMDBImageUrl(person.profile_path, "h632");
-
+export function PersonCard({ person, priority }: PersonCardProps) {
   const { knownFor, linkOptions } = getPersonDetails(person);
 
   return (
-    <Link {...linkOptions} className="group">
+    <Link {...linkOptions} className="group block rounded-2xl">
       <Card className="border-border/10 bg-card/50 relative h-full overflow-hidden pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
-          {imageUrl ? (
-            <img
-              src={imageUrl}
-              alt={person.name}
-              className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+          {person.profile_path ? (
+            <PosterImage
+              path={person.profile_path}
+              kind="profile"
+              priority={priority}
+              className="transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
             <div className="bg-muted/30 flex size-full items-center justify-center transition-transform duration-300 group-hover:scale-105">
@@ -42,7 +43,7 @@ export function PersonCard({ person }: PersonCardProps) {
             <Badge
               variant="secondary"
               size="md"
-              className="bg-background/60 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
+              className="bg-background/90 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
             >
               <TrendingUp className="text-primary size-3.5" />
               <span>{person.popularity.toFixed(1)}</span>

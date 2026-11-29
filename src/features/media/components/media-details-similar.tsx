@@ -9,10 +9,12 @@ type MediaDetailsSimilarProps =
   | { type: "movie"; items: Movie[] }
   | { type: "tv"; items: TvShow[] };
 
+const SIMILAR_LABEL = "More like this";
+
 export function MediaDetailsSimilar(props: MediaDetailsSimilarProps) {
   if (props.items.length === 0) return null;
 
-  return <MediaCarousel {...props} />;
+  return <MediaCarousel {...props} label={SIMILAR_LABEL} />;
 }
 
 export function MediaDetailsSimilarSkeleton() {

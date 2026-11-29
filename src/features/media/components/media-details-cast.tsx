@@ -31,7 +31,7 @@ export function MediaDetailsCast({ cast }: MediaDetailsCastProps) {
   if (topCast.length === 0) return null;
 
   return (
-    <Carousel opts={carouselOptions}>
+    <Carousel opts={carouselOptions} aria-label="Top billed cast">
       <CarouselContent className="-ml-3">
         {topCast.map((member) => (
           <CarouselItem
@@ -57,7 +57,8 @@ function CastCard({ member }: { member: CastMember }) {
         {imageUrl ? (
           <img
             src={imageUrl}
-            alt={member.name}
+            alt=""
+            loading="lazy"
             className="size-full object-cover object-top"
           />
         ) : (
