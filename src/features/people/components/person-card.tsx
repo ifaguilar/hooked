@@ -22,7 +22,7 @@ export function PersonCard({ person, priority }: PersonCardProps) {
   const { knownFor, linkOptions } = getPersonDetails(person);
 
   return (
-    <Link {...linkOptions} className="group">
+    <Link {...linkOptions} className="group block rounded-2xl">
       <Card className="border-border/10 bg-card/50 relative h-full overflow-hidden pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
           {person.profile_path ? (
@@ -43,7 +43,7 @@ export function PersonCard({ person, priority }: PersonCardProps) {
             <Badge
               variant="secondary"
               size="md"
-              className="bg-background/60 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
+              className="bg-background/90 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
             >
               <TrendingUp className="text-primary size-3.5" />
               <span>{person.popularity.toFixed(1)}</span>

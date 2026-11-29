@@ -25,7 +25,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
   const year = formatMediaYear(date);
 
   return (
-    <Link {...linkOptions} className="group">
+    <Link {...linkOptions} className="group block rounded-2xl">
       <Card className="border-border/10 bg-card/50 relative h-full overflow-hidden pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
           <PosterImage
@@ -38,7 +38,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
           <Badge
             variant="secondary"
             size="md"
-            className="bg-background/60 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
+            className="bg-background/90 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
           >
             <StarIcon className="fill-primary text-primary" />
             <span>{formatVoteAverage(media.vote_average)}</span>
