@@ -13,9 +13,13 @@ import type { MediaItem } from "@/features/media/types";
 import type { Movie, TvShow } from "@/lib/tmdb/types/model";
 
 // TODO: Check repeated type
-type MediaCarouselProps =
+type MediaCarouselProps = (
   | { type: "movie"; items: Movie[] }
-  | { type: "tv"; items: TvShow[] };
+  | { type: "tv"; items: TvShow[] }
+) & {
+  /** Names the carousel region for screen readers, like its heading. */
+  label: string;
+};
 
 const carouselOptions: Partial<CarouselOptions> = {
   align: "start",
@@ -32,7 +36,7 @@ export function MediaCarousel(props: MediaCarouselProps) {
   const mediaItems = getMediaItems(props);
 
   return (
-    <Carousel opts={carouselOptions}>
+    <Carousel opts={carouselOptions} aria-label={props.label}>
       <CarouselContent>
         {mediaItems.map((item) => (
           <CarouselItem key={item.media.id} className="basis-1/2 lg:basis-1/5">

@@ -1,3 +1,6 @@
+import { PlayIcon } from "lucide-react";
+import { useState } from "react";
+
 import {
   Carousel,
   CarouselContent,
@@ -6,7 +9,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-/* TODO: Improve this AI generated component */
 import { Skeleton } from "@/components/ui/skeleton";
 import type { VideoResult } from "@/lib/tmdb/types/model";
 
@@ -29,7 +31,7 @@ export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
   if (trailers.length === 0) return null;
 
   return (
-    <Carousel opts={carouselOptions}>
+    <Carousel opts={carouselOptions} aria-label="Trailers">
       <CarouselContent className="-ml-4">
         {trailers.map((trailer) => (
           <CarouselItem
@@ -47,16 +49,40 @@ export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
 }
 
 function TrailerCard({ trailer }: { trailer: VideoResult }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoId = encodeURIComponent(trailer.key);
+
   return (
     <div className="flex flex-col gap-2">
       <div className="border-border/10 bg-muted relative aspect-video overflow-hidden rounded-2xl border shadow-md">
-        <iframe
-          src={`https://www.youtube.com/embed/${trailer.key}`}
-          title={trailer.name}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="size-full"
-        />
+        {isPlaying ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
+            title={trailer.name}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="size-full"
+          />
+        ) : (
+          // The player loads only on click: each embed is about 1 MB of
+          // third-party script.
+          <button
+            type="button"
+            onClick={() => setIsPlaying(true)}
+            className="group/play focus-visible:ring-ring absolute inset-0 size-full outline-none focus-visible:ring-2"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="size-full object-cover"
+            />
+            <span className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover/play:bg-black/40">
+              <PlayIcon className="size-14 fill-white text-white drop-shadow-lg" />
+            </span>
+            <span className="sr-only">Play {trailer.name}</span>
+          </button>
+        )}
       </div>
       <p className="text-muted-foreground truncate text-sm font-medium">
         {trailer.name}

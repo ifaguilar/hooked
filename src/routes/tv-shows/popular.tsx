@@ -2,7 +2,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
 
-import { CardGrid, CardGridSkeleton } from "@/components/layout/card-grid";
+import {
+  CardGrid,
+  CardGridSkeleton,
+  PRIORITY_CARD_COUNT,
+} from "@/components/layout/card-grid";
 import { ListPagination } from "@/components/layout/list-pagination";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageSection } from "@/components/layout/page-section";
@@ -11,11 +15,11 @@ import { MediaCard } from "@/features/media/components/media-card";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
 import { redirectToCanonicalPage } from "@/lib/router/redirect-to-canonical-page";
 import { pageHead } from "@/lib/seo/page-head";
-import { TMDBListParamsSchema } from "@/lib/tmdb/utils/schemas";
+import { validateListSearch } from "@/lib/tmdb/utils/route-params";
 
 export const Route = createFileRoute("/tv-shows/popular")({
   component: PopularTvShowsPage,
-  validateSearch: TMDBListParamsSchema,
+  validateSearch: validateListSearch,
   beforeLoad: ({ location, search }) =>
     redirectToCanonicalPage(location, search.page),
   loaderDeps: ({ search }) => ({
@@ -49,8 +53,13 @@ function PopularTvShowsList() {
   return (
     <>
       <CardGrid>
-        {popularTvShows.results.map((tvShow) => (
-          <MediaCard key={tvShow.id} media={tvShow} type="tv" />
+        {popularTvShows.results.map((tvShow, index) => (
+          <MediaCard
+            key={tvShow.id}
+            priority={index < PRIORITY_CARD_COUNT}
+            media={tvShow}
+            type="tv"
+          />
         ))}
       </CardGrid>
       <ListPagination

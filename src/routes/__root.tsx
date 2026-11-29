@@ -1,3 +1,4 @@
+import montserratLatin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -11,6 +12,7 @@ import {
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { RouterNotFound } from "@/components/router-states/router-not-found";
+import { clientEnv } from "@/config/client-env";
 import { THEME_SCRIPT } from "@/features/theme/utils/theme";
 import { pageHead, SITE_NAME } from "@/lib/seo/page-head";
 import { devtoolsConfig } from "@/lib/tanstack-devtools/devtools-config";
@@ -39,6 +41,18 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       ],
       links: [
         { rel: "stylesheet", href: styles },
+        // Found early, so text doesn't wait for the stylesheet to request it.
+        {
+          rel: "preload",
+          href: montserratLatin,
+          as: "font",
+          type: "font/woff2",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "preconnect",
+          href: new URL(clientEnv.VITE_TMDB_IMAGE_BASE_URL).origin,
+        },
         {
           rel: "apple-touch-icon",
           sizes: "180x180",

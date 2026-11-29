@@ -3,8 +3,6 @@ name: CI
 on:
   pull_request:
     branches: [main, dev]
-  push:
-    branches: [main, dev]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -22,7 +20,7 @@ jobs:
       matrix:
         task: [format:check, lint, build]
     env:
-      # Placeholders: the build and the SPA shell prerender never call TMDB.
+      # Placeholders: the build never calls TMDB.
       TMDB_API_BASE_URL: https://api.themoviedb.org
       TMDB_API_KEY: ci-placeholder
       VITE_TMDB_IMAGE_BASE_URL: https://image.tmdb.org/t/p/
@@ -36,3 +34,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm ${{ matrix.task }}
+      - if: matrix.task == 'build'
+        run: pnpm size

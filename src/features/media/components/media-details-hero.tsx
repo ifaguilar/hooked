@@ -4,8 +4,9 @@ import { StarIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { TypographyH1 } from "@/components/ui/typography";
+import { BackdropImage } from "@/features/media/components/backdrop-image";
+import { PosterImage } from "@/features/media/components/poster-image";
 import type { MovieDetails, TvShowDetails } from "@/lib/tmdb/types/model";
-import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { formatMediaYear, formatVoteAverage } from "@/utils/format";
 
 type MediaDetailsHeroProps =
@@ -50,12 +51,7 @@ export function MediaDetailsHero(props: MediaDetailsHeroProps) {
   return (
     <div className="bg-muted relative w-full overflow-hidden">
       {/* Backdrop */}
-      <img
-        src={getTMDBImageUrl(media.backdrop_path, "original")}
-        alt={title}
-        className="absolute inset-0 size-full object-cover"
-        loading="eager"
-      />
+      <BackdropImage path={media.backdrop_path} />
 
       {/* Gradients */}
       <div className="from-background via-background/60 absolute inset-0 bg-linear-to-t to-transparent" />
@@ -66,10 +62,9 @@ export function MediaDetailsHero(props: MediaDetailsHeroProps) {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:gap-10">
           {/* Poster */}
           <div className="hidden shrink-0 md:block">
-            <img
-              src={getTMDBImageUrl(media.poster_path, "w342")}
-              alt={title}
-              className="border-border/20 h-72 w-auto rounded-2xl border object-cover shadow-2xl lg:h-80"
+            <PosterImage
+              path={media.poster_path}
+              className="border-border/20 h-72 w-auto rounded-2xl border shadow-2xl lg:h-80"
             />
           </div>
 

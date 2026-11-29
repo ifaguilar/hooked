@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageContainer } from "@/components/layout/page-container";
-import { parseTMDBIdParam } from "@/lib/tmdb/utils/parse-tmdb-id-param";
+import { parseTMDBIdParam } from "@/lib/tmdb/utils/route-params";
 
 export const Route = createFileRoute("/people/$personId")({
   params: {

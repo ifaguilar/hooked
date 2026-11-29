@@ -2,7 +2,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
 
-import { CardGrid, CardGridSkeleton } from "@/components/layout/card-grid";
+import {
+  CardGrid,
+  CardGridSkeleton,
+  PRIORITY_CARD_COUNT,
+} from "@/components/layout/card-grid";
 import { ListPagination } from "@/components/layout/list-pagination";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageSection } from "@/components/layout/page-section";
@@ -11,11 +15,11 @@ import { personQueries } from "@/features/people/api/queries";
 import { PersonCard } from "@/features/people/components/person-card";
 import { redirectToCanonicalPage } from "@/lib/router/redirect-to-canonical-page";
 import { pageHead } from "@/lib/seo/page-head";
-import { TMDBListParamsSchema } from "@/lib/tmdb/utils/schemas";
+import { validateListSearch } from "@/lib/tmdb/utils/route-params";
 
 export const Route = createFileRoute("/people/popular")({
   component: PopularPeoplePage,
-  validateSearch: TMDBListParamsSchema,
+  validateSearch: validateListSearch,
   beforeLoad: ({ location, search }) =>
     redirectToCanonicalPage(location, search.page),
   loaderDeps: ({ search }) => ({
@@ -49,8 +53,12 @@ function PopularPeopleList() {
   return (
     <>
       <CardGrid>
-        {popularPeople.results.map((person) => (
-          <PersonCard key={person.id} person={person} />
+        {popularPeople.results.map((person, index) => (
+          <PersonCard
+            key={person.id}
+            priority={index < PRIORITY_CARD_COUNT}
+            person={person}
+          />
         ))}
       </CardGrid>
       <ListPagination
