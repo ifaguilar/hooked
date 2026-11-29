@@ -5,11 +5,17 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  type CarouselOptions,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { VideoResult } from "@/lib/tmdb/types/model";
+
+const carouselOptions: Partial<CarouselOptions> = {
+  align: "start",
+  slidesToScroll: 1,
+};
 
 interface MediaDetailsTrailersProps {
   videos: VideoResult[];
@@ -25,12 +31,12 @@ export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
   if (trailers.length === 0) return null;
 
   return (
-    <Carousel>
-      <CarouselContent>
+    <Carousel opts={carouselOptions} aria-label="Trailers">
+      <CarouselContent className="-ml-4">
         {trailers.map((trailer) => (
           <CarouselItem
             key={trailer.id}
-            className="basis-full sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
+            className="basis-full pl-4 sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
           >
             <TrailerCard trailer={trailer} />
           </CarouselItem>
@@ -87,12 +93,12 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
 
 export function MediaDetailsTrailersSkeleton() {
   return (
-    <Carousel>
-      <CarouselContent>
+    <Carousel opts={carouselOptions}>
+      <CarouselContent className="-ml-4">
         {Array.from({ length: 3 }).map((_, i) => (
           <CarouselItem
             key={i}
-            className="basis-full sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
+            className="basis-full pl-4 sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
           >
             <div className="flex flex-col gap-2">
               <Skeleton className="aspect-video w-full rounded-2xl" />

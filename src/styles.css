@@ -163,11 +163,6 @@
   }
 }
 
-/* Native scrollbars stay usable but out of the way in card rows. */
-@utility scrollbar-thin {
-  scrollbar-width: thin;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -6,12 +6,18 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  type CarouselOptions,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CastMember } from "@/lib/tmdb/types/model";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
+
+const carouselOptions: Partial<CarouselOptions> = {
+  align: "start",
+  slidesToScroll: 3,
+};
 
 const MAX_CAST = 20;
 
@@ -25,12 +31,12 @@ export function MediaDetailsCast({ cast }: MediaDetailsCastProps) {
   if (topCast.length === 0) return null;
 
   return (
-    <Carousel>
-      <CarouselContent>
+    <Carousel opts={carouselOptions} aria-label="Top billed cast">
+      <CarouselContent className="-ml-3">
         {topCast.map((member) => (
           <CarouselItem
             key={member.id}
-            className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
+            className="basis-1/3 pl-3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
           >
             <CastCard member={member} />
           </CarouselItem>
@@ -75,12 +81,12 @@ function CastCard({ member }: { member: CastMember }) {
 
 export function MediaDetailsCastSkeleton() {
   return (
-    <Carousel>
-      <CarouselContent>
+    <Carousel opts={carouselOptions}>
+      <CarouselContent className="-ml-3">
         {Array.from({ length: 8 }).map((_, i) => (
           <CarouselItem
             key={i}
-            className="basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
+            className="basis-1/3 pl-3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
           >
             <div className="flex flex-col items-center gap-2">
               <Skeleton className="size-16 rounded-full sm:size-20 lg:size-24" />

@@ -4,17 +4,27 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  type CarouselOptions,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { RESULTS_PER_PAGE } from "@/config/constants";
+import { RESULTS_PER_PAGE, SLIDES_TO_SCROLL } from "@/config/constants";
 import { MediaCard } from "@/features/media/components/media-card";
 import type { MediaItem } from "@/features/media/types";
 import type { Movie, TvShow } from "@/lib/tmdb/types/model";
 
 // TODO: Check repeated type
-type MediaCarouselProps =
+type MediaCarouselProps = (
   | { type: "movie"; items: Movie[] }
-  | { type: "tv"; items: TvShow[] };
+  | { type: "tv"; items: TvShow[] }
+) & {
+  /** Names the carousel region for screen readers, like its heading. */
+  label: string;
+};
+
+const carouselOptions: Partial<CarouselOptions> = {
+  align: "start",
+  slidesToScroll: SLIDES_TO_SCROLL,
+};
 
 function getMediaItems(props: MediaCarouselProps): MediaItem[] {
   return props.type === "movie"
@@ -26,7 +36,7 @@ export function MediaCarousel(props: MediaCarouselProps) {
   const mediaItems = getMediaItems(props);
 
   return (
-    <Carousel>
+    <Carousel opts={carouselOptions} aria-label={props.label}>
       <CarouselContent>
         {mediaItems.map((item) => (
           <CarouselItem key={item.media.id} className="basis-1/2 lg:basis-1/5">
@@ -42,7 +52,7 @@ export function MediaCarousel(props: MediaCarouselProps) {
 
 export function MediaCarouselSkeleton() {
   return (
-    <Carousel>
+    <Carousel opts={carouselOptions}>
       <CarouselContent>
         {Array.from({ length: RESULTS_PER_PAGE }).map((_, index) => (
           <CarouselItem key={index} className="basis-1/2 lg:basis-1/5">

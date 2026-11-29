@@ -125,7 +125,13 @@ function TrendingMovies() {
     movieQueries.popular({ page: FIRST_PAGE }),
   );
 
-  return <MediaCarousel items={popularMovies.results} type="movie" />;
+  return (
+    <MediaCarousel
+      items={popularMovies.results}
+      type="movie"
+      label="Trending movies"
+    />
+  );
 }
 
 function TrendingTvShows() {
@@ -133,5 +139,11 @@ function TrendingTvShows() {
     tvShowQueries.popular({ page: FIRST_PAGE }),
   );
 
-  return <MediaCarousel items={popularTvShows.results} type="tv" />;
+  return (
+    <MediaCarousel
+      items={popularTvShows.results}
+      type="tv"
+      label="Trending TV shows"
+    />
+  );
 }
