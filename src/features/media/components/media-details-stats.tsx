@@ -62,7 +62,7 @@ export function MediaDetailsStats({
               href={homepage}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:text-primary/80 flex items-center gap-1 font-semibold transition-colors"
+              className="text-primary flex items-center gap-1 font-semibold underline-offset-4 transition-colors hover:underline"
             >
               Visit site
               <ExternalLinkIcon className="size-3.5" />

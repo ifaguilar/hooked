@@ -14,7 +14,7 @@ export function Header(props: ComponentProps<"header">) {
       className="border-border/10 bg-background sticky inset-x-0 top-0 z-50 border-b shadow-sm"
     >
       <div className="container mx-auto flex justify-between px-4 py-2">
-        <Link to="/">
+        <Link to="/" aria-label="Hooked home" className="rounded-lg">
           <HookedLogo className="text-foreground h-8 w-auto" />
         </Link>
 
