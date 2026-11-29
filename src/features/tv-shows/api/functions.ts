@@ -8,7 +8,7 @@ import { tmdbFetch } from "@/lib/tmdb/utils/tmdb-fetch";
 
 export const getPopularTvShows = createServerFn()
   .validator(TMDBListInputSchema)
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/popular", {
       params: data,
     });
@@ -16,7 +16,7 @@ export const getPopularTvShows = createServerFn()
 
 export const getAiringTodayTvShows = createServerFn()
   .validator(TMDBListInputSchema)
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/airing_today", {
       params: data,
     });
@@ -24,7 +24,7 @@ export const getAiringTodayTvShows = createServerFn()
 
 export const getOnTheAirTvShows = createServerFn()
   .validator(TMDBListInputSchema)
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/on_the_air", {
       params: data,
     });
@@ -32,7 +32,7 @@ export const getOnTheAirTvShows = createServerFn()
 
 export const getTopRatedTvShows = createServerFn()
   .validator(TMDBListInputSchema)
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TMDBListResponse<TvShow>>("/3/tv/top_rated", {
       params: data,
     });
@@ -40,7 +40,7 @@ export const getTopRatedTvShows = createServerFn()
 
 export const getTvShowDetails = createServerFn()
   .validator(z.strictObject({ tvShowId: TMDBIdSchema }))
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TvShowDetails>(`/3/tv/${data.tvShowId}`, {
       params: { append_to_response: "credits,videos,similar" },
     });

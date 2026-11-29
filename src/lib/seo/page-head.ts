@@ -5,14 +5,16 @@ export const SITE_DESCRIPTION =
 
 const MAX_DESCRIPTION_LENGTH = 160;
 
-interface PageHeadOptions {
+type PageHeadOptions = {
   title?: string;
   description?: string;
   image?: string;
-}
+};
 
 function truncate(text: string, maxLength: number) {
-  if (text.length <= maxLength) return text;
+  if (text.length <= maxLength) {
+    return text;
+  }
 
   return `${text.slice(0, maxLength - 1).trimEnd()}…`;
 }

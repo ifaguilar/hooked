@@ -1,11 +1,17 @@
-import { Film, Tv, Users, type LucideIcon } from "lucide-react";
+import { Film, Tv, Users } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import type { FileRouteTypes } from "@/routeTree.gen";
+
+export type NavLink = {
+  title: string;
+  href: FileRouteTypes["fullPaths"];
+};
 
 export type NavItem = {
   title: string;
   href?: FileRouteTypes["fullPaths"];
-  items?: NavItem[];
+  items?: NavLink[];
   icon?: LucideIcon;
 };
 

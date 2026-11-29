@@ -10,7 +10,7 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        "container mx-auto p-4 flex flex-col gap-16 py-16",
+        "container mx-auto flex flex-col gap-16 p-4 py-16",
         className,
       )}
       {...props}

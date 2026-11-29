@@ -7,7 +7,7 @@ import { tmdbFetch } from "@/lib/tmdb/utils/tmdb-fetch";
 
 export const getPopularPeople = createServerFn()
   .validator(TMDBListInputSchema)
-  .handler(async ({ data }) => {
+  .handler(({ data }) => {
     return tmdbFetch<TMDBListResponse<Person>>("/3/person/popular", {
       params: data,
     });

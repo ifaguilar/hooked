@@ -26,9 +26,7 @@ export function MobileNavigation() {
   const location = useLocation();
 
   const activeItem = navItems.find((item) =>
-    item.items?.some(
-      (subItem) => subItem.href && location.pathname.startsWith(subItem.href),
-    ),
+    item.items?.some((subItem) => location.pathname.startsWith(subItem.href)),
   );
 
   return (
@@ -59,7 +57,7 @@ export function MobileNavigation() {
             className="self-start rounded-lg"
             onClick={() => setIsOpen(false)}
           >
-            <HookedLogo className="text-foreground h-8 w-auto" />
+            <HookedLogo className="h-8 w-auto text-foreground" />
           </Link>
         </SheetHeader>
 
@@ -86,9 +84,9 @@ export function MobileNavigation() {
                         {item.items.map((subItem) => (
                           <Link
                             key={subItem.href}
-                            to={subItem.href!}
+                            to={subItem.href}
                             onClick={() => setIsOpen(false)}
-                            className="text-muted-foreground hover:text-foreground py-1.5 text-sm font-medium transition-colors"
+                            className="py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                             activeProps={{
                               className: "text-foreground font-semibold",
                             }}
@@ -109,7 +107,7 @@ export function MobileNavigation() {
                     <Link
                       to={item.href}
                       onClick={() => setIsOpen(false)}
-                      className="text-muted-foreground hover:text-foreground/80 flex w-full items-center gap-2 py-3 text-base font-semibold transition-colors"
+                      className="flex w-full items-center gap-2 py-3 text-base font-semibold text-muted-foreground transition-colors hover:text-foreground/80"
                       activeProps={{
                         className: "text-foreground",
                       }}

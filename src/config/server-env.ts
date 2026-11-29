@@ -1,5 +1,5 @@
 import { createServerOnlyFn } from "@tanstack/react-start";
-import z from "zod";
+import { z } from "zod";
 
 const getServerEnv = createServerOnlyFn(() => {
   const serverEnvSchema = z.object({

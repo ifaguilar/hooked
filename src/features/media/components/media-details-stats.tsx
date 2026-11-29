@@ -1,16 +1,18 @@
-/* TODO: Improve this AI generated component */
 import { ExternalLinkIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { placeholderKeys } from "@/utils/placeholder-keys";
 
-interface MediaDetailsStatsProps {
+type MediaDetailsStatsProps = {
   status: string;
   originalLanguage: string;
   voteCount: number;
   homepage?: string;
-}
+};
+
+const SKELETON_STAT_COUNT = 3;
 
 const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
 
@@ -33,7 +35,7 @@ export function MediaDetailsStats({
   homepage,
 }: MediaDetailsStatsProps) {
   return (
-    <dl className="border-border/20 bg-card/50 flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border p-5 backdrop-blur-sm">
+    <dl className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-2xl border border-border/20 bg-card/50 p-5 backdrop-blur-sm">
       <StatItem label="Status">
         <Badge variant="outline" size="md">
           {status}
@@ -62,7 +64,7 @@ export function MediaDetailsStats({
               href={homepage}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary flex items-center gap-1 font-semibold underline-offset-4 transition-colors hover:underline"
+              className="flex items-center gap-1 font-semibold text-primary underline-offset-4 transition-colors hover:underline"
             >
               Visit site
               <ExternalLinkIcon className="size-3.5" />
@@ -83,7 +85,7 @@ function StatItem({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <dt className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+      <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
         {label}
       </dt>
       <dd className="text-sm">{children}</dd>
@@ -93,9 +95,9 @@ function StatItem({
 
 export function MediaDetailsStatsSkeleton() {
   return (
-    <div className="border-border/20 bg-card/50 flex flex-wrap gap-6 rounded-2xl border p-5">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="flex flex-col gap-2">
+    <div className="flex flex-wrap gap-6 rounded-2xl border border-border/20 bg-card/50 p-5">
+      {placeholderKeys(SKELETON_STAT_COUNT).map((placeholderKey) => (
+        <div key={placeholderKey} className="flex flex-col gap-2">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-5 w-24" />
         </div>

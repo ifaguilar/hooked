@@ -1,6 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/utils/cn";
 
@@ -22,9 +23,9 @@ export const badgeVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        sm: "h-6 px-2 py-0.5 text-xs gap-1 [&>svg]:size-3!",
-        md: "h-7 px-2.5 py-1 text-xs gap-1 [&>svg]:size-3.5!",
-        lg: "h-8 px-3 py-1 text-sm gap-1.5 [&>svg]:size-4!",
+        sm: "h-6 gap-1 px-2 py-0.5 text-xs [&>svg]:size-3!",
+        md: "h-7 gap-1 px-2.5 py-1 text-xs [&>svg]:size-3.5!",
+        lg: "h-8 gap-1.5 px-3 py-1 text-sm [&>svg]:size-4!",
       },
     },
     defaultVariants: {

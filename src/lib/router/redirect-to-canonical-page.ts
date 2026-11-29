@@ -1,4 +1,5 @@
-import { type ParsedLocation, redirect } from "@tanstack/react-router";
+import { redirect } from "@tanstack/react-router";
+import type { ParsedLocation } from "@tanstack/react-router";
 
 const HTTP_MOVED_PERMANENTLY = 301;
 
@@ -13,7 +14,9 @@ export function redirectToCanonicalPage(
 ) {
   const canonicalSearch = `?page=${page}`;
 
-  if (location.searchStr === canonicalSearch) return;
+  if (location.searchStr === canonicalSearch) {
+    return;
+  }
 
   throw redirect({
     href: `${location.pathname}${canonicalSearch}`,

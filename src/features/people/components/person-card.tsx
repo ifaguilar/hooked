@@ -12,18 +12,18 @@ import { PosterImage } from "@/features/media/components/poster-image";
 import { getPersonDetails } from "@/features/people/utils/details";
 import type { Person } from "@/lib/tmdb/types/model";
 
-interface PersonCardProps {
+type PersonCardProps = {
   person: Person;
   /** Load the photo at once: for cards visible when the page opens. */
   priority?: boolean;
-}
+};
 
 export function PersonCard({ person, priority }: PersonCardProps) {
   const { knownFor, linkOptions } = getPersonDetails(person);
 
   return (
     <Link {...linkOptions} className="group block rounded-2xl">
-      <Card className="border-border/10 bg-card/50 relative h-full overflow-hidden pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
+      <Card className="relative h-full overflow-hidden border-border/10 bg-card/50 pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
           {person.profile_path ? (
             <PosterImage
@@ -33,8 +33,8 @@ export function PersonCard({ person, priority }: PersonCardProps) {
               className="transition-transform duration-300 group-hover:scale-105"
             />
           ) : (
-            <div className="bg-muted/30 flex size-full items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <User className="text-muted-foreground/50 size-16 stroke-[1.5]" />
+            <div className="flex size-full items-center justify-center bg-muted/30 transition-transform duration-300 group-hover:scale-105">
+              <User className="size-16 stroke-[1.5] text-muted-foreground/50" />
             </div>
           )}
           <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
@@ -43,16 +43,16 @@ export function PersonCard({ person, priority }: PersonCardProps) {
             <Badge
               variant="secondary"
               size="md"
-              className="bg-background/90 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
+              className="absolute top-3 right-3 border border-white/10 bg-background/90 font-bold shadow-sm backdrop-blur-xl"
             >
-              <TrendingUp className="text-primary size-3.5" />
+              <TrendingUp className="size-3.5 text-primary" />
               <span>{person.popularity.toFixed(1)}</span>
             </Badge>
           ) : null}
         </div>
 
         <CardHeader>
-          <CardTitle className="group-hover:text-primary truncate text-base font-bold tracking-tight transition-colors">
+          <CardTitle className="truncate text-base font-bold tracking-tight transition-colors group-hover:text-primary">
             {person.name}
           </CardTitle>
           <CardDescription className="line-clamp-2 min-h-10 text-xs">

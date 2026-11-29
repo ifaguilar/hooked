@@ -1,7 +1,10 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["routeTree.gen.ts"],
+  "ignorePatterns": ["**/routeTree.gen.ts", "src/paraglide/**"],
   "printWidth": 80,
   "sortImports": true,
-  "sortTailwindcss": true
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles.css",
+    "functions": ["cva", "cn", "tw"]
+  }
 }

@@ -1,16 +1,14 @@
-import useEmblaCarousel, {
-  type UseEmblaCarouselType,
-} from "embla-carousel-react";
+import useEmblaCarousel from "embla-carousel-react";
+import type { UseEmblaCarouselType } from "embla-carousel-react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import {
-  type ComponentProps,
   createContext,
-  type KeyboardEvent,
   useCallback,
   useContext,
   useEffect,
   useSyncExternalStore,
 } from "react";
+import type { ComponentProps, KeyboardEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
@@ -66,7 +64,9 @@ export function Carousel({
   );
   const subscribe = useCallback(
     (onChange: () => void) => {
-      if (!api) return () => {};
+      if (!api) {
+        return () => {};
+      }
 
       api.on("select", onChange).on("reInit", onChange);
 
@@ -111,7 +111,9 @@ export function Carousel({
   );
 
   useEffect(() => {
-    if (!api || !setApi) return;
+    if (!api || !setApi) {
+      return;
+    }
     setApi(api);
   }, [api, setApi]);
 
@@ -207,7 +209,7 @@ export function CarouselPrevious({
         variant={variant}
         size={size}
         className={cn(
-          "touch-manipulation rounded-full hidden lg:flex",
+          "hidden touch-manipulation rounded-full lg:flex",
 
           className,
         )}
@@ -244,7 +246,7 @@ export function CarouselNext({
         variant={variant}
         size={size}
         className={cn(
-          "touch-manipulation rounded-full hidden lg:flex",
+          "hidden touch-manipulation rounded-full lg:flex",
           className,
         )}
         disabled={!canScrollNext}

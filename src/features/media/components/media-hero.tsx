@@ -19,33 +19,32 @@ export function MediaHero(props: MediaItem) {
   const rating = formatVoteAverage(media.vote_average);
 
   return (
-    <div className="bg-muted relative flex h-[80svh] w-full flex-col justify-end overflow-hidden">
+    <div className="relative flex h-[80svh] w-full flex-col justify-end overflow-hidden bg-muted">
       <BackdropImage path={media.backdrop_path} className="object-top" />
-      <div className="from-background/40 absolute inset-0 bg-linear-to-r via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-r from-background/40 via-transparent to-transparent" />
 
       {/* Text sits on a near-solid band that grows with it, so it stays readable over any image. */}
-      <div className="from-background to-background/90 relative bg-linear-to-t">
-        <div className="from-background/90 absolute inset-x-0 bottom-full h-32 bg-linear-to-t to-transparent" />
+      <div className="relative bg-linear-to-t from-background to-background/90">
+        <div className="absolute inset-x-0 bottom-full h-32 bg-linear-to-t from-background/90 to-transparent" />
         <div className="container mx-auto flex flex-col gap-4 p-6 md:p-12 lg:p-16">
           <div className="flex items-center gap-3">
             <Badge
               variant="secondary"
               size="lg"
-              className="bg-background/90 border border-white/10 font-semibold shadow-sm backdrop-blur-xl"
+              className="border border-white/10 bg-background/90 font-semibold shadow-sm backdrop-blur-xl"
             >
               <StarIcon className="fill-primary text-primary" />
               <span>{rating}</span>
             </Badge>
             <span className="text-muted-foreground">•</span>
-            <span className="text-muted-foreground font-semibold tracking-wide">
+            <span className="font-semibold tracking-wide text-muted-foreground">
               {year}
             </span>
           </div>
 
-          {/* TODO: set responsive typography */}
           <TypographyH1 className="md:text-6xl">{title}</TypographyH1>
 
-          <p className="text-muted-foreground line-clamp-3 max-w-2xl text-lg leading-relaxed font-medium">
+          <p className="line-clamp-3 max-w-2xl text-lg leading-relaxed font-medium text-muted-foreground">
             {media.overview}
           </p>
 
@@ -55,7 +54,7 @@ export function MediaHero(props: MediaItem) {
               buttonVariants({
                 size: "lg",
               }),
-              "rounded-full px-8 h-12 text-base font-semibold self-start mt-4",
+              "mt-4 h-12 self-start rounded-full px-8 text-base font-semibold",
             )}
           >
             <PlayCircle className="size-5" />
@@ -69,14 +68,14 @@ export function MediaHero(props: MediaItem) {
 
 export function MediaHeroSkeleton() {
   return (
-    <div className="bg-muted relative h-[80svh] w-full overflow-hidden">
-      <div className="from-background via-background/20 absolute inset-0 bg-linear-to-t to-transparent" />
+    <div className="relative h-[80svh] w-full overflow-hidden bg-muted">
+      <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent" />
 
       <div className="absolute inset-0 container mx-auto flex flex-col justify-end gap-4 p-6 md:p-12 lg:p-16">
-        <Skeleton className="bg-secondary/50 h-6 w-32 rounded-full" />
-        <Skeleton className="bg-secondary/50 h-12 w-3/4 md:h-20" />
-        <Skeleton className="bg-secondary/50 h-20 w-1/2" />
-        <Skeleton className="bg-secondary/50 h-12 w-40 rounded-full" />
+        <Skeleton className="h-6 w-32 rounded-full bg-secondary/50" />
+        <Skeleton className="h-12 w-3/4 bg-secondary/50 md:h-20" />
+        <Skeleton className="h-20 w-1/2 bg-secondary/50" />
+        <Skeleton className="h-12 w-40 rounded-full bg-secondary/50" />
       </div>
     </div>
   );
