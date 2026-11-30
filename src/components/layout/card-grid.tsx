@@ -2,6 +2,7 @@ import type { ComponentProps } from "react";
 
 import { CardSkeleton } from "@/components/layout/card-skeleton";
 import { RESULTS_PER_PAGE } from "@/config/constants";
+import { placeholderKeys } from "@/utils/placeholder-keys";
 
 // Cards visible when a list opens on a phone (two rows of two): their images
 // load at once, the rest lazily.
@@ -18,8 +19,8 @@ export function CardGrid({ children }: ComponentProps<"div">) {
 export function CardGridSkeleton() {
   return (
     <CardGrid>
-      {Array.from({ length: RESULTS_PER_PAGE }).map((_, index) => (
-        <CardSkeleton key={index} />
+      {placeholderKeys(RESULTS_PER_PAGE).map((placeholderKey) => (
+        <CardSkeleton key={placeholderKey} />
       ))}
     </CardGrid>
   );

@@ -26,7 +26,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
 
   return (
     <Link {...linkOptions} className="group block rounded-2xl">
-      <Card className="border-border/10 bg-card/50 relative h-full overflow-hidden pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
+      <Card className="relative h-full overflow-hidden border-border/10 bg-card/50 pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
           <PosterImage
             path={media.poster_path}
@@ -38,7 +38,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
           <Badge
             variant="secondary"
             size="md"
-            className="bg-background/90 absolute top-3 right-3 border border-white/10 font-bold shadow-sm backdrop-blur-xl"
+            className="absolute top-3 right-3 border border-white/10 bg-background/90 font-bold shadow-sm backdrop-blur-xl"
           >
             <StarIcon className="fill-primary text-primary" />
             <span>{formatVoteAverage(media.vote_average)}</span>
@@ -46,7 +46,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
         </div>
 
         <CardHeader>
-          <CardTitle className="group-hover:text-primary truncate text-base font-bold tracking-tight transition-colors">
+          <CardTitle className="truncate text-base font-bold tracking-tight transition-colors group-hover:text-primary">
             {title}
           </CardTitle>
           <CardDescription>{year}</CardDescription>

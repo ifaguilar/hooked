@@ -1,4 +1,5 @@
-import { type LucideIcon, MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export type ThemeValue = "light" | "dark" | "system";
 

@@ -12,6 +12,5 @@ export const Route = createFileRoute("/people/$personId")({
 });
 
 function RouteComponent() {
-  /* TODO: Fetch Person Data */
   return <PageContainer>Hello "/people/$personId"!</PageContainer>;
 }

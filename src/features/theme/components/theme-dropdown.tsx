@@ -1,5 +1,6 @@
 import { CheckIcon } from "lucide-react";
-import { type ComponentProps, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
+import type { ComponentProps } from "react";
 
 import { Button } from "@/components/ui/button";
 import {

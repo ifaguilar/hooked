@@ -17,13 +17,13 @@ const SIZES = {
   profile: { src: "h632", srcSet: ["w185", "h632"] },
 } as const;
 
-interface PosterImageProps {
+type PosterImageProps = {
   path: string | null | undefined;
   kind?: keyof typeof SIZES;
   /** Load at once: only for cards visible when the page opens. */
   priority?: boolean;
   className?: string;
-}
+};
 
 // Decorative: the card's title names the link.
 export function PosterImage({
@@ -32,7 +32,9 @@ export function PosterImage({
   priority,
   className,
 }: PosterImageProps) {
-  if (!path) return null;
+  if (!path) {
+    return null;
+  }
 
   return (
     <img

@@ -24,9 +24,9 @@ import styles from "@/styles.css?url";
 const LIGHT_BACKGROUND = "#ffffff";
 const DARK_BACKGROUND = "#0a0a0a";
 
-interface RouterContext {
+type RouterContext = {
   queryClient: QueryClient;
-}
+};
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => {

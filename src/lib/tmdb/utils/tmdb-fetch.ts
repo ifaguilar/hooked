@@ -6,9 +6,9 @@ import { DEFAULT_TMDB_PARAMS } from "@/lib/tmdb/utils/constants";
 
 const HTTP_NOT_FOUND = 404;
 
-export interface TMDBFetchOptions {
+export type TMDBFetchOptions = {
   params?: Record<string, string | number | boolean>;
-}
+};
 
 export const tmdbFetch = createServerOnlyFn(
   async <T>(path: string, { params }: TMDBFetchOptions = {}): Promise<T> => {
@@ -32,7 +32,9 @@ export const tmdbFetch = createServerOnlyFn(
       },
     });
 
-    if (response.status === HTTP_NOT_FOUND) throw notFound();
+    if (response.status === HTTP_NOT_FOUND) {
+      throw notFound();
+    }
 
     if (!response.ok) {
       throw new Error(

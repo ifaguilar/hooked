@@ -31,7 +31,7 @@ export function DesktopNavigation() {
                       key={subItem.href}
                       render={
                         <Link
-                          to={subItem.href!}
+                          to={subItem.href}
                           activeProps={{
                             "data-active": true,
                           }}

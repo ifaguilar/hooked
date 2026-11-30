@@ -5,21 +5,24 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  type CarouselOptions,
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import type { CarouselOptions } from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { VideoResult } from "@/lib/tmdb/types/model";
+import { placeholderKeys } from "@/utils/placeholder-keys";
+
+const SKELETON_TRAILER_COUNT = 3;
 
 const carouselOptions: Partial<CarouselOptions> = {
   align: "start",
   slidesToScroll: 1,
 };
 
-interface MediaDetailsTrailersProps {
+type MediaDetailsTrailersProps = {
   videos: VideoResult[];
-}
+};
 
 function getYouTubeTrailers(videos: VideoResult[]): VideoResult[] {
   return videos.filter((v) => v.site === "YouTube" && v.type === "Trailer");
@@ -28,7 +31,9 @@ function getYouTubeTrailers(videos: VideoResult[]): VideoResult[] {
 export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
   const trailers = getYouTubeTrailers(videos);
 
-  if (trailers.length === 0) return null;
+  if (trailers.length === 0) {
+    return null;
+  }
 
   return (
     <Carousel opts={carouselOptions} aria-label="Trailers">
@@ -54,12 +59,13 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="border-border/10 bg-muted relative aspect-video overflow-hidden rounded-2xl border shadow-md">
+      <div className="relative aspect-video overflow-hidden rounded-2xl border border-border/10 bg-muted shadow-md">
         {isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
             title={trailer.name}
             allow="autoplay; encrypted-media; picture-in-picture"
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
             allowFullScreen
             className="size-full"
           />
@@ -69,7 +75,7 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
           <button
             type="button"
             onClick={() => setIsPlaying(true)}
-            className="group/play focus-visible:ring-ring absolute inset-0 size-full outline-none focus-visible:ring-2"
+            className="group/play absolute inset-0 size-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <img
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
@@ -84,7 +90,7 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
           </button>
         )}
       </div>
-      <p className="text-muted-foreground truncate text-sm font-medium">
+      <p className="truncate text-sm font-medium text-muted-foreground">
         {trailer.name}
       </p>
     </div>
@@ -95,9 +101,9 @@ export function MediaDetailsTrailersSkeleton() {
   return (
     <Carousel opts={carouselOptions}>
       <CarouselContent className="-ml-4">
-        {Array.from({ length: 3 }).map((_, i) => (
+        {placeholderKeys(SKELETON_TRAILER_COUNT).map((placeholderKey) => (
           <CarouselItem
-            key={i}
+            key={placeholderKey}
             className="basis-full pl-4 sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
           >
             <div className="flex flex-col gap-2">

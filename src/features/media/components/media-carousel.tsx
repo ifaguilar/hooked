@@ -4,15 +4,15 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselNext,
-  type CarouselOptions,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import type { CarouselOptions } from "@/components/ui/carousel";
 import { RESULTS_PER_PAGE, SLIDES_TO_SCROLL } from "@/config/constants";
 import { MediaCard } from "@/features/media/components/media-card";
 import type { MediaItem } from "@/features/media/types";
 import type { Movie, TvShow } from "@/lib/tmdb/types/model";
+import { placeholderKeys } from "@/utils/placeholder-keys";
 
-// TODO: Check repeated type
 type MediaCarouselProps = (
   | { type: "movie"; items: Movie[] }
   | { type: "tv"; items: TvShow[] }
@@ -54,8 +54,8 @@ export function MediaCarouselSkeleton() {
   return (
     <Carousel opts={carouselOptions}>
       <CarouselContent>
-        {Array.from({ length: RESULTS_PER_PAGE }).map((_, index) => (
-          <CarouselItem key={index} className="basis-1/2 lg:basis-1/5">
+        {placeholderKeys(RESULTS_PER_PAGE).map((placeholderKey) => (
+          <CarouselItem key={placeholderKey} className="basis-1/2 lg:basis-1/5">
             <CardSkeleton />
           </CarouselItem>
         ))}

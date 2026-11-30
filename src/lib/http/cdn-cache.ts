@@ -1,11 +1,18 @@
-const HOUR_SECONDS = 60 * 60;
-const DAY_SECONDS = 24 * HOUR_SECONDS;
-const WEEK_SECONDS = 7 * DAY_SECONDS;
+import {
+  DAYS_PER_WEEK,
+  HOURS_PER_DAY,
+  MINUTES_PER_HOUR,
+  SECONDS_PER_MINUTE,
+} from "@/config/constants";
 
-export interface CdnCachePolicy {
+const HOUR_SECONDS = MINUTES_PER_HOUR * SECONDS_PER_MINUTE;
+const DAY_SECONDS = HOURS_PER_DAY * HOUR_SECONDS;
+const WEEK_SECONDS = DAYS_PER_WEEK * DAY_SECONDS;
+
+export type CdnCachePolicy = {
   maxAge: number;
   staleWhileRevalidate: number;
-}
+};
 
 // TMDB data changes about once a day, so a page or a data response is rendered
 // at most once a day per URL; visitors and bots get the cached copy.

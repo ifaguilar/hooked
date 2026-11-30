@@ -13,10 +13,12 @@ const files = (await readdir(ASSETS_DIR)).filter((file) =>
   file.endsWith(".js"),
 );
 
-let totalBytes = 0;
-for (const file of files) {
-  totalBytes += gzipSync(await readFile(join(ASSETS_DIR, file))).length;
-}
+const gzippedSizes = await Promise.all(
+  files.map(
+    async (file) => gzipSync(await readFile(join(ASSETS_DIR, file))).length,
+  ),
+);
+const totalBytes = gzippedSizes.reduce((sum, size) => sum + size, 0);
 
 const totalKb = totalBytes / BYTES_PER_KB;
 const summary = `Client JS: ${totalKb.toFixed(1)} KB gzipped in ${files.length} files (budget ${BUDGET_KB} KB)`;

@@ -10,45 +10,61 @@ import {
 import { FIRST_PAGE, MAX_PAGES } from "@/config/constants";
 import type { FileRouteTypes } from "@/routeTree.gen";
 
-interface ListPaginationProps {
+type ListPaginationProps = {
   currentPage: number;
   totalPages: number;
   from: FileRouteTypes["fullPaths"];
+};
+
+type PaginationEntry =
+  | { kind: "page"; page: number }
+  | { kind: "ellipsis"; side: "start" | "end" };
+
+// Up to this many pages show without an ellipsis.
+const ALL_PAGES_LIMIT = 7;
+// Pages shown in a row next to the first or last page.
+const EDGE_RUN = 5;
+// Pages shown on each side of the current one in the middle.
+const SIBLINGS = 1;
+
+function pageRange(start: number, end: number): PaginationEntry[] {
+  return Array.from({ length: end - start + 1 }, (_, offset) => ({
+    kind: "page",
+    page: start + offset,
+  }));
 }
 
-function isEllipsis(item: number | string): item is "ellipsis" {
-  return item === "ellipsis";
-}
-
-function getPaginationItems(currentPage: number, maxPages: number) {
-  if (maxPages <= 7) {
-    return Array.from({ length: maxPages }).map((_, index) => index + 1);
+function getPaginationItems(
+  currentPage: number,
+  maxPages: number,
+): PaginationEntry[] {
+  if (maxPages <= ALL_PAGES_LIMIT) {
+    return pageRange(FIRST_PAGE, maxPages);
   }
 
-  if (currentPage <= 4) {
-    return [FIRST_PAGE, 2, 3, 4, 5, "ellipsis", maxPages];
+  const first: PaginationEntry = { kind: "page", page: FIRST_PAGE };
+  const last: PaginationEntry = { kind: "page", page: maxPages };
+  const startEllipsis: PaginationEntry = { kind: "ellipsis", side: "start" };
+  const endEllipsis: PaginationEntry = { kind: "ellipsis", side: "end" };
+
+  if (currentPage < FIRST_PAGE + EDGE_RUN - SIBLINGS) {
+    return [...pageRange(FIRST_PAGE, EDGE_RUN), endEllipsis, last];
   }
 
-  if (currentPage >= maxPages - 3) {
+  if (currentPage > maxPages - EDGE_RUN + SIBLINGS) {
     return [
-      FIRST_PAGE,
-      "ellipsis",
-      maxPages - 4,
-      maxPages - 3,
-      maxPages - 2,
-      maxPages - 1,
-      maxPages,
+      first,
+      startEllipsis,
+      ...pageRange(maxPages - EDGE_RUN + 1, maxPages),
     ];
   }
 
   return [
-    FIRST_PAGE,
-    "ellipsis",
-    currentPage - 1,
-    currentPage,
-    currentPage + 1,
-    "ellipsis",
-    maxPages,
+    first,
+    startEllipsis,
+    ...pageRange(currentPage - SIBLINGS, currentPage + SIBLINGS),
+    endEllipsis,
+    last,
   ];
 }
 
@@ -79,25 +95,27 @@ export function ListPagination({
           />
         </PaginationItem>
 
-        {items.map((item, index) => (
-          <PaginationItem key={index}>
-            {isEllipsis(item) ? (
+        {items.map((item) =>
+          item.kind === "ellipsis" ? (
+            <PaginationItem key={`ellipsis-${item.side}`}>
               <PaginationEllipsis />
-            ) : (
+            </PaginationItem>
+          ) : (
+            <PaginationItem key={item.page}>
               <PaginationLink
                 from={from}
                 to="."
                 search={(prev) => ({
                   ...prev,
-                  page: item as number,
+                  page: item.page,
                 })}
-                isActive={currentPage === item}
+                isActive={currentPage === item.page}
               >
-                {item}
+                {item.page}
               </PaginationLink>
-            )}
-          </PaginationItem>
-        ))}
+            </PaginationItem>
+          ),
+        )}
 
         <PaginationItem>
           <PaginationNext

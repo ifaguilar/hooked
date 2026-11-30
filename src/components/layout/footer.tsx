@@ -9,7 +9,7 @@ export function Footer(props: ComponentProps<"footer">) {
       {...props}
       className="container mx-auto flex flex-col items-center justify-center gap-4 px-4 py-24"
     >
-      <span className="text-muted-foreground text-xs font-bold tracking-[0.2em] uppercase">
+      <span className="text-xs font-bold tracking-[0.2em] text-muted-foreground uppercase">
         Built by
       </span>
       <a
@@ -19,7 +19,7 @@ export function Footer(props: ComponentProps<"footer">) {
         aria-label="Isaac Aguilar (opens in a new tab)"
         className="rounded-lg transition-transform duration-300 hover:scale-110 active:scale-95"
       >
-        <BrandLogo className="text-foreground h-8 w-auto" />
+        <BrandLogo className="h-8 w-auto text-foreground" />
       </a>
     </footer>
   );
