@@ -21,7 +21,9 @@ export function getTMDBImageUrl(
   path: string | undefined,
   size: TMDBSize,
 ): string | undefined {
-  if (!path) return undefined;
+  if (!path) {
+    return undefined;
+  }
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
 
@@ -33,7 +35,9 @@ export function getTMDBImageSrcSet(
   path: string | undefined,
   sizes: readonly Exclude<TMDBSize, "original">[],
 ): string | undefined {
-  if (!path) return undefined;
+  if (!path) {
+    return undefined;
+  }
 
   return sizes
     .map((size) => `${getTMDBImageUrl(path, size)} ${TMDB_SIZE_WIDTHS[size]}w`)

@@ -1,10 +1,10 @@
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { formatMediaYear } from "@/utils/format";
 
-interface MediaWithArtwork {
+type MediaWithArtwork = {
   overview: string;
   backdrop_path?: string | null;
-}
+};
 
 // Only what the page head needs, so the loader doesn't serialize the whole
 // details object a second time next to the query cache.

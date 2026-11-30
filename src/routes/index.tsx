@@ -112,7 +112,9 @@ function FeaturedHero() {
 
   const allMedia = [...movies, ...tvShows];
 
-  if (allMedia.length === 0) return null;
+  if (allMedia.length === 0) {
+    return null;
+  }
 
   const randomIndex = Math.floor(randomMediaSeed * allMedia.length);
   const featured = allMedia[randomIndex];

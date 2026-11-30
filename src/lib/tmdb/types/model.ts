@@ -17,7 +17,7 @@ export type KnownForDepartment = "Acting";
 
 export type MediaType = "movie" | "tv";
 
-export interface Movie {
+export type Movie = {
   adult: boolean;
   backdrop_path: string | undefined;
   genre_ids: number[];
@@ -32,9 +32,9 @@ export interface Movie {
   video: boolean;
   vote_average: number;
   vote_count: number;
-}
+};
 
-export interface TvShow {
+export type TvShow = {
   adult: boolean;
   backdrop_path: string;
   genre_ids: number[];
@@ -49,9 +49,9 @@ export interface TvShow {
   name: string;
   vote_average: number;
   vote_count: number;
-}
+};
 
-export interface KnownFor {
+export type KnownFor = {
   adult: boolean;
   backdrop_path: null | string;
   id: number;
@@ -63,17 +63,17 @@ export interface KnownFor {
   original_language: OriginalLanguage;
   genre_ids: number[];
   popularity: number;
-  first_air_date?: Date;
+  first_air_date?: string;
   vote_average: number;
   vote_count: number;
   origin_country?: string[];
   title?: string;
   original_title?: string;
-  release_date?: Date;
+  release_date?: string;
   video?: boolean;
-}
+};
 
-export interface Person {
+export type Person = {
   adult: boolean;
   gender: number;
   id: number;
@@ -83,31 +83,30 @@ export interface Person {
   popularity: number;
   profile_path: string;
   known_for: KnownFor[];
-}
+};
 
 // ── Detail models ─────────────────────────────────────────────────────────────
-/* TODO: Check this AI generated types */
-export interface Genre {
+export type Genre = {
   id: number;
   name: string;
-}
+};
 
-export interface ProductionCompany {
+export type ProductionCompany = {
   id: number;
   name: string;
   logo_path: string | null;
   origin_country: string;
-}
+};
 
-export interface CastMember {
+export type CastMember = {
   id: number;
   name: string;
   character: string;
   profile_path: string | null;
   order: number;
-}
+};
 
-export interface VideoResult {
+export type VideoResult = {
   id: string;
   key: string;
   name: string;
@@ -115,9 +114,9 @@ export interface VideoResult {
   type: string;
   official: boolean;
   published_at: string;
-}
+};
 
-export interface MovieDetails extends Movie {
+export type MovieDetails = {
   genres: Genre[];
   runtime: number | null;
   status: string;
@@ -133,9 +132,9 @@ export interface MovieDetails extends Movie {
   similar: {
     results: Movie[];
   };
-}
+} & Movie;
 
-export interface TvShowDetails extends TvShow {
+export type TvShowDetails = {
   genres: Genre[];
   episode_run_time: number[];
   number_of_seasons: number;
@@ -153,4 +152,4 @@ export interface TvShowDetails extends TvShow {
   similar: {
     results: TvShow[];
   };
-}
+} & TvShow;

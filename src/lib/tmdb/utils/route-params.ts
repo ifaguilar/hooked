@@ -22,7 +22,9 @@ export function validateListSearch(
 
 /** A movie, TV show or person id: a positive integer, or a 404. */
 export function parseTMDBIdParam(value: string): number {
-  if (!TMDB_ID_PATTERN.test(value)) throw notFound();
+  if (!TMDB_ID_PATTERN.test(value)) {
+    throw notFound();
+  }
 
   return Number(value);
 }

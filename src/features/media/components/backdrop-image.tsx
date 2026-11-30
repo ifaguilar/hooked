@@ -4,15 +4,17 @@ import {
 } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { cn } from "@/utils/cn";
 
-interface BackdropImageProps {
+type BackdropImageProps = {
   path: string | null | undefined;
   className?: string;
-}
+};
 
 // The hero backdrop is the page's largest paint: fetched first, never lazy.
 // Decorative: the title is in the heading next to it.
 export function BackdropImage({ path, className }: BackdropImageProps) {
-  if (!path) return null;
+  if (!path) {
+    return null;
+  }
 
   return (
     <img

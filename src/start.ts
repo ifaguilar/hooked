@@ -7,10 +7,10 @@ import { setResponseHeaders } from "@tanstack/react-start/server";
 
 import {
   cdnCacheHeaders,
-  type CdnCachePolicy,
   DAILY_CACHE,
   NOT_FOUND_CACHE,
 } from "@/lib/http/cdn-cache";
+import type { CdnCachePolicy } from "@/lib/http/cdn-cache";
 
 const HTTP_OK = 200;
 const HTTP_MOVED_PERMANENTLY = 301;
@@ -35,7 +35,9 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
   async ({ next, handlerType }) => {
     const result = await next();
 
-    if (handlerType !== "router") return result;
+    if (handlerType !== "router") {
+      return result;
+    }
 
     const policy = PAGE_CACHE_BY_STATUS[result.response.status];
 
