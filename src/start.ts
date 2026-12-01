@@ -3,7 +3,7 @@ import {
   createMiddleware,
   createStart,
 } from "@tanstack/react-start";
-import { setResponseHeaders } from "@tanstack/react-start/server";
+import { getRequest, setResponseHeaders } from "@tanstack/react-start/server";
 
 import {
   cdnCacheHeaders,
@@ -53,13 +53,25 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
   },
 );
 
+// Start defines TSS_SERVER_FN_BASE at build time and routes by the same check.
+function isServerFnRequest(): boolean {
+  const base = process.env.TSS_SERVER_FN_BASE;
+
+  return !!base && new URL(getRequest().url).pathname.startsWith(base);
+}
+
 // Every server function is a public TMDB read. Headers are set only after the
 // handler succeeds, so a failed TMDB call or a rejected payload is never cached.
 const dataCacheMiddleware = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
     const result = await next();
 
-    setResponseHeaders(new Headers(cdnCacheHeaders(DAILY_CACHE, "payload")));
+    // Loaders call server functions in-process while a page renders. Headers set
+    // here would land on the page and win over the page middleware's, so
+    // `Netlify-Vary: query=payload` made every `?page=` share one cache entry.
+    if (isServerFnRequest()) {
+      setResponseHeaders(new Headers(cdnCacheHeaders(DAILY_CACHE, "payload")));
+    }
 
     return result;
   },
