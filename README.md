@@ -6,7 +6,7 @@ Built with TanStack Start (React, TypeScript), TanStack Query, Tailwind CSS and 
 
 ## Getting started
 
-Requires Node 22.12 or later and pnpm.
+Requires Node 26.13.1 or later and pnpm 12.23.0.
 
 ```sh
 pnpm install
