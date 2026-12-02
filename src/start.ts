@@ -10,7 +10,6 @@ import {
   DAILY_CACHE,
   NOT_FOUND_CACHE,
 } from "@/lib/http/cdn-cache";
-import type { CdnCachePolicy } from "@/lib/http/cdn-cache";
 
 const HTTP_OK = 200;
 const HTTP_MOVED_PERMANENTLY = 301;
@@ -19,12 +18,19 @@ const HTTP_NOT_FOUND = 404;
 
 // Pages: cache renders, canonical-URL redirects (they depend only on the URL)
 // and 404s. Errors are never cached.
-const PAGE_CACHE_BY_STATUS: Partial<Record<number, CdnCachePolicy>> = {
-  [HTTP_OK]: DAILY_CACHE,
-  [HTTP_MOVED_PERMANENTLY]: DAILY_CACHE,
-  [HTTP_TEMPORARY_REDIRECT]: DAILY_CACHE,
-  [HTTP_NOT_FOUND]: NOT_FOUND_CACHE,
-};
+const PAGE_HEADERS_BY_STATUS: Partial<Record<number, Record<string, string>>> =
+  {
+    [HTTP_OK]: cdnCacheHeaders(DAILY_CACHE, "page"),
+    // Netlify keys list pages on `page` alone, so a stored 301 from
+    // `?page=2&x=1` would answer `?page=2` too: a redirect to itself. Other
+    // CDNs key on the full URL and can keep it.
+    [HTTP_MOVED_PERMANENTLY]: {
+      ...cdnCacheHeaders(DAILY_CACHE, "page"),
+      "Netlify-CDN-Cache-Control": "no-store",
+    },
+    [HTTP_TEMPORARY_REDIRECT]: cdnCacheHeaders(DAILY_CACHE, "page"),
+    [HTTP_NOT_FOUND]: cdnCacheHeaders(NOT_FOUND_CACHE, "page"),
+  };
 
 // Start adds this by default only when there is no start.ts.
 const csrfMiddleware = createCsrfMiddleware({
@@ -39,14 +45,10 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
       return result;
     }
 
-    const policy = PAGE_CACHE_BY_STATUS[result.response.status];
+    const headers = PAGE_HEADERS_BY_STATUS[result.response.status];
 
-    if (policy) {
-      for (const [name, value] of Object.entries(
-        cdnCacheHeaders(policy, "page"),
-      )) {
-        result.response.headers.set(name, value);
-      }
+    for (const [name, value] of Object.entries(headers ?? {})) {
+      result.response.headers.set(name, value);
     }
 
     return result;

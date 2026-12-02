@@ -2,6 +2,9 @@
 command = "vite build"
 publish = "dist"
 
+[build.environment]
+NODE_VERSION = "26"
+
 [dev]
 command = "vite dev"
 port = 3000
