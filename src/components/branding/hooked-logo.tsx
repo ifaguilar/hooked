@@ -12,7 +12,7 @@ export function HookedLogo(props: ComponentProps<"svg">) {
     >
       <g clipPath="url(#hooked-logo)">
         <path
-          fill="#dc2626"
+          className="fill-red-600"
           d="M0 32C0 16.915 0 9.37258 4.68629 4.68629S16.915 0 32 0s22.6274 0 27.3138 4.68629C64 9.37258 64 16.915 64 32s0 22.6274-4.6862 27.3138C54.6274 64 47.085 64 32 64S9.37258 64 4.68629 59.3138C0 54.6274 0 47.085 0 32"
         />
         <path
