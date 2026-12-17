@@ -1,46 +1,51 @@
+import { lazyRouteComponent } from "@tanstack/react-router";
 import { SearchIcon } from "lucide-react";
+import { Suspense, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+
+const SearchDialogContent = lazyRouteComponent(
+  () => import("@/features/search/components/search-dialog-content"),
+  "SearchDialogContent",
+);
+
+function preloadContent() {
+  void SearchDialogContent.preload?.();
+}
 
 export function SearchDialog() {
+  const [open, setOpen] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
+
+  function handleOpenChange(nextOpen: boolean) {
+    setOpen(nextOpen);
+
+    if (nextOpen) {
+      setHasOpened(true);
+    }
+  }
+
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
-          <Button variant="ghost" size="icon" aria-label="Search">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Search"
+            onPointerEnter={preloadContent}
+            onFocus={preloadContent}
+          >
             <SearchIcon />
-            <span className="sr-only">Search</span>
           </Button>
         }
       />
-
-      <DialogContent showCloseButton={false}>
-        <DialogHeader className="sr-only">
-          <DialogTitle>Search</DialogTitle>
-          <DialogDescription>Search for a movie or TV show</DialogDescription>
-        </DialogHeader>
-        <div>
-          <InputGroup>
-            <InputGroupInput placeholder="Search for a movie or TV show..." />
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-          </InputGroup>
-        </div>
-      </DialogContent>
+      {hasOpened ? (
+        <Suspense fallback={null}>
+          <SearchDialogContent onSelect={() => setOpen(false)} />
+        </Suspense>
+      ) : null}
     </Dialog>
   );
 }
