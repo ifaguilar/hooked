@@ -1,4 +1,3 @@
-/// <reference lib="esnext.temporal" />
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
@@ -24,5 +23,5 @@ export const getPersonDetails = createServerFn()
       { params: { append_to_response: "combined_credits" } },
     );
 
-    return toPersonPage(details, Temporal.Now.plainDateISO("UTC"));
+    return toPersonPage(details, new Date());
   });

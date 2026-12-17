@@ -1,4 +1,3 @@
-/// <reference lib="esnext.temporal" />
 import type { MediaCardItem } from "@/features/media/types";
 import type {
   FilmographyCredit,
@@ -25,26 +24,37 @@ const TMDB_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HTTP_URL = /^https?:\/\//i;
 const LINE_BREAKS = /\n+/;
 
-function parseDate(
-  date: string | null | undefined,
-): Temporal.PlainDate | undefined {
+const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+function parseDate(date: string | null | undefined): Date | undefined {
   if (!date || !TMDB_DATE.test(date)) {
     return undefined;
   }
 
-  try {
-    return Temporal.PlainDate.from(date, { overflow: "reject" });
-  } catch {
+  const parsed = new Date(`${date}T00:00:00Z`);
+
+  if (Number.isNaN(parsed.getTime())) {
     return undefined;
   }
+
+  return parsed.toISOString().startsWith(date) ? parsed : undefined;
 }
 
-function formatDate(date: Temporal.PlainDate): string {
-  return date.toLocaleString("en-US", { dateStyle: "long" });
+function formatDate(date: Date): string {
+  return DATE_FORMAT.format(date);
 }
 
-function ageOn(birth: Temporal.PlainDate, on: Temporal.PlainDate): number {
-  return birth.until(on, { largestUnit: "years" }).years;
+function ageOn(birth: Date, on: Date): number {
+  const years = on.getUTCFullYear() - birth.getUTCFullYear();
+  const monthDifference = on.getUTCMonth() - birth.getUTCMonth();
+  const beforeBirthday =
+    monthDifference < 0 ||
+    (monthDifference === 0 && on.getUTCDate() < birth.getUTCDate());
+
+  return beforeBirthday ? years - 1 : years;
 }
 
 function isCastCredit(credit: PersonCredit): credit is PersonCastCredit {
@@ -195,7 +205,7 @@ function departmentCredits(credits: PersonCredit[]): FilmographyCredit[] {
         mediaType: credit.media_type,
         id: credit.id,
         title: creditTitle(credit),
-        year: parseDate(date)?.year.toString(),
+        year: parseDate(date)?.getUTCFullYear().toString(),
         roles: role ? [role] : [],
         episodeCount: episodes > 0 ? episodes : undefined,
       },
@@ -257,7 +267,7 @@ export function filmography(
 
 function birthAndDeath(
   details: PersonDetails,
-  today: Temporal.PlainDate,
+  today: Date,
 ): Pick<PersonPage, "born" | "died"> {
   const birth = parseDate(details.birthday);
   const death = parseDate(details.deathday);
@@ -279,10 +289,7 @@ function birthAndDeath(
   return { born, died };
 }
 
-export function toPersonPage(
-  details: PersonDetails,
-  today: Temporal.PlainDate,
-): PersonPage {
+export function toPersonPage(details: PersonDetails, today: Date): PersonPage {
   const credits: PersonCredit[] = [
     ...details.combined_credits.cast,
     ...details.combined_credits.crew,
