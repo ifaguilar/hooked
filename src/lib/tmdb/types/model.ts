@@ -13,7 +13,7 @@ export type OriginalLanguage =
   | "ru"
   | "zh";
 
-export type KnownForDepartment = "Acting";
+export type KnownForDepartment = string;
 
 export type MediaType = "movie" | "tv";
 
@@ -153,3 +153,53 @@ export type TvShowDetails = {
     results: TvShow[];
   };
 } & TvShow;
+
+type PersonCreditBase = {
+  adult: boolean;
+  id: number;
+  genre_ids: number[];
+  poster_path: string | null;
+  vote_average: number;
+  vote_count: number;
+};
+
+type PersonMovieCredit = PersonCreditBase & {
+  media_type: "movie";
+  title: string;
+  release_date?: string;
+};
+
+type PersonTvCredit = PersonCreditBase & {
+  media_type: "tv";
+  name: string;
+  first_air_date?: string;
+  episode_count?: number;
+};
+
+export type PersonCastCredit = (PersonMovieCredit | PersonTvCredit) & {
+  character?: string;
+};
+
+export type PersonCrewCredit = (PersonMovieCredit | PersonTvCredit) & {
+  department: string;
+  job: string;
+};
+
+export type PersonCredit = PersonCastCredit | PersonCrewCredit;
+
+export type PersonDetails = {
+  id: number;
+  name: string;
+  biography: string;
+  birthday: string | null;
+  deathday: string | null;
+  place_of_birth: string | null;
+  known_for_department: KnownForDepartment;
+  imdb_id: string | null;
+  homepage: string | null;
+  profile_path: string | null;
+  combined_credits: {
+    cast: PersonCastCredit[];
+    crew: PersonCrewCredit[];
+  };
+};

@@ -1,8 +1,8 @@
 import { linkOptions } from "@tanstack/react-router";
 
-import type { MediaItem } from "@/features/media/types";
+import type { MediaCardItem } from "@/features/media/types";
 
-export function getMediaDetails(item: MediaItem) {
+export function getMediaDetails(item: MediaCardItem) {
   if (item.type === "tv") {
     return {
       title: item.media.name,
