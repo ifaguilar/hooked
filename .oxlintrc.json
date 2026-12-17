@@ -61,13 +61,6 @@
     "typescript/no-non-null-assertion": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
     "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
-    "no-restricted-globals": [
-      "error",
-      {
-        "name": "Date",
-        "message": "Use Temporal instead of Date."
-      }
-    ],
     "import/no-unassigned-import": [
       "error",
       {
