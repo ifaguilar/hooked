@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { UserCircle2 } from "lucide-react";
 
 import {
@@ -54,7 +55,11 @@ function CastCard({ member }: { member: CastMember }) {
   const imageUrl = getTMDBImageUrl(member.profile_path ?? undefined, "w185");
 
   return (
-    <div className="flex flex-col items-center gap-2 text-center">
+    <Link
+      to="/people/$personId"
+      params={{ personId: member.id }}
+      className="group flex flex-col items-center gap-2 rounded-2xl text-center"
+    >
       <div className="relative size-16 overflow-hidden rounded-full border-2 border-border/20 bg-muted shadow-md sm:size-20 lg:size-24">
         {imageUrl ? (
           <img
@@ -70,14 +75,14 @@ function CastCard({ member }: { member: CastMember }) {
         )}
       </div>
       <div className="w-full">
-        <p className="truncate text-xs leading-tight font-semibold sm:text-sm">
+        <p className="truncate text-xs leading-tight font-semibold transition-colors group-hover:text-primary sm:text-sm">
           {member.name}
         </p>
         <p className="truncate text-xs leading-tight text-muted-foreground">
           {member.character}
         </p>
       </div>
-    </div>
+    </Link>
   );
 }
 

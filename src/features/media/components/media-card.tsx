@@ -9,11 +9,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PosterImage } from "@/features/media/components/poster-image";
-import type { MediaItem } from "@/features/media/types";
+import type { MediaCardItem } from "@/features/media/types";
 import { getMediaDetails } from "@/features/media/utils/details";
 import { formatMediaYear, formatVoteAverage } from "@/utils/format";
 
-type MediaCardProps = MediaItem & {
+type MediaCardProps = MediaCardItem & {
   /** Load the poster at once: for cards visible when the page opens. */
   priority?: boolean;
 };
@@ -25,7 +25,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
   const year = formatMediaYear(date);
 
   return (
-    <Link {...linkOptions} className="group block rounded-2xl">
+    <Link {...linkOptions} className="group block h-full rounded-2xl">
       <Card className="relative h-full overflow-hidden border-border/10 bg-card/50 pt-0 shadow-sm backdrop-blur-sm hover:shadow-md">
         <div className="relative aspect-2/3 overflow-hidden">
           <PosterImage
@@ -46,7 +46,7 @@ export function MediaCard({ priority, ...props }: MediaCardProps) {
         </div>
 
         <CardHeader>
-          <CardTitle className="truncate text-base font-bold tracking-tight transition-colors group-hover:text-primary">
+          <CardTitle className="line-clamp-2 text-base font-bold tracking-tight transition-colors group-hover:text-primary">
             {title}
           </CardTitle>
           <CardDescription>{year}</CardDescription>

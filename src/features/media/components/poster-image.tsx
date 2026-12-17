@@ -22,6 +22,7 @@ type PosterImageProps = {
   kind?: keyof typeof SIZES;
   /** Load at once: only for cards visible when the page opens. */
   priority?: boolean;
+  sizes?: string;
   className?: string;
 };
 
@@ -30,6 +31,7 @@ export function PosterImage({
   path,
   kind = "poster",
   priority,
+  sizes = CARD_SIZES,
   className,
 }: PosterImageProps) {
   if (!path) {
@@ -40,7 +42,7 @@ export function PosterImage({
     <img
       src={getTMDBImageUrl(path, SIZES[kind].src)}
       srcSet={getTMDBImageSrcSet(path, SIZES[kind].srcSet)}
-      sizes={CARD_SIZES}
+      sizes={sizes}
       width={POSTER_WIDTH}
       height={POSTER_HEIGHT}
       alt=""
