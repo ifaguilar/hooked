@@ -75,13 +75,13 @@
     var(--color-neutral-50)
   );
   /* Dark mode uses a lighter red with dark text: no single red passes as both a fill and text. */
-  --primary: light-dark(var(--color-red-700), var(--color-red-500));
+  --primary: light-dark(var(--color-red-600), var(--color-red-400));
   --primary-foreground: light-dark(
-    var(--color-red-50),
+    var(--color-white),
     var(--color-neutral-950)
   );
   /* Moves away from the text color in each scheme; an opacity hover fails in dark mode. */
-  --primary-hover: light-dark(var(--color-red-800), var(--color-red-400));
+  --primary-hover: light-dark(var(--color-red-700), var(--color-red-300));
   --secondary: light-dark(var(--color-zinc-100), var(--color-zinc-800));
   --secondary-foreground: light-dark(
     var(--color-zinc-900),
