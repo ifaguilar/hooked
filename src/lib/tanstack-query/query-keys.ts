@@ -13,4 +13,5 @@ export const queryKeys = {
   TV_SHOW_DETAILS: ["tv-shows", "details"],
   PEOPLE: ["people"],
   POPULAR_PEOPLE: ["people", "popular"],
+  PERSON_DETAILS: ["people", "details"],
 } as const;

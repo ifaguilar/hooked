@@ -9,6 +9,7 @@ type PageHeadOptions = {
   title?: string;
   description?: string;
   image?: string;
+  card?: "summary" | "summary_large_image";
 };
 
 function truncate(text: string, maxLength: number) {
@@ -24,6 +25,7 @@ export function pageHead({
   title,
   description = SITE_DESCRIPTION,
   image,
+  card,
 }: PageHeadOptions = {}) {
   const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
   const summary = truncate(description, MAX_DESCRIPTION_LENGTH);
@@ -42,6 +44,7 @@ export function pageHead({
             { name: "twitter:image", content: image },
           ]
         : []),
+      ...(card ? [{ name: "twitter:card", content: card }] : []),
     ],
   };
 }

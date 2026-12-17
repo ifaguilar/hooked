@@ -129,8 +129,7 @@ function TrendingMovies() {
 
   return (
     <MediaCarousel
-      items={popularMovies.results}
-      type="movie"
+      items={popularMovies.results.map((media) => ({ type: "movie", media }))}
       label="Trending movies"
     />
   );
@@ -143,8 +142,7 @@ function TrendingTvShows() {
 
   return (
     <MediaCarousel
-      items={popularTvShows.results}
-      type="tv"
+      items={popularTvShows.results.map((media) => ({ type: "tv", media }))}
       label="Trending TV shows"
     />
   );
