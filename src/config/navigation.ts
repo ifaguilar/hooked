@@ -3,7 +3,7 @@ import type { LucideIcon } from "lucide-react";
 
 import type { FileRouteTypes } from "@/routeTree.gen";
 
-export type NavLink = {
+type NavLink = {
   title: string;
   href: FileRouteTypes["fullPaths"];
 };

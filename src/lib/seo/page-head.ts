@@ -1,6 +1,6 @@
 export const SITE_NAME = "Hooked";
 
-export const SITE_DESCRIPTION =
+const SITE_DESCRIPTION =
   "Browse popular, trending and top-rated movies, TV shows and people.";
 
 const MAX_DESCRIPTION_LENGTH = 160;

@@ -15,7 +15,7 @@ export const THEME_OPTIONS: readonly ThemeOption[] = [
   { value: "system", label: "System", icon: MonitorIcon },
 ];
 
-export const THEME_STORAGE_KEY = "theme";
+const THEME_STORAGE_KEY = "theme";
 
 export const DEFAULT_THEME: ThemeValue = "system";
 
