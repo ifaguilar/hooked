@@ -1,14 +1,39 @@
-import { notFound } from "@tanstack/react-router";
+import { isNotFound, notFound } from "@tanstack/react-router";
 import { createServerOnlyFn } from "@tanstack/react-start";
 
+import { FIRST_PAGE, MS_PER_SECOND } from "@/config/constants";
 import { serverEnv } from "@/config/server-env";
+import type { TMDBListParams, TMDBListResponse } from "@/lib/tmdb/types/api";
 import { DEFAULT_TMDB_PARAMS } from "@/lib/tmdb/utils/constants";
 
 const HTTP_NOT_FOUND = 404;
 
+const TIMEOUT_SECONDS = 5;
+const TIMEOUT_MS = TIMEOUT_SECONDS * MS_PER_SECOND;
+
 export type TMDBFetchOptions = {
   params?: Record<string, string | number | boolean>;
 };
+
+async function requestTMDB<T>(url: URL): Promise<T> {
+  const response = await fetch(url, {
+    headers: {
+      accept: "application/json",
+      Authorization: `Bearer ${serverEnv.TMDB_API_KEY}`,
+    },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+
+  if (response.status === HTTP_NOT_FOUND) {
+    throw notFound();
+  }
+
+  if (!response.ok) {
+    throw new Error(`TMDB API error: ${response.status}`);
+  }
+
+  return response.json();
+}
 
 export const tmdbFetch = createServerOnlyFn(
   async <T>(path: string, { params }: TMDBFetchOptions = {}): Promise<T> => {
@@ -25,23 +50,29 @@ export const tmdbFetch = createServerOnlyFn(
       }
     });
 
-    const response = await fetch(url, {
-      headers: {
-        accept: "application/json",
-        Authorization: `Bearer ${serverEnv.TMDB_API_KEY}`,
-      },
-    });
+    try {
+      return await requestTMDB<T>(url);
+    } catch (error) {
+      if (!isNotFound(error)) {
+        console.error(`TMDB request failed: ${path}`, error);
+      }
 
-    if (response.status === HTTP_NOT_FOUND) {
+      throw error;
+    }
+  },
+);
+
+export const tmdbFetchList = createServerOnlyFn(
+  async <T>(
+    path: string,
+    params: TMDBListParams,
+  ): Promise<TMDBListResponse<T>> => {
+    const list = await tmdbFetch<TMDBListResponse<T>>(path, { params });
+
+    if (params.page > Math.max(FIRST_PAGE, list.total_pages)) {
       throw notFound();
     }
 
-    if (!response.ok) {
-      throw new Error(
-        `TMDB API error: ${response.status} ${response.statusText}`,
-      );
-    }
-
-    return response.json();
+    return list;
   },
 );
