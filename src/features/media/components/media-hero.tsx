@@ -19,7 +19,7 @@ export function MediaHero(props: MediaItem) {
   const rating = formatVoteAverage(media.vote_average);
 
   return (
-    <div className="relative flex h-[80svh] w-full flex-col justify-end overflow-hidden bg-muted">
+    <div className="relative flex min-h-[80svh] w-full flex-col justify-end overflow-hidden bg-muted">
       <BackdropImage path={media.backdrop_path} className="object-top" />
       <div className="absolute inset-0 bg-linear-to-r from-background/40 via-transparent to-transparent" />
 
@@ -42,7 +42,9 @@ export function MediaHero(props: MediaItem) {
             </span>
           </div>
 
-          <TypographyH1 className="md:text-6xl">{title}</TypographyH1>
+          <TypographyH1 className="md:text-5xl lg:text-6xl">
+            {title}
+          </TypographyH1>
 
           <p className="line-clamp-3 max-w-2xl text-lg leading-relaxed font-medium text-muted-foreground">
             {media.overview}

@@ -55,7 +55,7 @@ function TvShowDetailsPage() {
         <TvShowDetailsHero tvShowId={tvShowId} />
       </Suspense>
 
-      <PageContainer>
+      <PageContainer className="lg:px-16">
         <Suspense
           fallback={
             <>
