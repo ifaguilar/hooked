@@ -42,7 +42,7 @@ function HomePage() {
       <Suspense fallback={<MediaHeroSkeleton />}>
         <FeaturedHero />
       </Suspense>
-      <PageContainer>
+      <PageContainer className="lg:px-16">
         <PageSection>
           <div className="flex items-center justify-between">
             <TypographyH2>Trending Movies</TypographyH2>

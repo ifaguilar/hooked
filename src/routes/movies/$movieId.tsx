@@ -55,7 +55,7 @@ function MovieDetailsPage() {
         <MovieDetailsHero movieId={movieId} />
       </Suspense>
 
-      <PageContainer>
+      <PageContainer className="lg:px-16">
         <Suspense
           fallback={
             <>
