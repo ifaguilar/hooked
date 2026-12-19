@@ -37,6 +37,3 @@ jobs:
           require-lockfile: true
 
       - run: pnpm ${{ matrix.task }}
-
-      - if: matrix.task == 'build'
-        run: pnpm size

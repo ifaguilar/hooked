@@ -29,12 +29,15 @@ type RouterContext = {
 };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
-  head: () => {
+  head: ({ match }) => {
+    // oxlint-disable-next-line eslint/no-underscore-dangle
+    const title = match._notFound ? "Page not found" : undefined;
+
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        ...pageHead().meta,
+        ...pageHead({ title }).meta,
         { property: "og:site_name", content: SITE_NAME },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },

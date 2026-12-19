@@ -203,3 +203,29 @@ export type PersonDetails = {
     crew: PersonCrewCredit[];
   };
 };
+
+type MultiSearchBase = {
+  adult?: boolean;
+  id: number;
+};
+
+export type MultiSearchItem =
+  | (MultiSearchBase & {
+      media_type: "movie";
+      title: string;
+      release_date?: string;
+      poster_path: string | null;
+    })
+  | (MultiSearchBase & {
+      media_type: "tv";
+      name: string;
+      first_air_date?: string;
+      poster_path: string | null;
+    })
+  | (MultiSearchBase & {
+      media_type: "person";
+      name: string;
+      known_for_department?: string | null;
+      profile_path: string | null;
+    })
+  | (MultiSearchBase & { media_type: "collection" });

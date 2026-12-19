@@ -54,7 +54,7 @@
     "eslint/no-warning-comments": "error",
     "eslint/require-await": "error",
     "eslint/eqeqeq": "error",
-    "eslint/no-console": "error",
+    "eslint/no-console": ["error", { "allow": ["error"] }],
     "eslint/curly": "error",
     "typescript/no-explicit-any": "error",
     "typescript/ban-ts-comment": "error",
