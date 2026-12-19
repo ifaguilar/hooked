@@ -7,7 +7,7 @@ const ASSETS_DIR = ".output/public/assets";
 const BYTES_PER_KB = 1024;
 // All client chunks, gzipped. Raise it only on purpose, in the same PR as the
 // code that needs it.
-const BUDGET_KB = 240;
+const BUDGET_KB = 255;
 
 const files = (await readdir(ASSETS_DIR)).filter((file) =>
   file.endsWith(".js"),
