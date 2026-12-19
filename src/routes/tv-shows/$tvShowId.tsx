@@ -6,6 +6,10 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageSection } from "@/components/layout/page-section";
 import { TypographyH2 } from "@/components/ui/typography";
 import {
+  MediaCarousel,
+  MediaCarouselSkeleton,
+} from "@/features/media/components/media-carousel";
+import {
   MediaDetailsCast,
   MediaDetailsCastSkeleton,
 } from "@/features/media/components/media-details-cast";
@@ -13,10 +17,6 @@ import {
   MediaDetailsHero,
   MediaDetailsHeroSkeleton,
 } from "@/features/media/components/media-details-hero";
-import {
-  MediaDetailsSimilar,
-  MediaDetailsSimilarSkeleton,
-} from "@/features/media/components/media-details-similar";
 import {
   MediaDetailsStats,
   MediaDetailsStatsSkeleton,
@@ -70,7 +70,7 @@ function TvShowDetailsPage() {
               </PageSection>
               <PageSection>
                 <TypographyH2>More Like This</TypographyH2>
-                <MediaDetailsSimilarSkeleton />
+                <MediaCarouselSkeleton />
               </PageSection>
             </>
           }
@@ -118,7 +118,13 @@ function TvShowDetailsSections({ tvShowId }: { tvShowId: number }) {
       {tvShow.similar.results.length > 0 ? (
         <PageSection>
           <TypographyH2>More Like This</TypographyH2>
-          <MediaDetailsSimilar type="tv" items={tvShow.similar.results} />
+          <MediaCarousel
+            items={tvShow.similar.results.map((media) => ({
+              type: "tv",
+              media,
+            }))}
+            label="More like this"
+          />
         </PageSection>
       ) : null}
     </>

@@ -11,6 +11,7 @@ import {
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { NavigationProgress } from "@/components/navigation/navigation-progress";
 import { RouterNotFound } from "@/components/router-states/router-not-found";
 import { clientEnv } from "@/config/client-env";
 import { THEME_SCRIPT } from "@/features/theme/utils/theme";
@@ -98,6 +99,7 @@ function RootComponent() {
       <body>
         <div className="flex min-h-svh flex-col">
           <Header />
+          <NavigationProgress />
           <main className="flex-1">
             <Outlet />
           </main>

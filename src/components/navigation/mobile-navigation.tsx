@@ -19,7 +19,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navItems } from "@/utils/nav-items";
+import { navItems } from "@/config/navigation";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
