@@ -11,7 +11,7 @@ import type {
 } from "@/lib/tmdb/types/model";
 import { toHttpUrl } from "@/utils/format";
 
-export const KNOWN_FOR_COUNT = 10;
+const KNOWN_FOR_COUNT = 10;
 
 const ACTING_DEPARTMENT = "Acting";
 const APPEARANCES_DEPARTMENT = "Appearances";
@@ -135,7 +135,7 @@ function byVoteCount(a: PersonCredit, b: PersonCredit): number {
   return b.vote_count - a.vote_count;
 }
 
-export function knownFor(
+function knownFor(
   credits: PersonCredit[],
   department: string,
 ): MediaCardItem[] {
@@ -215,7 +215,7 @@ function departmentCredits(credits: PersonCredit[]): FilmographyCredit[] {
   return [...rows.values()].toSorted(compareRows).map((row) => row.credit);
 }
 
-export function filmography(
+function filmography(
   credits: PersonCredit[],
   mainDepartment: string,
 ): FilmographyDepartment[] {
