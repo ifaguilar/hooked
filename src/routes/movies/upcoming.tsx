@@ -1,72 +1,35 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Suspense } from "react";
 
-import {
-  CardGrid,
-  CardGridSkeleton,
-  PRIORITY_CARD_COUNT,
-} from "@/components/layout/card-grid";
-import { ListPagination } from "@/components/layout/list-pagination";
-import { PageContainer } from "@/components/layout/page-container";
-import { PageSection } from "@/components/layout/page-section";
-import { TypographyH2 } from "@/components/ui/typography";
+import { ListPage } from "@/components/layout/list-page";
 import { MediaCard } from "@/features/media/components/media-card";
 import { movieQueries } from "@/features/movies/api/queries";
-import { redirectToCanonicalPage } from "@/lib/router/redirect-to-canonical-page";
-import { pageHead } from "@/lib/seo/page-head";
-import { validateListSearch } from "@/lib/tmdb/utils/route-params";
+import { listRouteOptions } from "@/lib/router/list-route-options";
 
 export const Route = createFileRoute("/movies/upcoming")({
-  component: UpcomingMoviesPage,
-  validateSearch: validateListSearch,
-  beforeLoad: ({ location, search }) =>
-    redirectToCanonicalPage(location, search.page),
-  loaderDeps: ({ search }) => ({
-    page: search.page,
+  ...listRouteOptions({
+    title: "Upcoming Movies",
+    query: movieQueries.upcoming,
   }),
-  loader: async ({ context, deps }) => {
-    await context.queryClient.ensureQueryData(movieQueries.upcoming(deps));
-  },
-  head: () => pageHead({ title: "Upcoming Movies" }),
+  component: UpcomingMoviesPage,
 });
 
 function UpcomingMoviesPage() {
-  return (
-    <PageContainer>
-      <PageSection>
-        <TypographyH2>Upcoming</TypographyH2>
-        <Suspense fallback={<CardGridSkeleton />}>
-          <UpcomingMoviesList />
-        </Suspense>
-      </PageSection>
-    </PageContainer>
-  );
-}
-
-function UpcomingMoviesList() {
-  const search = Route.useSearch();
-  const { data: upcomingMovies } = useSuspenseQuery(
-    movieQueries.upcoming(search),
-  );
+  const { data } = useSuspenseQuery(movieQueries.upcoming(Route.useSearch()));
 
   return (
-    <>
-      <CardGrid>
-        {upcomingMovies.results.map((movie, index) => (
-          <MediaCard
-            key={movie.id}
-            priority={index < PRIORITY_CARD_COUNT}
-            media={movie}
-            type="movie"
-          />
-        ))}
-      </CardGrid>
-      <ListPagination
-        currentPage={upcomingMovies.page}
-        totalPages={upcomingMovies.total_pages}
-        from={Route.fullPath}
-      />
-    </>
+    <ListPage
+      heading="Upcoming"
+      list={data}
+      from={Route.fullPath}
+      renderCard={(media, priority) => (
+        <MediaCard
+          key={media.id}
+          type="movie"
+          media={media}
+          priority={priority}
+        />
+      )}
+    />
   );
 }
