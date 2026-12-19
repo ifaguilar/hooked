@@ -3,7 +3,6 @@ import { PlayCircle, StarIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TypographyH1 } from "@/components/ui/typography";
 import { BackdropImage } from "@/features/media/components/backdrop-image";
 import type { MediaItem } from "@/features/media/types";
@@ -23,7 +22,6 @@ export function MediaHero(props: MediaItem) {
       <BackdropImage path={media.backdrop_path} className="object-top" />
       <div className="absolute inset-0 bg-linear-to-r from-background/40 via-transparent to-transparent" />
 
-      {/* Text sits on a near-solid band that grows with it, so it stays readable over any image. */}
       <div className="relative bg-linear-to-t from-background to-background/90">
         <div className="absolute inset-x-0 bottom-full h-32 bg-linear-to-t from-background/90 to-transparent" />
         <div className="container mx-auto flex flex-col gap-4 p-6 md:p-12 lg:p-16">
@@ -63,21 +61,6 @@ export function MediaHero(props: MediaItem) {
             View Details
           </Link>
         </div>
-      </div>
-    </div>
-  );
-}
-
-export function MediaHeroSkeleton() {
-  return (
-    <div className="relative h-[80svh] w-full overflow-hidden bg-muted">
-      <div className="absolute inset-0 bg-linear-to-t from-background via-background/20 to-transparent" />
-
-      <div className="absolute inset-0 container mx-auto flex flex-col justify-end gap-4 p-6 md:p-12 lg:p-16">
-        <Skeleton className="h-6 w-32 rounded-full bg-secondary/50" />
-        <Skeleton className="h-12 w-3/4 bg-secondary/50 md:h-20" />
-        <Skeleton className="h-20 w-1/2 bg-secondary/50" />
-        <Skeleton className="h-12 w-40 rounded-full bg-secondary/50" />
       </div>
     </div>
   );
