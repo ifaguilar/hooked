@@ -1,6 +1,7 @@
-import { ExternalLinkIcon, UserCircle2 } from "lucide-react";
-import type { ReactNode } from "react";
+import { UserCircle2 } from "lucide-react";
 
+import { ExternalLink } from "@/components/layout/external-link";
+import { Fact } from "@/components/layout/fact";
 import { TypographyH1 } from "@/components/ui/typography";
 import { PosterImage } from "@/features/media/components/poster-image";
 import type { PersonPage } from "@/features/people/types";
@@ -74,30 +75,5 @@ export function PersonHero({ person }: PersonHeroProps) {
         </div>
       </div>
     </div>
-  );
-}
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-        {label}
-      </dt>
-      <dd className="text-sm font-semibold">{children}</dd>
-    </div>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex items-center gap-1 text-primary underline-offset-4 hover:underline"
-    >
-      {children}
-      <ExternalLinkIcon className="size-3.5" />
-    </a>
   );
 }
