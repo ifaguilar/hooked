@@ -9,7 +9,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { navItems } from "@/utils/nav-items";
+import { navItems } from "@/config/navigation";
 
 export function DesktopNavigation() {
   return (
