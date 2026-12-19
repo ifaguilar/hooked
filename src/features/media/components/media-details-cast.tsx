@@ -9,36 +9,25 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import type { CarouselOptions } from "@/components/ui/carousel";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { CastMember } from "@/lib/tmdb/types/model";
+import type { MediaPageCastMember } from "@/features/media/types";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
-import { placeholderKeys } from "@/utils/placeholder-keys";
 
 const carouselOptions: Partial<CarouselOptions> = {
   align: "start",
   slidesToScroll: 3,
 };
 
-const MAX_CAST = 20;
-const SKELETON_CAST_COUNT = 8;
-
 type MediaDetailsCastProps = {
-  cast: CastMember[];
+  cast: MediaPageCastMember[];
 };
 
 export function MediaDetailsCast({ cast }: MediaDetailsCastProps) {
-  const topCast = cast.slice(0, MAX_CAST);
-
-  if (topCast.length === 0) {
-    return null;
-  }
-
   return (
     <Carousel opts={carouselOptions} aria-label="Top billed cast">
       <CarouselContent className="-ml-3">
-        {topCast.map((member) => (
+        {cast.map((member) => (
           <CarouselItem
-            key={member.id}
+            key={member.creditId}
             className="basis-1/3 pl-3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
           >
             <CastCard member={member} />
@@ -51,13 +40,13 @@ export function MediaDetailsCast({ cast }: MediaDetailsCastProps) {
   );
 }
 
-function CastCard({ member }: { member: CastMember }) {
-  const imageUrl = getTMDBImageUrl(member.profile_path ?? undefined, "w185");
+function CastCard({ member }: { member: MediaPageCastMember }) {
+  const imageUrl = getTMDBImageUrl(member.profilePath, "w185");
 
   return (
     <Link
       to="/people/$personId"
-      params={{ personId: member.id }}
+      params={{ personId: member.personId }}
       className="group flex flex-col items-center gap-2 rounded-2xl text-center"
     >
       <div className="relative size-16 overflow-hidden rounded-full border-2 border-border/20 bg-muted shadow-md sm:size-20 lg:size-24">
@@ -83,28 +72,5 @@ function CastCard({ member }: { member: CastMember }) {
         </p>
       </div>
     </Link>
-  );
-}
-
-export function MediaDetailsCastSkeleton() {
-  return (
-    <Carousel opts={carouselOptions}>
-      <CarouselContent className="-ml-3">
-        {placeholderKeys(SKELETON_CAST_COUNT).map((placeholderKey) => (
-          <CarouselItem
-            key={placeholderKey}
-            className="basis-1/3 pl-3 sm:basis-1/4 md:basis-1/5 lg:basis-[12.5%]"
-          >
-            <div className="flex flex-col items-center gap-2">
-              <Skeleton className="size-16 rounded-full sm:size-20 lg:size-24" />
-              <Skeleton className="h-3 w-16" />
-              <Skeleton className="h-3 w-12" />
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
   );
 }

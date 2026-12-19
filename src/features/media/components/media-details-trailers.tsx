@@ -9,11 +9,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import type { CarouselOptions } from "@/components/ui/carousel";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { VideoResult } from "@/lib/tmdb/types/model";
-import { placeholderKeys } from "@/utils/placeholder-keys";
-
-const SKELETON_TRAILER_COUNT = 3;
+import type { MediaPageTrailer } from "@/features/media/types";
 
 const carouselOptions: Partial<CarouselOptions> = {
   align: "start",
@@ -21,20 +17,10 @@ const carouselOptions: Partial<CarouselOptions> = {
 };
 
 type MediaDetailsTrailersProps = {
-  videos: VideoResult[];
+  trailers: MediaPageTrailer[];
 };
 
-function getYouTubeTrailers(videos: VideoResult[]): VideoResult[] {
-  return videos.filter((v) => v.site === "YouTube" && v.type === "Trailer");
-}
-
-export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
-  const trailers = getYouTubeTrailers(videos);
-
-  if (trailers.length === 0) {
-    return null;
-  }
-
+export function MediaDetailsTrailers({ trailers }: MediaDetailsTrailersProps) {
   return (
     <Carousel opts={carouselOptions} aria-label="Trailers">
       <CarouselContent className="-ml-4">
@@ -53,7 +39,7 @@ export function MediaDetailsTrailers({ videos }: MediaDetailsTrailersProps) {
   );
 }
 
-function TrailerCard({ trailer }: { trailer: VideoResult }) {
+function TrailerCard({ trailer }: { trailer: MediaPageTrailer }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const videoId = encodeURIComponent(trailer.key);
 
@@ -70,8 +56,6 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
             className="size-full"
           />
         ) : (
-          // The player loads only on click: each embed is about 1 MB of
-          // third-party script.
           <button
             type="button"
             onClick={() => setIsPlaying(true)}
@@ -94,27 +78,5 @@ function TrailerCard({ trailer }: { trailer: VideoResult }) {
         {trailer.name}
       </p>
     </div>
-  );
-}
-
-export function MediaDetailsTrailersSkeleton() {
-  return (
-    <Carousel opts={carouselOptions}>
-      <CarouselContent className="-ml-4">
-        {placeholderKeys(SKELETON_TRAILER_COUNT).map((placeholderKey) => (
-          <CarouselItem
-            key={placeholderKey}
-            className="basis-full pl-4 sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
-          >
-            <div className="flex flex-col gap-2">
-              <Skeleton className="aspect-video w-full rounded-2xl" />
-              <Skeleton className="h-4 w-3/4" />
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious />
-      <CarouselNext />
-    </Carousel>
   );
 }
