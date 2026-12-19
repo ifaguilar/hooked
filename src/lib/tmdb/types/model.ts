@@ -1,5 +1,3 @@
-export type KnownForDepartment = string;
-
 export type MediaType = "movie" | "tv";
 
 export type Movie = {
@@ -36,7 +34,7 @@ export type TvShow = {
   vote_count: number;
 };
 
-export type KnownFor = {
+type KnownFor = {
   adult: boolean;
   backdrop_path: null | string;
   id: number;
@@ -62,7 +60,7 @@ export type Person = {
   adult: boolean;
   gender: number;
   id: number;
-  known_for_department: KnownForDepartment;
+  known_for_department: string;
   name: string;
   original_name: string;
   popularity: number;
@@ -70,7 +68,7 @@ export type Person = {
   known_for: KnownFor[];
 };
 
-export type Genre = {
+type Genre = {
   id: number;
   name: string;
 };
@@ -170,7 +168,7 @@ export type PersonDetails = {
   birthday: string | null;
   deathday: string | null;
   place_of_birth: string | null;
-  known_for_department: KnownForDepartment;
+  known_for_department: string;
   imdb_id: string | null;
   homepage: string | null;
   profile_path: string | null;
