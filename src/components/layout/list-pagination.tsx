@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/pagination";
 import { FIRST_PAGE, MAX_PAGES } from "@/config/constants";
 import type { FileRouteTypes } from "@/routeTree.gen";
+import { cn } from "@/utils/cn";
 
 type ListPaginationProps = {
   currentPage: number;
@@ -78,8 +79,8 @@ export function ListPagination({
 
   return (
     <Pagination>
-      <PaginationContent>
-        <PaginationItem>
+      <PaginationContent className="min-w-0 gap-0.5 sm:gap-1">
+        <PaginationItem className="min-w-0">
           <PaginationPrevious
             from={from}
             to="."
@@ -89,19 +90,20 @@ export function ListPagination({
             })}
             aria-disabled={currentPage <= FIRST_PAGE}
             disabled={currentPage <= FIRST_PAGE}
-            className={
-              currentPage <= FIRST_PAGE ? "pointer-events-none opacity-50" : ""
-            }
+            className={cn(
+              "max-w-full max-sm:w-9 max-sm:px-0!",
+              currentPage <= FIRST_PAGE && "pointer-events-none opacity-50",
+            )}
           />
         </PaginationItem>
 
         {items.map((item) =>
           item.kind === "ellipsis" ? (
-            <PaginationItem key={`ellipsis-${item.side}`}>
-              <PaginationEllipsis />
+            <PaginationItem key={`ellipsis-${item.side}`} className="min-w-0">
+              <PaginationEllipsis className="max-w-full" />
             </PaginationItem>
           ) : (
-            <PaginationItem key={item.page}>
+            <PaginationItem key={item.page} className="min-w-0">
               <PaginationLink
                 from={from}
                 to="."
@@ -110,6 +112,7 @@ export function ListPagination({
                   page: item.page,
                 })}
                 isActive={currentPage === item.page}
+                className="max-w-full"
               >
                 {item.page}
               </PaginationLink>
@@ -117,7 +120,7 @@ export function ListPagination({
           ),
         )}
 
-        <PaginationItem>
+        <PaginationItem className="min-w-0">
           <PaginationNext
             from={from}
             to="."
@@ -127,9 +130,10 @@ export function ListPagination({
             })}
             aria-disabled={currentPage >= maxPages}
             disabled={currentPage >= maxPages}
-            className={
-              currentPage >= maxPages ? "pointer-events-none opacity-50" : ""
-            }
+            className={cn(
+              "max-w-full max-sm:w-9 max-sm:px-0!",
+              currentPage >= maxPages && "pointer-events-none opacity-50",
+            )}
           />
         </PaginationItem>
       </PaginationContent>
