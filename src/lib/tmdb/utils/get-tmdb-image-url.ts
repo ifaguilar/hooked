@@ -1,5 +1,8 @@
 import { clientEnv } from "@/config/client-env";
-import type { TMDBImageSize, TMDBProfileSize } from "@/lib/tmdb/types/images";
+import type {
+  TMDBImageSize,
+  TMDBProfileSize,
+} from "@/lib/tmdb/types/image-sizes";
 
 type TMDBSize = TMDBImageSize | TMDBProfileSize | "original";
 
@@ -18,7 +21,7 @@ const TMDB_SIZE_WIDTHS: Record<Exclude<TMDBSize, "original">, number> = {
 };
 
 export function getTMDBImageUrl(
-  path: string | undefined,
+  path: string | null | undefined,
   size: TMDBSize,
 ): string | undefined {
   if (!path) {
@@ -32,7 +35,7 @@ export function getTMDBImageUrl(
 
 /** A `srcset` so the browser downloads the smallest size that fits the slot. */
 export function getTMDBImageSrcSet(
-  path: string | undefined,
+  path: string | null | undefined,
   sizes: readonly Exclude<TMDBSize, "original">[],
 ): string | undefined {
   if (!path) {

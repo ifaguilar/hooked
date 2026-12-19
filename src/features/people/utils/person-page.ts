@@ -9,6 +9,7 @@ import type {
   PersonCredit,
   PersonDetails,
 } from "@/lib/tmdb/types/model";
+import { toHttpUrl } from "@/utils/format";
 
 export const KNOWN_FOR_COUNT = 10;
 
@@ -21,7 +22,6 @@ const SELF_CHARACTER =
   /^(?:self|himself|herself|themselves)\b|\barchive footage\b/i;
 const THANKS_JOB = "Thanks";
 const TMDB_DATE = /^\d{4}-\d{2}-\d{2}$/;
-const HTTP_URL = /^https?:\/\//i;
 const LINE_BREAKS = /\n+/;
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
@@ -113,7 +113,7 @@ function toMediaCardItem(credit: PersonCredit): MediaCardItem {
         id: credit.id,
         title: credit.title,
         release_date: credit.release_date ?? "",
-        poster_path: credit.poster_path ?? undefined,
+        poster_path: credit.poster_path,
         vote_average: credit.vote_average,
       },
     };
@@ -125,7 +125,7 @@ function toMediaCardItem(credit: PersonCredit): MediaCardItem {
       id: credit.id,
       name: credit.name,
       first_air_date: credit.first_air_date ?? "",
-      poster_path: credit.poster_path ?? "",
+      poster_path: credit.poster_path,
       vote_average: credit.vote_average,
     },
   };
@@ -309,10 +309,7 @@ export function toPersonPage(details: PersonDetails, today: Date): PersonPage {
     imdbUrl: details.imdb_id
       ? `https://www.imdb.com/name/${details.imdb_id}/`
       : undefined,
-    homepage:
-      details.homepage && HTTP_URL.test(details.homepage)
-        ? details.homepage
-        : undefined,
+    homepage: toHttpUrl(details.homepage),
     knownFor: knownFor(credits, department),
     filmography: filmography(credits, department),
   };

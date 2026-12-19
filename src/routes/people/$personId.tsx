@@ -44,7 +44,7 @@ function PersonDetailsPage() {
     <>
       <PersonHero person={person} />
 
-      <PageContainer>
+      <PageContainer className="lg:px-16">
         <PageSection>
           <TypographyH2>Biography</TypographyH2>
           <PersonBiography name={person.name} paragraphs={person.biography} />

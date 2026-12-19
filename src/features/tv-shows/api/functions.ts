@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { toTvShowPage } from "@/features/media/utils/media-page";
 import type { TvShow, TvShowDetails } from "@/lib/tmdb/types/model";
 import { TMDBIdSchema, TMDBListInputSchema } from "@/lib/tmdb/utils/schemas";
 import { tmdbFetch, tmdbFetchList } from "@/lib/tmdb/utils/tmdb-fetch";
@@ -31,8 +32,10 @@ export const getTopRatedTvShows = createServerFn()
 
 export const getTvShowDetails = createServerFn()
   .validator(z.strictObject({ tvShowId: TMDBIdSchema }))
-  .handler(({ data }) => {
-    return tmdbFetch<TvShowDetails>(`/3/tv/${data.tvShowId}`, {
+  .handler(async ({ data }) => {
+    const tvShow = await tmdbFetch<TvShowDetails>(`/3/tv/${data.tvShowId}`, {
       params: { append_to_response: "credits,videos,similar" },
     });
+
+    return toTvShowPage(tvShow);
   });

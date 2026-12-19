@@ -1,32 +1,17 @@
-export type Dates = {
-  maximum: string;
-  minimum: string;
-};
-
-export type OriginalLanguage =
-  | "en"
-  | "es"
-  | "it"
-  | "ja"
-  | "ko"
-  | "fr"
-  | "ru"
-  | "zh";
-
 export type KnownForDepartment = string;
 
 export type MediaType = "movie" | "tv";
 
 export type Movie = {
   adult: boolean;
-  backdrop_path: string | undefined;
+  backdrop_path: string | null;
   genre_ids: number[];
   id: number;
-  original_language: OriginalLanguage;
+  original_language: string;
   original_title: string;
   overview: string;
   popularity: number;
-  poster_path: string | undefined;
+  poster_path: string | null;
   release_date: string;
   title: string;
   video: boolean;
@@ -36,15 +21,15 @@ export type Movie = {
 
 export type TvShow = {
   adult: boolean;
-  backdrop_path: string;
+  backdrop_path: string | null;
   genre_ids: number[];
   id: number;
   origin_country: string[];
-  original_language: OriginalLanguage;
+  original_language: string;
   original_name: string;
   overview: string;
   popularity: number;
-  poster_path: string;
+  poster_path: string | null;
   first_air_date: string;
   name: string;
   vote_average: number;
@@ -58,9 +43,9 @@ export type KnownFor = {
   name?: string;
   original_name?: string;
   overview: string;
-  poster_path: string;
+  poster_path: string | null;
   media_type: MediaType;
-  original_language: OriginalLanguage;
+  original_language: string;
   genre_ids: number[];
   popularity: number;
   first_air_date?: string;
@@ -81,25 +66,18 @@ export type Person = {
   name: string;
   original_name: string;
   popularity: number;
-  profile_path: string;
+  profile_path: string | null;
   known_for: KnownFor[];
 };
 
-// ── Detail models ─────────────────────────────────────────────────────────────
 export type Genre = {
   id: number;
   name: string;
 };
 
-export type ProductionCompany = {
-  id: number;
-  name: string;
-  logo_path: string | null;
-  origin_country: string;
-};
-
 export type CastMember = {
   id: number;
+  credit_id: string;
   name: string;
   character: string;
   profile_path: string | null;
@@ -122,7 +100,6 @@ export type MovieDetails = {
   status: string;
   tagline: string;
   homepage: string;
-  production_companies: ProductionCompany[];
   credits: {
     cast: CastMember[];
   };
@@ -142,7 +119,6 @@ export type TvShowDetails = {
   status: string;
   tagline: string;
   homepage: string;
-  production_companies: ProductionCompany[];
   credits: {
     cast: CastMember[];
   };
