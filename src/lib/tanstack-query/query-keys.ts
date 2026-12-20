@@ -10,6 +10,7 @@ export const queryKeys = {
   POPULAR_TV_SHOWS: ["tv-shows", "popular"],
   TOP_RATED_TV_SHOWS: ["tv-shows", "top-rated"],
   TV_SHOW_DETAILS: ["tv-shows", "details"],
+  TRENDING_TITLES: ["media", "trending"],
   TRENDING_PEOPLE: ["people", "trending"],
   PERSON_DETAILS: ["people", "details"],
   SEARCH: ["search"],

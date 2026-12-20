@@ -3,19 +3,8 @@ import { titleKey, toHomeCard } from "@/features/home/utils/home-details";
 import type { DetailsByTitle } from "@/features/home/utils/home-details";
 import { largePictures } from "@/features/media/utils/pictures";
 import { toVideos } from "@/features/media/utils/videos";
-import type { TrendingResult } from "@/lib/tmdb/types/model";
 
-const MIN_VOTES = 50;
-const MAX_TRENDING = 10;
 const MAX_FEATURED = 5;
-
-export function pickTrendingTitles(results: TrendingResult[]): HomeTitle[] {
-  return results
-    .filter((result) => result.media_type !== "person")
-    .filter((title) => title.vote_count >= MIN_VOTES)
-    .slice(0, MAX_TRENDING);
-}
-
 export function toFeaturedTitles(
   trending: HomeTitle[],
   detailsByTitle: DetailsByTitle,
