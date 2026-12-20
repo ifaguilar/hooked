@@ -5,7 +5,6 @@ import { flushSync } from "react-dom";
 import { CardGrid, CardGridItem } from "@/components/layout/card-grid";
 import { PageSection } from "@/components/layout/page-section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { tabClassName } from "@/components/layout/tab-class-name";
 import { Button } from "@/components/ui/button";
 import { MediaCard } from "@/features/media/components/media-card";
 import type { FilmographyGroup } from "@/features/people/types";
@@ -63,7 +62,7 @@ export function PersonFilmography({ groups }: { groups: FilmographyGroup[] }) {
             className="flex flex-wrap gap-2"
           >
             {groups.map(({ id, label, titles }) => (
-              <Tabs.Tab key={id} value={id} className={tabClassName}>
+              <Tabs.Tab key={id} value={id} className="tab">
                 {label}
                 <span className="hidden font-medium opacity-75 md:inline">
                   {titles.length}

@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 
-import { tabClassName } from "@/components/layout/tab-class-name";
 import type { ListLink } from "@/config/navigation";
 
 type TabsProps = {
@@ -18,7 +17,7 @@ export function Tabs({ label, items }: TabsProps) {
           key={item.href}
           to={item.href}
           activeOptions={activeOptions}
-          className={tabClassName}
+          className="tab"
         >
           {item.title}
         </Link>

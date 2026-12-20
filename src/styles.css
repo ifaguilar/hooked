@@ -148,6 +148,14 @@
     }
   }
 
+  .tab {
+    @apply flex min-h-12 items-center gap-2 rounded-control bg-card px-3 font-bold transition-colors hover:bg-secondary contrast-more:inset-ring-2 contrast-more:inset-ring-white/75 md:px-5 forced-colors:border;
+
+    &:is([aria-selected="true"], [aria-current="page"]) {
+      @apply bg-foreground text-background forced-colors:outline-3 forced-colors:-outline-offset-3 forced-colors:outline-[Highlight];
+    }
+  }
+
   .nav-link[aria-current] {
     text-decoration: underline;
     text-decoration-color: var(--color-red-600);
