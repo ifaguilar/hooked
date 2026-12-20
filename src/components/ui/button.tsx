@@ -11,15 +11,12 @@ export const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         quiet: "bg-white/14 hover:bg-white/24 aria-disabled:hover:bg-white/14",
-        ghost: "hover:bg-white/14",
         link: "text-link rounded-sm font-semibold contrast-more:inset-ring-0 forced-colors:border-0",
       },
       size: {
         default: "min-h-13 gap-2.5 px-6 [&_svg:not([class*='size-'])]:size-5",
-        sm: "min-h-9 gap-1.5 px-3 text-[0.9375rem] [&_svg:not([class*='size-'])]:size-4",
         text: "gap-1.5 py-0.5 [&_svg:not([class*='size-'])]:size-4",
         icon: "size-[46px] [&_svg:not([class*='size-'])]:size-[20px]",
-        "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: {

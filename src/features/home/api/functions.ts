@@ -11,12 +11,10 @@ import {
   toInCinemas,
   toNewTrailers,
 } from "@/features/home/utils/cinema-movies";
+import { toFeaturedTitles } from "@/features/home/utils/featured-titles";
 import { titleKey, toHomeCard } from "@/features/home/utils/home-details";
-import {
-  pickTrendingTitles,
-  toFeaturedTitles,
-} from "@/features/home/utils/trending-titles";
 import { pickTvWorthStarting } from "@/features/home/utils/tv-worth-starting";
+import { pickTrendingTitles } from "@/features/media/utils/trending-titles";
 import { toPersonCard } from "@/features/people/utils/cards";
 import { wellKnownPeople } from "@/features/people/utils/trending-people";
 import { markIncompleteResponse } from "@/lib/http/incomplete-response";

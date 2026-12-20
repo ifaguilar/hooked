@@ -264,23 +264,33 @@ type MultiSearchBase = {
   id: number;
 };
 
+type MultiSearchTitle = MultiSearchBase & {
+  poster_path: string | null;
+  backdrop_path?: string | null;
+  vote_average?: number;
+  vote_count?: number;
+};
+
+type KnownForTitle =
+  | { media_type: "movie"; title?: string }
+  | { media_type: "tv"; name?: string };
+
 export type MultiSearchItem =
-  | (MultiSearchBase & {
+  | (MultiSearchTitle & {
       media_type: "movie";
       title: string;
       release_date?: string;
-      poster_path: string | null;
     })
-  | (MultiSearchBase & {
+  | (MultiSearchTitle & {
       media_type: "tv";
       name: string;
       first_air_date?: string;
-      poster_path: string | null;
     })
   | (MultiSearchBase & {
       media_type: "person";
       name: string;
       known_for_department?: string | null;
+      known_for?: KnownForTitle[];
       profile_path: string | null;
     })
   | (MultiSearchBase & { media_type: "collection" });

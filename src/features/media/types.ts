@@ -1,4 +1,6 @@
-import type { MediaType } from "@/lib/tmdb/types/model";
+import type { MediaType, TrendingResult } from "@/lib/tmdb/types/model";
+
+export type TrendingTitle = Exclude<TrendingResult, { media_type: "person" }>;
 
 export type MediaCardItem = {
   type: MediaType;

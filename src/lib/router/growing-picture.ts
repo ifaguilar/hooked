@@ -91,7 +91,10 @@ export function transitionTypes({
   if (opening?.fromKey === fromKey) {
     picture = findCardPicture(opening.label);
     findNextPicture = findMainPicture;
-  } else if (closing?.fromKey === toKey) {
+  } else if (
+    closing?.fromKey === toKey &&
+    !closing.label.startsWith("search:")
+  ) {
     picture = findMainPicture();
     findNextPicture = () => findCardPicture(closing.label);
   }

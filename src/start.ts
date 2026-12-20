@@ -18,9 +18,16 @@ import { HTTP_MOVED_PERMANENTLY } from "@/lib/http/status";
 const HTTP_OK = 200;
 const HTTP_TEMPORARY_REDIRECT = 307;
 const HTTP_NOT_FOUND = 404;
+const HTTP_SERVER_ERROR = 500;
+
+const NEVER_STORE = {
+  "Cache-Control": "no-store",
+  "CDN-Cache-Control": "no-store",
+  "Netlify-CDN-Cache-Control": "no-store",
+};
 
 // Pages: cache renders, canonical-URL redirects (they depend only on the URL)
-// and 404s. Errors are never cached.
+// and 404s. Errors say outright that they must never be stored.
 const PAGE_HEADERS_BY_STATUS: Partial<Record<number, Record<string, string>>> =
   {
     [HTTP_OK]: cdnCacheHeaders(DAILY_CACHE, "page"),
@@ -33,6 +40,7 @@ const PAGE_HEADERS_BY_STATUS: Partial<Record<number, Record<string, string>>> =
     },
     [HTTP_TEMPORARY_REDIRECT]: cdnCacheHeaders(DAILY_CACHE, "page"),
     [HTTP_NOT_FOUND]: cdnCacheHeaders(NOT_FOUND_CACHE, "page"),
+    [HTTP_SERVER_ERROR]: NEVER_STORE,
   };
 
 // Start adds this by default only when there is no start.ts.
@@ -62,11 +70,21 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
   },
 );
 
-// Every server function is a public TMDB read. Headers are set only after the
-// handler succeeds, so a failed TMDB call or a rejected payload is never cached.
+// Every server function is a public TMDB read. Cache headers are set only after
+// the handler succeeds; a failed TMDB call or a rejected payload says no-store.
 const dataCacheMiddleware = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
-    const result = await next();
+    let result: Awaited<ReturnType<typeof next>>;
+
+    try {
+      result = await next();
+    } catch (error) {
+      if (isServerFnRequest()) {
+        setResponseHeaders(new Headers(NEVER_STORE));
+      }
+
+      throw error;
+    }
 
     // Loaders call server functions in-process while a page renders. Headers set
     // here would land on the page and win over the page middleware's, so

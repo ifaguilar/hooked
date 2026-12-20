@@ -1,12 +1,8 @@
 import type { HomeDetails, HomeTitle } from "@/features/home/types";
 import type { MediaListItem } from "@/features/media/types";
-import {
-  toMovieListItem,
-  toTvShowListItem,
-  withYearOnly,
-} from "@/features/media/utils/cards";
 import { movieLength, tvShowLength } from "@/features/media/utils/length";
 import { toPictures } from "@/features/media/utils/pictures";
+import { toTrendingListItem } from "@/features/media/utils/trending-titles";
 
 export type DetailsByTitle = ReadonlyMap<string, HomeDetails>;
 
@@ -17,17 +13,11 @@ export function titleKey({
   return `${media_type}-${id}`;
 }
 
-function toListItem(title: HomeTitle): MediaListItem {
-  return title.media_type === "movie"
-    ? withYearOnly(toMovieListItem(title), title.release_date)
-    : withYearOnly(toTvShowListItem(title), title.first_air_date);
-}
-
 export function toHomeCard(
   title: HomeTitle,
   details: HomeDetails | undefined,
 ): MediaListItem {
-  const card = toListItem(title);
+  const card = toTrendingListItem(title);
 
   if (!details) {
     return card;

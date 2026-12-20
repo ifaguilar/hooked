@@ -1,12 +1,12 @@
-import type { MediaListItem, MediaVideo } from "@/features/media/types";
-import type { PersonCardItem } from "@/features/people/types";
 import type {
-  MovieDetails,
-  TrendingResult,
-  TvShowDetails,
-} from "@/lib/tmdb/types/model";
+  MediaListItem,
+  MediaVideo,
+  TrendingTitle,
+} from "@/features/media/types";
+import type { PersonCardItem } from "@/features/people/types";
+import type { MovieDetails, TvShowDetails } from "@/lib/tmdb/types/model";
 
-export type HomeTitle = Exclude<TrendingResult, { media_type: "person" }>;
+export type HomeTitle = TrendingTitle;
 
 export type HomeDetails = Pick<
   MovieDetails,
