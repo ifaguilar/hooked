@@ -26,14 +26,9 @@ const NEVER_STORE = {
   "Netlify-CDN-Cache-Control": "no-store",
 };
 
-// Pages: cache renders, canonical-URL redirects (they depend only on the URL)
-// and 404s. Errors say outright that they must never be stored.
 const PAGE_HEADERS_BY_STATUS: Partial<Record<number, Record<string, string>>> =
   {
     [HTTP_OK]: cdnCacheHeaders(DAILY_CACHE, "page"),
-    // Netlify keys list pages on `page` alone, so a stored 301 from
-    // `?page=2&x=1` would answer `?page=2` too: a redirect to itself. Other
-    // CDNs key on the full URL and can keep it.
     [HTTP_MOVED_PERMANENTLY]: {
       ...cdnCacheHeaders(DAILY_CACHE, "page"),
       "Netlify-CDN-Cache-Control": "no-store",
@@ -43,7 +38,6 @@ const PAGE_HEADERS_BY_STATUS: Partial<Record<number, Record<string, string>>> =
     [HTTP_SERVER_ERROR]: NEVER_STORE,
   };
 
-// Start adds this by default only when there is no start.ts.
 const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
@@ -70,8 +64,6 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
   },
 );
 
-// Every server function is a public TMDB read. Cache headers are set only after
-// the handler succeeds; a failed TMDB call or a rejected payload says no-store.
 const dataCacheMiddleware = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
     let result: Awaited<ReturnType<typeof next>>;
@@ -86,9 +78,6 @@ const dataCacheMiddleware = createMiddleware({ type: "function" }).server(
       throw error;
     }
 
-    // Loaders call server functions in-process while a page renders. Headers set
-    // here would land on the page and win over the page middleware's, so
-    // `Netlify-Vary: query=payload` made every `?page=` share one cache entry.
     if (isServerFnRequest()) {
       const policy = isIncompleteResponse() ? INCOMPLETE_CACHE : DAILY_CACHE;
 

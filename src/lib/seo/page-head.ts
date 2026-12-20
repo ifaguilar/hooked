@@ -20,7 +20,6 @@ function truncate(text: string, maxLength: number) {
   return `${text.slice(0, maxLength - 1).trimEnd()}…`;
 }
 
-/** Title, description and link-preview tags for one page. */
 export function pageHead({
   title,
   description = SITE_DESCRIPTION,
