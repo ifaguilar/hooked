@@ -50,7 +50,9 @@ export function dayAfter(date: Date): string {
 
   next.setUTCDate(next.getUTCDate() + 1);
 
-  return next.toISOString().slice(0, next.toISOString().indexOf("T"));
+  const [day = ""] = next.toISOString().split("T");
+
+  return day;
 }
 
 export function formatReleaseDate(
