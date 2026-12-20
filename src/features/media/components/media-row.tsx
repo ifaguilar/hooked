@@ -8,17 +8,25 @@ type MediaRowProps = {
   title: string;
   items: MediaCardItem[];
   action?: ReactNode;
+  large?: boolean;
 };
 
-export function MediaRow({ title, items, action }: MediaRowProps) {
+export function MediaRow({ title, items, action, large }: MediaRowProps) {
   return (
     <ScrollRow title={title} action={action}>
       {items.map((item) => (
-        <li key={`${item.type}-${item.id}`} className="w-38 md:w-55">
+        <li
+          key={`${item.type}-${item.id}`}
+          className={large ? "w-48 md:w-62" : "w-38 md:w-55"}
+        >
           <MediaCard
             item={item}
             section={title}
-            sizes="(min-width: 801px) 220px, 152px"
+            sizes={
+              large
+                ? "(min-width: 801px) 248px, 192px"
+                : "(min-width: 801px) 220px, 152px"
+            }
           />
         </li>
       ))}

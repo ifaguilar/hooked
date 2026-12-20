@@ -10,6 +10,7 @@ const POSTER_HEIGHT = 513;
 
 const SIZES = {
   poster: { src: "w342", srcSet: ["w185", "w342", "w500"] },
+  large: { src: "w500", srcSet: ["w342", "w500", "w780"] },
   profile: { src: "h632", srcSet: ["w185", "h632"] },
 } as const;
 
