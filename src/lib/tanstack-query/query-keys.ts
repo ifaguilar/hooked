@@ -12,4 +12,6 @@ export const queryKeys = {
   TRENDING_PEOPLE: ["people", "trending"],
   PERSON_DETAILS: ["people", "details"],
   SEARCH: ["search"],
+  COUNTRY: ["watch", "country"],
+  WATCH_SERVICES: ["watch", "services"],
 } as const;

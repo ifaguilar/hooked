@@ -1,3 +1,5 @@
+import type { Genre } from "@/lib/tmdb/types/model";
+
 const GENRE_NAMES: Partial<Record<number, string>> = {
   12: "Adventure",
   14: "Fantasy",
@@ -30,4 +32,8 @@ const GENRE_NAMES: Partial<Record<number, string>> = {
 
 export function firstGenreName(ids: number[]): string | undefined {
   return ids.map((id) => GENRE_NAMES[id]).find((name) => name);
+}
+
+export function genreNames(genres: Genre[]): string[] {
+  return genres.map(({ id, name }) => GENRE_NAMES[id] ?? name);
 }

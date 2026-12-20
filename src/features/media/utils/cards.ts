@@ -2,9 +2,9 @@ import type { MediaCardItem, MediaListItem } from "@/features/media/types";
 import type { MediaType, Movie, TvShow } from "@/lib/tmdb/types/model";
 import { formatReleaseDate } from "@/lib/tmdb/utils/dates";
 import { firstGenreName } from "@/lib/tmdb/utils/genres";
-import { formatVoteAverage } from "@/utils/format";
+import { formatMediaYear, formatVoteAverage } from "@/utils/format";
 
-const MIN_VOTES = 20;
+export const MIN_VOTES = 20;
 
 type CardSource = {
   type: MediaType;
@@ -57,6 +57,13 @@ export function toTvShowCard(tvShow: TvShow): MediaCardItem {
     voteAverage: tvShow.vote_average,
     voteCount: tvShow.vote_count,
   });
+}
+
+export function withYearOnly<T extends MediaCardItem>(
+  card: T,
+  date: string | undefined,
+): T {
+  return { ...card, date: formatMediaYear(date) ?? undefined };
 }
 
 function wideCardFields({ backdrop_path, genre_ids }: Movie | TvShow) {

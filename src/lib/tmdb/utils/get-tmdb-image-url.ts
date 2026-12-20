@@ -17,6 +17,7 @@ const TMDB_SIZE_WIDTHS: Record<Exclude<TMDBSize, "original">, number> = {
   w500: 500,
   w780: 780,
   w1280: 1280,
+  w1920: 1920,
   h632: 421,
 };
 

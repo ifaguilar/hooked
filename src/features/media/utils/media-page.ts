@@ -1,30 +1,30 @@
 import { MINUTES_PER_HOUR } from "@/config/constants";
-import type { MediaPage } from "@/features/media/types";
-import { toMovieCard, toTvShowCard } from "@/features/media/utils/cards";
+import type {
+  MediaCollection,
+  MediaPage,
+  MediaSuggestions,
+} from "@/features/media/types";
+import { MIN_VOTES } from "@/features/media/utils/cards";
+import {
+  hasEnded,
+  toMovieFacts,
+  toTvShowFacts,
+} from "@/features/media/utils/facts";
+import { toPictures } from "@/features/media/utils/pictures";
+import { movieReleaseDate } from "@/features/media/utils/release-date";
+import { toSeasons } from "@/features/media/utils/seasons";
+import { toVideos } from "@/features/media/utils/videos";
 import type {
   CastMember,
   MovieDetails,
+  SeriesCastMember,
   TvShowDetails,
-  VideoResult,
 } from "@/lib/tmdb/types/model";
-import { formatMediaYear, formatVoteAverage, toHttpUrl } from "@/utils/format";
+import { isUpcoming } from "@/lib/tmdb/utils/dates";
+import { genreNames } from "@/lib/tmdb/utils/genres";
+import { countLabel, formatMediaYear, formatVoteAverage } from "@/utils/format";
 
-const MAX_CAST = 20;
-
-const TMDB_LANGUAGE_CODES: Record<string, string> = { cn: "yue" };
-
-const LANGUAGE_NAMES = new Intl.DisplayNames("en", { type: "language" });
-const VOTE_COUNT_FORMAT = new Intl.NumberFormat("en", { notation: "compact" });
-
-function formatLanguage(code: string): string {
-  try {
-    return (
-      LANGUAGE_NAMES.of(TMDB_LANGUAGE_CODES[code] ?? code) ?? code.toUpperCase()
-    );
-  } catch {
-    return code.toUpperCase();
-  }
-}
+const MAX_CAST = 14;
 
 function movieLength(runtime: number | null): string | undefined {
   if (!runtime) {
@@ -39,20 +39,23 @@ function movieLength(runtime: number | null): string | undefined {
     .join(" ");
 }
 
-function tvShowLength(
-  seasons: number,
-  episodeRunTime: number[],
-): string | undefined {
-  const [minutes] = episodeRunTime;
-  const parts = [
-    seasons > 0 && `${seasons} ${seasons === 1 ? "Season" : "Seasons"}`,
-    minutes && `${minutes}m / ep`,
-  ].filter(Boolean);
+function tvShowYears(tvShow: TvShowDetails, now: Date): string | undefined {
+  const first = formatMediaYear(tvShow.first_air_date);
 
-  return parts.length > 0 ? parts.join(" · ") : undefined;
+  if (!first || isUpcoming(tvShow.first_air_date, now)) {
+    return first ?? undefined;
+  }
+
+  if (!hasEnded(tvShow)) {
+    return `${first}–present`;
+  }
+
+  const last = formatMediaYear(tvShow.last_air_date);
+
+  return last && last !== first ? `${first}–${last}` : first;
 }
 
-function toCast(cast: CastMember[]): MediaPage["cast"] {
+function toMovieCast(cast: CastMember[]): MediaPage["cast"] {
   return cast.slice(0, MAX_CAST).map((member) => ({
     creditId: member.credit_id,
     personId: member.id,
@@ -62,47 +65,75 @@ function toCast(cast: CastMember[]): MediaPage["cast"] {
   }));
 }
 
-function toTrailers(videos: VideoResult[]): MediaPage["trailers"] {
-  return videos
-    .filter((video) => video.site === "YouTube" && video.type === "Trailer")
-    .map(({ id, key, name }) => ({ id, key, name }));
+function toTvShowCast(cast: SeriesCastMember[]): MediaPage["cast"] {
+  return cast.slice(0, MAX_CAST).map((member) => {
+    const [role] = member.roles.toSorted(
+      (a, b) => b.episode_count - a.episode_count,
+    );
+
+    return {
+      creditId: role?.credit_id ?? String(member.id),
+      personId: member.id,
+      name: member.name,
+      character: role?.character ?? "",
+      profilePath: member.profile_path ?? undefined,
+    };
+  });
 }
 
-function sharedFields(details: MovieDetails | TvShowDetails) {
+function sharedFields(details: MovieDetails | TvShowDetails, title: string) {
   return {
-    rating: formatVoteAverage(details.vote_average),
+    id: details.id,
+    title,
+    rating:
+      details.vote_count >= MIN_VOTES
+        ? formatVoteAverage(details.vote_average)
+        : undefined,
     tagline: details.tagline || undefined,
-    overview: details.overview,
-    genres: details.genres.map((genre) => genre.name),
-    backdropPath: details.backdrop_path ?? undefined,
+    overview: details.overview || undefined,
+    genres: genreNames(details.genres),
     posterPath: details.poster_path ?? undefined,
-    status: details.status || undefined,
-    language: formatLanguage(details.original_language),
-    votes: VOTE_COUNT_FORMAT.format(details.vote_count),
-    homepage: toHttpUrl(details.homepage),
-    cast: toCast(details.credits.cast),
-    trailers: toTrailers(details.videos.results),
+    ...toPictures(details),
+    hasServices: Object.keys(details["watch/providers"].results).length > 0,
+    videos: toVideos(details.videos.results, title),
   };
 }
 
-export function toMoviePage(movie: MovieDetails): MediaPage {
+export function toMoviePage(
+  movie: MovieDetails,
+  collection: MediaCollection | undefined,
+  suggestions: MediaSuggestions,
+  now: Date,
+): MediaPage {
   return {
     type: "movie",
-    title: movie.title,
-    year: formatMediaYear(movie.release_date) ?? undefined,
+    ...sharedFields(movie, movie.title),
+    year: formatMediaYear(movieReleaseDate(movie, now).date) ?? undefined,
     length: movieLength(movie.runtime),
-    ...sharedFields(movie),
-    similar: movie.similar.results.map(toMovieCard),
+    facts: toMovieFacts(movie, now),
+    seasons: [],
+    cast: toMovieCast(movie.credits.cast),
+    collection,
+    suggestions,
   };
 }
 
-export function toTvShowPage(tvShow: TvShowDetails): MediaPage {
+export function toTvShowPage(
+  tvShow: TvShowDetails,
+  suggestions: MediaSuggestions,
+  now: Date,
+): MediaPage {
   return {
     type: "tv",
-    title: tvShow.name,
-    year: formatMediaYear(tvShow.first_air_date) ?? undefined,
-    length: tvShowLength(tvShow.number_of_seasons, tvShow.episode_run_time),
-    ...sharedFields(tvShow),
-    similar: tvShow.similar.results.map(toTvShowCard),
+    ...sharedFields(tvShow, tvShow.name),
+    year: tvShowYears(tvShow, now),
+    length:
+      tvShow.number_of_seasons > 0
+        ? countLabel(tvShow.number_of_seasons, "season")
+        : undefined,
+    facts: toTvShowFacts(tvShow, now),
+    seasons: toSeasons(tvShow.seasons, now),
+    cast: toTvShowCast(tvShow.aggregate_credits.cast),
+    suggestions,
   };
 }

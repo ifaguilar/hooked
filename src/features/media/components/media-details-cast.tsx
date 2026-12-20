@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
-import { Picture } from "@/components/layout/picture";
 import { ScrollRow } from "@/components/layout/scroll-row";
+import { PosterImage } from "@/features/media/components/poster-image";
 import type { MediaPageCastMember } from "@/features/media/types";
-import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 
 type MediaDetailsCastProps = {
   cast: MediaPageCastMember[];
@@ -11,9 +10,9 @@ type MediaDetailsCastProps = {
 
 export function MediaDetailsCast({ cast }: MediaDetailsCastProps) {
   return (
-    <ScrollRow title="Top billed cast">
+    <ScrollRow title="Cast">
       {cast.map((member) => (
-        <li key={member.creditId} className="w-24 md:w-32">
+        <li key={member.creditId} className="w-37 md:w-50">
           <CastCard member={member} />
         </li>
       ))}
@@ -27,24 +26,27 @@ function CastCard({ member }: { member: MediaPageCastMember }) {
       to="/people/$personId"
       params={{ personId: member.personId }}
       data-grow={`cast:${member.creditId}`}
-      className="flex flex-col items-center gap-2 rounded-art text-center"
+      className="group block rounded-art"
     >
-      <div
+      <span
         data-grow-picture
-        className="size-20 overflow-hidden rounded-full md:size-28"
+        className="block aspect-4/5 overflow-hidden rounded-art bg-card"
       >
-        <Picture
-          src={getTMDBImageUrl(member.profilePath, "w185")}
-          loading="lazy"
-          className="size-full object-cover object-top"
+        <PosterImage
+          path={member.profilePath}
+          kind="profile"
+          sizes="(min-width: 801px) 200px, 148px"
+          className="object-top transition-transform duration-700 ease-out-soft group-hover:scale-105"
         />
-      </div>
-      <div className="w-full">
-        <p className="truncate leading-tight font-semibold">{member.name}</p>
-        <p className="truncate text-[0.9375rem] leading-tight text-muted-foreground">
+      </span>
+      <strong className="mt-3.5 block leading-tight font-bold text-balance wrap-break-word">
+        {member.name}
+      </strong>
+      {member.character ? (
+        <span className="mt-1 block text-[0.9375rem] text-muted-foreground">
           {member.character}
-        </p>
-      </div>
+        </span>
+      ) : null}
     </Link>
   );
 }
