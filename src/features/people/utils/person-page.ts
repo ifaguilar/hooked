@@ -1,28 +1,21 @@
-import type { MediaCardItem } from "@/features/media/types";
-import { toMediaCard } from "@/features/media/utils/cards";
+import type { MediaFact } from "@/features/media/types";
 import type {
-  FilmographyCredit,
-  FilmographyDepartment,
+  BestKnownTitle,
+  FilmographyGroup,
   PersonPage,
 } from "@/features/people/types";
-import type {
-  PersonCastCredit,
-  PersonCredit,
-  PersonDetails,
-} from "@/lib/tmdb/types/model";
+import { bestKnownFor } from "@/features/people/utils/best-known-for";
+import {
+  ACTING_DEPARTMENT,
+  toTitleCard,
+  toTitles,
+} from "@/features/people/utils/titles";
+import type { PersonTitle } from "@/features/people/utils/titles";
+import type { PersonDetails } from "@/lib/tmdb/types/model";
 import { formatLongDate, parseTMDBDate } from "@/lib/tmdb/utils/dates";
-import { toHttpUrl } from "@/utils/format";
 
-const KNOWN_FOR_COUNT = 10;
-
-const ACTING_DEPARTMENT = "Acting";
-const APPEARANCES_DEPARTMENT = "Appearances";
-const TALK_GENRE_ID = 10767;
-const NEWS_GENRE_ID = 10763;
-const EXCLUDED_KNOWN_FOR_GENRES = new Set([TALK_GENRE_ID, NEWS_GENRE_ID]);
-const SELF_CHARACTER =
-  /^(?:self|himself|herself|themselves)\b|\barchive footage\b/i;
-const THANKS_JOB = "Thanks";
+const MAX_PHOTOS = 10;
+const MIN_PHOTO_WIDTH = 1000;
 const LINE_BREAKS = /\n+/;
 
 function ageOn(birth: Date, on: Date): number {
@@ -35,249 +28,107 @@ function ageOn(birth: Date, on: Date): number {
   return beforeBirthday ? years - 1 : years;
 }
 
-function isCastCredit(credit: PersonCredit): credit is PersonCastCredit {
-  return !("job" in credit);
+function toFacts(
+  details: PersonDetails,
+  hasBiography: boolean,
+  now: Date,
+): MediaFact[] {
+  const birth = parseTMDBDate(details.birthday);
+  const death = parseTMDBDate(details.deathday);
+  const age = birth && !death ? ` (age ${ageOn(birth, now)})` : "";
+  const ageAtDeath = birth && death ? ` (aged ${ageOn(birth, death)})` : "";
+
+  return [
+    { label: "Born", text: birth && `${formatLongDate(birth)}${age}` },
+    { label: "Died", text: death && `${formatLongDate(death)}${ageAtDeath}` },
+    { label: "From", text: details.place_of_birth?.trim() },
+    {
+      label: "Known for",
+      text: hasBiography ? undefined : details.known_for_department,
+    },
+  ].filter(({ text }) => text);
 }
 
-function creditKey(credit: PersonCredit): string {
-  return `${credit.media_type}-${credit.id}`;
-}
-
-function creditTitle(credit: PersonCredit): string {
-  return credit.media_type === "movie" ? credit.title : credit.name;
-}
-
-function creditDate(credit: PersonCredit): string {
-  return (
-    (credit.media_type === "movie"
-      ? credit.release_date
-      : credit.first_air_date) ?? ""
-  );
-}
-
-function creditRole(credit: PersonCredit): string {
-  return isCastCredit(credit) ? (credit.character ?? "").trim() : credit.job;
-}
-
-function creditDepartment(credit: PersonCredit): string {
-  if (!isCastCredit(credit)) {
-    return credit.department;
-  }
-
-  return SELF_CHARACTER.test(credit.character ?? "")
-    ? APPEARANCES_DEPARTMENT
-    : ACTING_DEPARTMENT;
-}
-
-function isKnownForCandidate(credit: PersonCredit): boolean {
-  if (!credit.poster_path) {
-    return false;
-  }
-
-  if (credit.genre_ids?.some((id) => EXCLUDED_KNOWN_FOR_GENRES.has(id))) {
-    return false;
-  }
-
-  return isCastCredit(credit)
-    ? !SELF_CHARACTER.test(credit.character ?? "")
-    : credit.job !== THANKS_JOB;
-}
-
-function toMediaCardItem(credit: PersonCredit): MediaCardItem {
-  return toMediaCard({
-    type: credit.media_type,
-    id: credit.id,
-    title: creditTitle(credit),
-    date: creditDate(credit),
-    posterPath: credit.poster_path,
-    voteAverage: credit.vote_average,
-    voteCount: credit.vote_count,
-  });
-}
-
-function byVoteCount(a: PersonCredit, b: PersonCredit): number {
-  return (b.vote_count ?? 0) - (a.vote_count ?? 0);
-}
-
-function knownFor(
-  credits: PersonCredit[],
-  department: string,
-): MediaCardItem[] {
-  const candidates = credits.filter(isKnownForCandidate);
-  const main = candidates
-    .filter((credit) => creditDepartment(credit) === department)
-    .toSorted(byVoteCount);
-  const rest = candidates
-    .filter((credit) => creditDepartment(credit) !== department)
-    .toSorted(byVoteCount);
-  const seen = new Set<string>();
-  const picked: MediaCardItem[] = [];
-
-  for (const credit of [...main, ...rest]) {
-    if (picked.length === KNOWN_FOR_COUNT) {
-      break;
-    }
-
-    const key = creditKey(credit);
-
-    if (!seen.has(key)) {
-      seen.add(key);
-      picked.push(toMediaCardItem(credit));
-    }
-  }
-
-  return picked;
-}
-
-type FilmographyRow = { credit: FilmographyCredit; date: string };
-
-function compareRows(a: FilmographyRow, b: FilmographyRow): number {
-  if (!a.date || !b.date) {
-    return Number(Boolean(a.date)) - Number(Boolean(b.date));
-  }
-
+function newestFirst(a: PersonTitle, b: PersonTitle): number {
   return b.date.localeCompare(a.date);
 }
 
-function departmentCredits(credits: PersonCredit[]): FilmographyCredit[] {
-  const rows = new Map<string, FilmographyRow>();
+function toFilmography(
+  titles: PersonTitle[],
+  department: string,
+  now: Date,
+): FilmographyGroup[] {
+  const sorted = titles.toSorted(newestFirst);
+  const work = sorted.filter((title) => !title.isAppearance);
+  const groups = [
+    {
+      id: "movies" as const,
+      label: "Movies",
+      titles: work.filter(({ type }) => type === "movie"),
+    },
+    {
+      id: "tv-shows" as const,
+      label: "TV shows",
+      titles: work.filter(({ type }) => type === "tv"),
+    },
+    {
+      id: "appearances" as const,
+      label: "Appearances",
+      titles: sorted.filter((title) => title.isAppearance),
+    },
+  ];
 
-  for (const credit of credits) {
-    const key = creditKey(credit);
-    const role = creditRole(credit);
-    const episodes =
-      credit.media_type === "tv" ? (credit.episode_count ?? 0) : 0;
-    const row = rows.get(key);
-
-    if (row) {
-      if (role && !row.credit.roles.includes(role)) {
-        row.credit.roles.push(role);
-      }
-
-      if (episodes > 0) {
-        row.credit.episodeCount = (row.credit.episodeCount ?? 0) + episodes;
-      }
-
-      continue;
-    }
-
-    const date = creditDate(credit);
-
-    rows.set(key, {
-      date,
-      credit: {
-        mediaType: credit.media_type,
-        id: credit.id,
-        title: creditTitle(credit),
-        year: parseTMDBDate(date)?.getUTCFullYear().toString(),
-        roles: role ? [role] : [],
-        episodeCount: episodes > 0 ? episodes : undefined,
-      },
-    });
-  }
-
-  return [...rows.values()].toSorted(compareRows).map((row) => row.credit);
+  return groups
+    .filter((group) => group.titles.length > 0)
+    .map((group) => ({
+      id: group.id,
+      label: group.label,
+      titles: group.titles.map((title) => toTitleCard(title, department, now)),
+    }));
 }
 
-function filmography(
-  credits: PersonCredit[],
-  mainDepartment: string,
-): FilmographyDepartment[] {
-  const byDepartment = new Map<string, PersonCredit[]>();
+function toBestKnownTitle(
+  title: PersonTitle & { backdropPath: string },
+  department: string,
+  now: Date,
+): BestKnownTitle {
+  const { type, id, title: name, note } = toTitleCard(title, department, now);
 
-  for (const credit of credits) {
-    const department = creditDepartment(credit);
-    const group = byDepartment.get(department);
-
-    if (group) {
-      group.push(credit);
-    } else {
-      byDepartment.set(department, [credit]);
-    }
-  }
-
-  const departments: FilmographyDepartment[] = [...byDepartment]
-    .map(([department, group]) => ({
-      department,
-      open: false,
-      credits: departmentCredits(group),
-    }))
-    .toSorted((a, b) => {
-      if (a.department === mainDepartment) {
-        return -1;
-      }
-
-      if (b.department === mainDepartment) {
-        return 1;
-      }
-
-      if (a.department === APPEARANCES_DEPARTMENT) {
-        return 1;
-      }
-
-      if (b.department === APPEARANCES_DEPARTMENT) {
-        return -1;
-      }
-
-      return b.credits.length - a.credits.length;
-    });
-
-  if (departments[0]) {
-    departments[0].open = true;
-  }
-
-  return departments;
+  return { type, id, title: name, note, backdropPath: title.backdropPath };
 }
 
-function birthAndDeath(
-  details: PersonDetails,
-  today: Date,
-): Pick<PersonPage, "born" | "died"> {
-  const birth = parseTMDBDate(details.birthday);
-  const death = parseTMDBDate(details.deathday);
-  const place = details.place_of_birth?.trim() || undefined;
-
-  const born =
-    birth || place
-      ? {
-          date: birth ? formatLongDate(birth) : "",
-          age: birth && !death ? ageOn(birth, today) : undefined,
-          place,
-        }
-      : undefined;
-
-  const died = death
-    ? {
-        date: formatLongDate(death),
-        age: birth ? ageOn(birth, death) : undefined,
-      }
-    : undefined;
-
-  return { born, died };
+function toPhotos({ images, profile_path }: PersonDetails): string[] {
+  return images.profiles
+    .filter(
+      ({ width, file_path }) =>
+        width >= MIN_PHOTO_WIDTH && file_path !== profile_path,
+    )
+    .slice(0, MAX_PHOTOS)
+    .map(({ file_path }) => file_path);
 }
 
-export function toPersonPage(details: PersonDetails, today: Date): PersonPage {
-  const credits: PersonCredit[] = [
-    ...details.combined_credits.cast,
-    ...details.combined_credits.crew,
-  ].filter((credit) => !credit.adult);
+export function toPersonPage(details: PersonDetails, now: Date): PersonPage {
   const department = details.known_for_department || ACTING_DEPARTMENT;
+  const titles = toTitles(
+    [...details.combined_credits.cast, ...details.combined_credits.crew],
+    details.birthday,
+  );
+  const biography = details.biography
+    .split(LINE_BREAKS)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
 
   return {
     id: details.id,
     name: details.name,
-    profilePath: details.profile_path ?? undefined,
     department,
-    ...birthAndDeath(details, today),
-    biography: details.biography
-      .split(LINE_BREAKS)
-      .map((paragraph) => paragraph.trim())
-      .filter(Boolean),
-    imdbUrl: details.imdb_id
-      ? `https://www.imdb.com/name/${details.imdb_id}/`
-      : undefined,
-    homepage: toHttpUrl(details.homepage),
-    knownFor: knownFor(credits, department),
-    filmography: filmography(credits, department),
+    profilePath: details.profile_path ?? undefined,
+    biography,
+    facts: toFacts(details, biography.length > 0, now),
+    bestKnownFor: bestKnownFor(titles, department).map((title) =>
+      toBestKnownTitle(title, department, now),
+    ),
+    photos: toPhotos(details),
+    filmography: toFilmography(titles, department, now),
   };
 }

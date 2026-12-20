@@ -2,6 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { FIRST_PAGE } from "@/config/constants";
+import { fetchTrendingTitles } from "@/features/media/api/trending";
+import { toSuggestions } from "@/features/media/utils/suggestions";
 import { toPersonPage } from "@/features/people/utils/person-page";
 import { toTrendingPeoplePage } from "@/features/people/utils/trending-people";
 import type { TMDBListResponse } from "@/lib/tmdb/types/api";
@@ -37,8 +39,17 @@ export const getPersonDetails = createServerFn()
   .handler(async ({ data }) => {
     const details = await tmdbFetch<PersonDetails>(
       `/3/person/${data.personId}`,
-      { params: { append_to_response: "combined_credits" } },
+      { params: { append_to_response: "combined_credits,images" } },
     );
 
-    return toPersonPage(details, new Date());
+    const page = toPersonPage(details, new Date());
+
+    if (page.filmography.length > 0) {
+      return page;
+    }
+
+    return {
+      ...page,
+      suggestions: await toSuggestions([], undefined, fetchTrendingTitles),
+    };
   });

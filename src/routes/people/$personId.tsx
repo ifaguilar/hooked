@@ -1,14 +1,14 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { Fragment } from "react";
 
 import { PageContainer } from "@/components/layout/page-container";
-import { PageSection } from "@/components/layout/page-section";
-import { TypographyH2 } from "@/components/ui/typography";
 import { MediaRow } from "@/features/media/components/media-row";
 import { personQueries } from "@/features/people/api/queries";
-import { PersonBiography } from "@/features/people/components/person-biography";
+import { PersonBestKnown } from "@/features/people/components/person-best-known";
 import { PersonFilmography } from "@/features/people/components/person-filmography";
-import { PersonHero } from "@/features/people/components/person-hero";
+import { PersonPhotos } from "@/features/people/components/person-photos";
+import { PersonStage } from "@/features/people/components/person-stage";
 import { loadPreview } from "@/lib/router/growing-picture";
 import { pageHead } from "@/lib/seo/page-head";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
@@ -44,26 +44,27 @@ function PersonDetailsPage() {
   const { data: person } = useSuspenseQuery(personQueries.details(personId));
 
   return (
-    <>
-      <PersonHero person={person} />
+    <Fragment key={personId}>
+      <PersonStage person={person} />
 
-      <PageContainer>
-        <PageSection>
-          <TypographyH2>Biography</TypographyH2>
-          <PersonBiography name={person.name} paragraphs={person.biography} />
-        </PageSection>
-
-        {person.knownFor.length > 0 ? (
-          <MediaRow title="Known for" items={person.knownFor} />
+      <PageContainer className="pt-[clamp(72px,9vw,128px)] md:pt-[clamp(72px,9vw,128px)]">
+        {person.bestKnownFor.length > 0 ? (
+          <PersonBestKnown titles={person.bestKnownFor} />
         ) : null}
 
-        {person.filmography.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Filmography</TypographyH2>
-            <PersonFilmography departments={person.filmography} />
-          </PageSection>
+        {person.photos.length > 0 ? (
+          <PersonPhotos name={person.name} photos={person.photos} />
+        ) : null}
+
+        <PersonFilmography groups={person.filmography} />
+
+        {person.suggestions && person.suggestions.items.length > 0 ? (
+          <MediaRow
+            title={person.suggestions.title}
+            items={person.suggestions.items}
+          />
         ) : null}
       </PageContainer>
-    </>
+    </Fragment>
   );
 }

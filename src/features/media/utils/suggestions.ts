@@ -50,7 +50,7 @@ export function recommendedTvShows(tvShows: TvShow[]): MediaCardItem[] {
 
 function toTrendingCards(
   results: TrendingResult[],
-  current: CurrentTitle,
+  current: CurrentTitle | undefined,
 ): MediaCardItem[] {
   return results
     .flatMap((result) => {
@@ -60,12 +60,12 @@ function toTrendingCards(
 
       return result.media_type === "tv" ? [toTvShowSuggestion(result)] : [];
     })
-    .filter(({ type, id }) => type !== current.type || id !== current.id);
+    .filter(({ type, id }) => type !== current?.type || id !== current.id);
 }
 
 export async function toSuggestions(
   recommended: MediaCardItem[],
-  current: CurrentTitle,
+  current: CurrentTitle | undefined,
   fetchTrending: () => Promise<TrendingResult[]>,
 ): Promise<MediaSuggestions> {
   if (recommended.length >= MIN_SUGGESTIONS) {

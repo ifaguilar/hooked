@@ -34,7 +34,7 @@ export function MediaCard({ item, section, sizes, priority }: MediaCardProps) {
         <strong className="block leading-tight font-bold text-balance wrap-break-word">
           {item.title}
         </strong>
-        <CardDetails rating={item.rating} date={item.date} />
+        <CardDetails rating={item.rating} date={item.date} note={item.note} />
       </span>
     </Link>
   );
