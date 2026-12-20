@@ -96,7 +96,7 @@ function isKnownForCandidate(credit: PersonCredit): boolean {
     return false;
   }
 
-  if (credit.genre_ids.some((id) => EXCLUDED_KNOWN_FOR_GENRES.has(id))) {
+  if (credit.genre_ids?.some((id) => EXCLUDED_KNOWN_FOR_GENRES.has(id))) {
     return false;
   }
 
@@ -114,7 +114,7 @@ function toMediaCardItem(credit: PersonCredit): MediaCardItem {
         title: credit.title,
         release_date: credit.release_date ?? "",
         poster_path: credit.poster_path,
-        vote_average: credit.vote_average,
+        vote_average: credit.vote_average ?? 0,
       },
     };
   }
@@ -126,13 +126,13 @@ function toMediaCardItem(credit: PersonCredit): MediaCardItem {
       name: credit.name,
       first_air_date: credit.first_air_date ?? "",
       poster_path: credit.poster_path,
-      vote_average: credit.vote_average,
+      vote_average: credit.vote_average ?? 0,
     },
   };
 }
 
 function byVoteCount(a: PersonCredit, b: PersonCredit): number {
-  return b.vote_count - a.vote_count;
+  return (b.vote_count ?? 0) - (a.vote_count ?? 0);
 }
 
 function knownFor(
