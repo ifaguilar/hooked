@@ -14,24 +14,24 @@ function preloadContent() {
   void SearchDialogContent.preload?.();
 }
 
-export function SearchDialog() {
-  const [open, setOpen] = useState(false);
+type SearchDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
+
+export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const [hasOpened, setHasOpened] = useState(false);
 
-  function handleOpenChange(nextOpen: boolean) {
-    setOpen(nextOpen);
-
-    if (nextOpen) {
-      setHasOpened(true);
-    }
+  if (open && !hasOpened) {
+    setHasOpened(true);
   }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger
         render={
           <Button
-            variant="ghost"
+            variant="quiet"
             size="icon"
             aria-label="Search"
             onPointerEnter={preloadContent}
@@ -43,7 +43,7 @@ export function SearchDialog() {
       />
       {hasOpened ? (
         <Suspense fallback={null}>
-          <SearchDialogContent onSelect={() => setOpen(false)} />
+          <SearchDialogContent onSelect={() => onOpenChange(false)} />
         </Suspense>
       ) : null}
     </Dialog>

@@ -1,33 +1,50 @@
 import { Link } from "@tanstack/react-router";
-import type { ComponentProps } from "react";
+import { useEffect, useState } from "react";
 
 import { HookedLogo } from "@/components/branding/hooked-logo";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
 import { SearchDialog } from "@/features/search/components/search-dialog";
-import { ThemeDropdown } from "@/features/theme/components/theme-dropdown";
 
-export function Header(props: ComponentProps<"header">) {
+const SOLID_AFTER_PX = 24;
+
+type HeaderDialog = "menu" | "search";
+
+export function Header() {
+  const [dialog, setDialog] = useState<HeaderDialog>();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function update() {
+      setIsScrolled(window.scrollY > SOLID_AFTER_PX);
+    }
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
     <header
-      {...props}
-      className="sticky inset-x-0 top-0 z-50 border-b border-border/10 bg-background shadow-sm"
+      data-scrolled={isScrolled || undefined}
+      className="site-header sticky inset-x-0 top-0 z-20 transition-colors duration-300 data-scrolled:bg-background"
     >
-      <div className="container mx-auto flex justify-between px-4 py-2">
-        <Link to="/" aria-label="Hooked home" className="rounded-lg">
-          <HookedLogo className="h-8 w-auto text-foreground" />
+      <div className="wrap flex h-(--header-height) items-center gap-10">
+        <Link to="/" aria-label="Hooked home" className="rounded-[10px]">
+          <HookedLogo className="h-[34px] w-auto md:h-[38px]" />
         </Link>
-
-        <div className="hidden lg:block">
-          <DesktopNavigation />
-        </div>
-
-        <div className="flex gap-2">
-          <SearchDialog />
-          <ThemeDropdown />
-          <div className="lg:hidden">
-            <MobileNavigation />
-          </div>
+        <DesktopNavigation />
+        <div className="ml-auto flex gap-[8px]">
+          <SearchDialog
+            open={dialog === "search"}
+            onOpenChange={(open) => setDialog(open ? "search" : undefined)}
+          />
+          <MobileNavigation
+            open={dialog === "menu"}
+            onOpenChange={(open) => setDialog(open ? "menu" : undefined)}
+            onSearch={() => setDialog("search")}
+          />
         </div>
       </div>
     </header>

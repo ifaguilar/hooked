@@ -16,7 +16,7 @@ export function SearchDialogContent({ onSelect }: SearchDialogContentProps) {
   return (
     <DialogContent
       showCloseButton={false}
-      className="top-4 translate-y-0 gap-3 p-4 sm:top-18 sm:max-w-lg"
+      className="top-4 translate-y-0 gap-3 p-4 sm:top-20 sm:max-w-lg"
     >
       <DialogHeader className="sr-only">
         <DialogTitle>Search</DialogTitle>
@@ -26,7 +26,7 @@ export function SearchDialogContent({ onSelect }: SearchDialogContentProps) {
       </DialogHeader>
       <SearchPanel onSelect={onSelect} />
       <DialogClose
-        render={<Button variant="outline" size="sm" />}
+        render={<Button variant="quiet" size="sm" />}
         className="justify-self-center not-focus-visible:sr-only"
       >
         Close search

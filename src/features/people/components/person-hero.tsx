@@ -1,10 +1,9 @@
-import { UserCircle2 } from "lucide-react";
-
 import { ExternalLink } from "@/components/layout/external-link";
 import { Fact } from "@/components/layout/fact";
 import { TypographyH1 } from "@/components/ui/typography";
 import { PosterImage } from "@/features/media/components/poster-image";
 import type { PersonPage } from "@/features/people/types";
+import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 
 type PersonHeroProps = {
   person: PersonPage;
@@ -12,26 +11,25 @@ type PersonHeroProps = {
 
 export function PersonHero({ person }: PersonHeroProps) {
   const { born, died } = person;
+  const preview = getTMDBImageUrl(person.profilePath, "w185");
 
   return (
-    <div className="border-b border-border/20 bg-linear-to-b from-muted to-background">
-      <div className="container mx-auto flex items-end gap-6 p-6 pt-12 md:gap-10 md:p-12 md:pt-24 lg:p-16 lg:pt-32">
-        <div className="aspect-2/3 w-28 shrink-0 overflow-hidden rounded-2xl border border-border/20 bg-muted shadow-2xl md:w-48 lg:w-56">
-          {person.profilePath ? (
-            <PosterImage
-              path={person.profilePath}
-              kind="profile"
-              priority
-              sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 112px"
-            />
-          ) : (
-            <div className="flex size-full items-center justify-center text-muted-foreground">
-              <UserCircle2 className="size-10 opacity-40 md:size-16" />
-            </div>
-          )}
+    <div>
+      <div className="wrap flex items-end gap-6 pt-6 md:gap-10">
+        <div
+          data-grow-target
+          style={preview ? { backgroundImage: `url(${preview})` } : undefined}
+          className="aspect-2/3 w-28 shrink-0 overflow-hidden rounded-art bg-cover bg-center md:w-48 lg:w-56"
+        >
+          <PosterImage
+            path={person.profilePath}
+            kind="profile"
+            priority
+            sizes="(min-width: 1024px) 224px, (min-width: 768px) 192px, 112px"
+          />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-4 md:gap-6">
+        <div data-grow-copy className="flex min-w-0 flex-col gap-4 md:gap-6">
           <TypographyH1 className="text-3xl md:text-5xl lg:text-6xl">
             {person.name}
           </TypographyH1>

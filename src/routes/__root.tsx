@@ -1,11 +1,10 @@
-import montserratLatin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
+import gabaritoLatin from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   Outlet,
   createRootRouteWithContext,
   HeadContent,
-  ScriptOnce,
   Scripts,
 } from "@tanstack/react-router";
 
@@ -14,16 +13,14 @@ import { Header } from "@/components/layout/header";
 import { NavigationProgress } from "@/components/navigation/navigation-progress";
 import { RouterNotFound } from "@/components/router-states/router-not-found";
 import { clientEnv } from "@/config/client-env";
-import { THEME_SCRIPT } from "@/features/theme/utils/theme";
 import { pageHead, SITE_NAME } from "@/lib/seo/page-head";
 import { devtoolsConfig } from "@/lib/tanstack-devtools/devtools-config";
 import { devtoolsPlugins } from "@/lib/tanstack-devtools/devtools-plugins";
 
 import styles from "@/styles.css?url";
 
-// Match --background in styles.css, for the browser UI around the page.
-const LIGHT_BACKGROUND = "#ffffff";
-const DARK_BACKGROUND = "#0a0a0a";
+const BROWSER_COLOR = "#130c0c";
+const MAIN_ID = "main";
 
 type RouterContext = {
   queryClient: QueryClient;
@@ -38,6 +35,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: BROWSER_COLOR },
         ...pageHead({ title }).meta,
         { property: "og:site_name", content: SITE_NAME },
         { property: "og:type", content: "website" },
@@ -45,10 +43,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       ],
       links: [
         { rel: "stylesheet", href: styles },
-        // Found early, so text doesn't wait for the stylesheet to request it.
         {
           rel: "preload",
-          href: montserratLatin,
+          href: gabaritoLatin,
           as: "font",
           type: "font/woff2",
           crossOrigin: "anonymous",
@@ -80,27 +77,25 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootComponent() {
   return (
-    <html lang="en" className="system" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <head>
-        <ScriptOnce>{THEME_SCRIPT}</ScriptOnce>
-        {/* Here, not in head(): head() keeps one tag per name. */}
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: light)"
-          content={LIGHT_BACKGROUND}
-        />
-        <meta
-          name="theme-color"
-          media="(prefers-color-scheme: dark)"
-          content={DARK_BACKGROUND}
-        />
         <HeadContent />
       </head>
       <body>
+        <a
+          href={`#${MAIN_ID}`}
+          className="fixed top-3 left-3 z-50 -translate-y-[200%] rounded-control bg-foreground px-4.5 py-3 font-bold text-background focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <div className="flex min-h-svh flex-col">
           <Header />
           <NavigationProgress />
-          <main className="flex-1">
+          <main
+            id={MAIN_ID}
+            tabIndex={-1}
+            className="flex-1 overflow-x-clip outline-none"
+          >
             <Outlet />
           </main>
           <Footer />

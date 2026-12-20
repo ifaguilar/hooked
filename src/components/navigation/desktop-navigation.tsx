@@ -1,75 +1,24 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { navItems } from "@/config/navigation";
+import { navGroups } from "@/config/navigation";
 
 export function DesktopNavigation() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+
   return (
-    <NavigationMenu>
-      <NavigationMenuList>
-        {navItems.map((item) => {
-          const ItemIcon = item.icon;
-
-          if (item.items && item.items.length > 0) {
-            return (
-              <NavigationMenuItem key={item.title}>
-                <NavigationMenuTrigger>
-                  {ItemIcon ? <ItemIcon className="mr-2 size-4" /> : null}
-                  <span>{item.title}</span>
-                </NavigationMenuTrigger>
-                <NavigationMenuContent className="flex min-w-40 flex-col gap-1">
-                  {item.items.map((subItem) => (
-                    <NavigationMenuLink
-                      key={subItem.href}
-                      render={
-                        <Link
-                          to={subItem.href}
-                          activeProps={{
-                            "data-active": true,
-                          }}
-                        >
-                          {subItem.title}
-                        </Link>
-                      }
-                    />
-                  ))}
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-            );
+    <nav aria-label="Main" className="hidden gap-1 md:flex">
+      {navGroups.map((group) => (
+        <Link
+          key={group.href}
+          to={group.href}
+          aria-current={
+            pathname.startsWith(group.basePath) ? "true" : undefined
           }
-
-          if (item.href) {
-            return (
-              <NavigationMenuItem key={item.title}>
-                <NavigationMenuLink
-                  className={navigationMenuTriggerStyle()}
-                  render={
-                    <Link
-                      to={item.href}
-                      activeProps={{
-                        "data-active": true,
-                      }}
-                    >
-                      {ItemIcon ? <ItemIcon className="mr-2 size-4" /> : null}
-                      <span>{item.title}</span>
-                    </Link>
-                  }
-                />
-              </NavigationMenuItem>
-            );
-          }
-
-          return null;
-        })}
-      </NavigationMenuList>
-    </NavigationMenu>
+          className="nav-link rounded-control px-3.5 py-2.5 font-semibold transition-colors hover:bg-white/14"
+        >
+          {group.title}
+        </Link>
+      ))}
+    </nav>
   );
 }

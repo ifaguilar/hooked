@@ -12,20 +12,26 @@ type MediaDetailsHeroProps = {
 
 export function MediaDetailsHero({ page }: MediaDetailsHeroProps) {
   return (
-    <div className="relative flex min-h-[70svh] w-full flex-col justify-end overflow-hidden bg-muted">
-      <BackdropImage path={page.backdropPath} />
+    <div className="under-header relative flex min-h-[70svh] w-full flex-col justify-end overflow-hidden bg-muted">
+      <BackdropImage path={page.backdropPath} isGrowTarget />
       <div className="absolute inset-0 bg-linear-to-r from-background/80 via-transparent to-transparent" />
 
-      <div className="relative bg-linear-to-t from-background to-background/90">
+      <div
+        data-grow-copy
+        className="relative bg-linear-to-t from-background to-background/90"
+      >
         <div className="absolute inset-x-0 bottom-full h-32 bg-linear-to-t from-background/90 to-transparent" />
-        <div className="container mx-auto flex flex-col gap-6 p-6 md:p-12 lg:p-16">
+        <div className="wrap flex flex-col gap-6 pb-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:gap-10">
             {page.posterPath ? (
-              <div className="hidden shrink-0 md:block">
+              <div
+                data-grow-target={page.backdropPath ? undefined : true}
+                className="hidden shrink-0 md:block"
+              >
                 <PosterImage
                   path={page.posterPath}
                   sizes="(min-width: 1024px) 214px, 192px"
-                  className="h-72 w-auto rounded-2xl border border-border/20 shadow-2xl lg:h-80"
+                  className="h-72 w-auto rounded-art lg:h-80"
                 />
               </div>
             ) : null}
@@ -37,7 +43,7 @@ export function MediaDetailsHero({ page }: MediaDetailsHeroProps) {
                   size="lg"
                   className="border border-white/10 bg-background/90 font-semibold shadow-sm backdrop-blur-xl"
                 >
-                  <StarIcon className="fill-primary text-primary" />
+                  <StarIcon className="fill-rating text-rating" />
                   <span>{page.rating}</span>
                 </Badge>
                 {page.year && (

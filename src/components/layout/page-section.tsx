@@ -8,7 +8,10 @@ export function PageSection({
   ...props
 }: ComponentProps<"section">) {
   return (
-    <section className={cn("flex flex-col gap-6", className)} {...props}>
+    <section
+      className={cn("flex min-w-0 flex-col gap-5 md:gap-6.5", className)}
+      {...props}
+    >
       {children}
     </section>
   );

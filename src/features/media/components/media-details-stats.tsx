@@ -8,7 +8,7 @@ type MediaDetailsStatsProps = {
 
 export function MediaDetailsStats({ page }: MediaDetailsStatsProps) {
   return (
-    <dl className="flex flex-wrap gap-x-12 gap-y-4 rounded-2xl border border-border/20 bg-card/50 p-5">
+    <dl className="flex flex-wrap gap-x-12 gap-y-4 rounded-art bg-card p-5">
       {page.status ? <Fact label="Status">{page.status}</Fact> : null}
       <Fact label="Original Language">{page.language}</Fact>
       <Fact label="User Votes">{page.votes}</Fact>
