@@ -14,7 +14,6 @@ export type MediaListItem = MediaCardItem & {
   backdropPath?: string;
   genre?: string;
   length?: string;
-  overview?: string;
 };
 
 export type MediaPageCastMember = {

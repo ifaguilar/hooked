@@ -192,25 +192,55 @@
     }
   }
 
-  .under-header {
-    padding-top: calc(var(--header-height) + 24px);
-    margin-top: calc(var(--header-height) * -1);
+  .featured-frame {
+    aspect-ratio: 10 / 9;
+    background-position: 50% 30%;
+    background-size: cover;
+
+    @variant md {
+      width: 100%;
+      aspect-ratio: 2.39;
+      min-height: 340px;
+      max-height: calc(100svh - 360px);
+    }
   }
 
-  .hero-menu-shade {
-    --shade: var(--background);
-    height: 220px;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--shade) 66%, transparent) 20%,
-      color-mix(in oklab, var(--shade) 62%, transparent) 32%,
-      color-mix(in oklab, var(--shade) 51.7%, transparent) 44%,
-      color-mix(in oklab, var(--shade) 37.9%, transparent) 56%,
-      color-mix(in oklab, var(--shade) 23.2%, transparent) 68%,
-      color-mix(in oklab, var(--shade) 10.3%, transparent) 80%,
-      color-mix(in oklab, var(--shade) 1.8%, transparent) 92%,
-      transparent
-    );
+  .featured-glow {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    filter: blur(44px) saturate(1.5);
+    scale: 1.06 1.14;
+    animation: light-up 1.6s var(--ease-out-soft) both;
+
+    @variant md {
+      filter: blur(70px) saturate(1.5);
+    }
+
+    @variant contrast-more {
+      display: none;
+    }
+
+    @variant forced-colors {
+      display: none;
+    }
+  }
+
+  .featured-title {
+    font-size: clamp(2.5rem, 1.2rem + 4.6vw, 5rem);
+    font-weight: 900;
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+
+    &[data-long] {
+      font-size: clamp(2.25rem, 1.2rem + 3.4vw, 3.875rem);
+    }
   }
 
   .stage {
@@ -489,6 +519,32 @@ html:active-view-transition-type(grow) {
   }
 }
 
+html:active-view-transition-type(pick) {
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  .featured-frame {
+    view-transition-name: featured-picture;
+  }
+
+  [data-featured-copy] {
+    view-transition-name: copy;
+  }
+}
+
+::view-transition-image-pair(featured-picture) {
+  overflow: clip;
+  border-radius: 40px;
+}
+
+::view-transition-old(featured-picture),
+::view-transition-new(featured-picture) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.7s;
+}
+
 ::view-transition-group(growing-picture) {
   animation-duration: 0.7s;
   animation-timing-function: var(--ease-out-soft);
@@ -525,6 +581,13 @@ html:active-view-transition-type(grow) {
 @keyframes appear {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+    scale: 0.9;
   }
 }
 

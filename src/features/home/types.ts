@@ -16,6 +16,7 @@ export type HomeDetails = Pick<
   Partial<Pick<TvShowDetails, "number_of_seasons">>;
 
 export type FeaturedTitle = MediaListItem & {
+  overview?: string;
   trailer?: MediaVideo;
 };
 

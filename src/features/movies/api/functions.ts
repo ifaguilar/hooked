@@ -39,10 +39,7 @@ export const getPopularMovies = createServerFn()
     return tmdbFetchList("/3/movie/popular", {
       ...data,
       toItem: (movie: Movie) =>
-        withYearOnly(
-          { ...toMovieListItem(movie), overview: movie.overview },
-          movie.release_date,
-        ),
+        withYearOnly(toMovieListItem(movie), movie.release_date),
     });
   });
 
