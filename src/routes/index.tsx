@@ -36,26 +36,17 @@ function HomePage() {
     tvShowQueries.popular({ page: FIRST_PAGE }),
   );
 
-  const movies = popularMovies.results.map((media) => ({
-    type: "movie" as const,
-    media,
-  }));
-  const tvShows = popularTvShows.results.map((media) => ({
-    type: "tv" as const,
-    media,
-  }));
-
-  const allMedia = [...movies, ...tvShows];
+  const allMedia = [...popularMovies.items, ...popularTvShows.items];
   const featured = allMedia[Math.floor(randomMediaSeed * allMedia.length)];
 
   return (
     <>
-      {featured ? <MediaHero {...featured} /> : null}
+      {featured ? <MediaHero item={featured} /> : null}
 
       <PageContainer>
         <MediaRow
           title="Trending movies"
-          items={movies}
+          items={popularMovies.items}
           action={
             <Link
               to="/movies/popular"
@@ -71,7 +62,7 @@ function HomePage() {
 
         <MediaRow
           title="Trending TV shows"
-          items={tvShows}
+          items={popularTvShows.items}
           action={
             <Link
               to="/tv-shows/popular"

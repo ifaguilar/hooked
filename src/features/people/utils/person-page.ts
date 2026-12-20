@@ -1,4 +1,5 @@
 import type { MediaCardItem } from "@/features/media/types";
+import { toMediaCard } from "@/features/media/utils/cards";
 import type {
   FilmographyCredit,
   FilmographyDepartment,
@@ -9,6 +10,7 @@ import type {
   PersonCredit,
   PersonDetails,
 } from "@/lib/tmdb/types/model";
+import { formatLongDate, parseTMDBDate } from "@/lib/tmdb/utils/dates";
 import { toHttpUrl } from "@/utils/format";
 
 const KNOWN_FOR_COUNT = 10;
@@ -21,31 +23,7 @@ const EXCLUDED_KNOWN_FOR_GENRES = new Set([TALK_GENRE_ID, NEWS_GENRE_ID]);
 const SELF_CHARACTER =
   /^(?:self|himself|herself|themselves)\b|\barchive footage\b/i;
 const THANKS_JOB = "Thanks";
-const TMDB_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const LINE_BREAKS = /\n+/;
-
-const DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "long",
-  timeZone: "UTC",
-});
-
-function parseDate(date: string | null | undefined): Date | undefined {
-  if (!date || !TMDB_DATE.test(date)) {
-    return undefined;
-  }
-
-  const parsed = new Date(`${date}T00:00:00Z`);
-
-  if (Number.isNaN(parsed.getTime())) {
-    return undefined;
-  }
-
-  return parsed.toISOString().startsWith(date) ? parsed : undefined;
-}
-
-function formatDate(date: Date): string {
-  return DATE_FORMAT.format(date);
-}
 
 function ageOn(birth: Date, on: Date): number {
   const years = on.getUTCFullYear() - birth.getUTCFullYear();
@@ -106,29 +84,15 @@ function isKnownForCandidate(credit: PersonCredit): boolean {
 }
 
 function toMediaCardItem(credit: PersonCredit): MediaCardItem {
-  if (credit.media_type === "movie") {
-    return {
-      type: "movie",
-      media: {
-        id: credit.id,
-        title: credit.title,
-        release_date: credit.release_date ?? "",
-        poster_path: credit.poster_path,
-        vote_average: credit.vote_average ?? 0,
-      },
-    };
-  }
-
-  return {
-    type: "tv",
-    media: {
-      id: credit.id,
-      name: credit.name,
-      first_air_date: credit.first_air_date ?? "",
-      poster_path: credit.poster_path,
-      vote_average: credit.vote_average ?? 0,
-    },
-  };
+  return toMediaCard({
+    type: credit.media_type,
+    id: credit.id,
+    title: creditTitle(credit),
+    date: creditDate(credit),
+    posterPath: credit.poster_path,
+    voteAverage: credit.vote_average,
+    voteCount: credit.vote_count,
+  });
 }
 
 function byVoteCount(a: PersonCredit, b: PersonCredit): number {
@@ -205,7 +169,7 @@ function departmentCredits(credits: PersonCredit[]): FilmographyCredit[] {
         mediaType: credit.media_type,
         id: credit.id,
         title: creditTitle(credit),
-        year: parseDate(date)?.getUTCFullYear().toString(),
+        year: parseTMDBDate(date)?.getUTCFullYear().toString(),
         roles: role ? [role] : [],
         episodeCount: episodes > 0 ? episodes : undefined,
       },
@@ -269,21 +233,24 @@ function birthAndDeath(
   details: PersonDetails,
   today: Date,
 ): Pick<PersonPage, "born" | "died"> {
-  const birth = parseDate(details.birthday);
-  const death = parseDate(details.deathday);
+  const birth = parseTMDBDate(details.birthday);
+  const death = parseTMDBDate(details.deathday);
   const place = details.place_of_birth?.trim() || undefined;
 
   const born =
     birth || place
       ? {
-          date: birth ? formatDate(birth) : "",
+          date: birth ? formatLongDate(birth) : "",
           age: birth && !death ? ageOn(birth, today) : undefined,
           place,
         }
       : undefined;
 
   const died = death
-    ? { date: formatDate(death), age: birth ? ageOn(birth, death) : undefined }
+    ? {
+        date: formatLongDate(death),
+        age: birth ? ageOn(birth, death) : undefined,
+      }
     : undefined;
 
   return { born, died };

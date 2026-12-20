@@ -1,59 +1,41 @@
 import { Link } from "@tanstack/react-router";
-import { StarIcon } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { CardDetails } from "@/features/media/components/card-details";
 import { PosterImage } from "@/features/media/components/poster-image";
 import type { MediaCardItem } from "@/features/media/types";
-import { getMediaDetails } from "@/features/media/utils/details";
-import { formatMediaYear, formatVoteAverage } from "@/utils/format";
+import { mediaLink } from "@/features/media/utils/media-link";
 
-type MediaCardProps = MediaCardItem & {
+type MediaCardProps = {
+  item: MediaCardItem;
   section: string;
+  sizes: string;
   priority?: boolean;
 };
 
-export function MediaCard({ section, priority, ...props }: MediaCardProps) {
-  const { media } = props;
-
-  const { title, date, linkOptions } = getMediaDetails(props);
-  const year = formatMediaYear(date);
-
+export function MediaCard({ item, section, sizes, priority }: MediaCardProps) {
   return (
     <Link
-      {...linkOptions}
-      data-grow={`${section}:${props.type}-${media.id}`}
-      className="group block h-full rounded-art"
+      {...mediaLink(item)}
+      data-grow={`${section}:${item.type}-${item.id}`}
+      className="group block rounded-art"
     >
-      <Card className="relative h-full overflow-hidden rounded-art pt-0">
-        <div data-grow-picture className="relative aspect-2/3 overflow-hidden">
-          <PosterImage
-            path={media.poster_path}
-            priority={priority}
-            className="transition-transform duration-300 group-hover:scale-105"
-          />
-          <Badge
-            variant="secondary"
-            size="md"
-            className="absolute top-3 right-3 border border-white/10 bg-background/90 font-bold shadow-sm backdrop-blur-xl"
-          >
-            <StarIcon className="fill-rating text-rating" />
-            <span>{formatVoteAverage(media.vote_average)}</span>
-          </Badge>
-        </div>
-
-        <CardHeader>
-          <CardTitle className="line-clamp-2 text-base font-bold tracking-tight">
-            {title}
-          </CardTitle>
-          <CardDescription>{year}</CardDescription>
-        </CardHeader>
-      </Card>
+      <span
+        data-grow-picture
+        className="relative block aspect-2/3 overflow-hidden rounded-art bg-card"
+      >
+        <PosterImage
+          path={item.posterPath}
+          priority={priority}
+          sizes={sizes}
+          className="transition-transform duration-700 ease-out-soft group-hover:scale-105"
+        />
+      </span>
+      <span className="relative mt-3.5 block">
+        <strong className="block leading-tight font-bold text-balance wrap-break-word">
+          {item.title}
+        </strong>
+        <CardDetails rating={item.rating} date={item.date} />
+      </span>
     </Link>
   );
 }
