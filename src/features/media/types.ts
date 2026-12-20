@@ -7,6 +7,7 @@ export type MediaCardItem = {
   posterPath?: string;
   rating?: string;
   date?: string;
+  note?: string;
 };
 
 export type MediaListItem = MediaCardItem & {

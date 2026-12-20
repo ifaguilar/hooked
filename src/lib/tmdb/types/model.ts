@@ -210,8 +210,8 @@ type PersonCreditBase = {
   adult: boolean;
   id: number;
   genre_ids?: number[];
+  backdrop_path: string | null;
   poster_path: string | null;
-  vote_average?: number;
   vote_count?: number;
 };
 
@@ -225,11 +225,13 @@ type PersonTvCredit = PersonCreditBase & {
   media_type: "tv";
   name: string;
   first_air_date?: string;
+  first_credit_air_date?: string;
   episode_count?: number;
 };
 
 export type PersonCastCredit = (PersonMovieCredit | PersonTvCredit) & {
   character?: string;
+  order?: number;
 };
 
 export type PersonCrewCredit = (PersonMovieCredit | PersonTvCredit) & {
@@ -247,9 +249,10 @@ export type PersonDetails = {
   deathday: string | null;
   place_of_birth: string | null;
   known_for_department: string;
-  imdb_id: string | null;
-  homepage: string | null;
   profile_path: string | null;
+  images: {
+    profiles: ImageResult[];
+  };
   combined_credits: {
     cast: PersonCastCredit[];
     crew: PersonCrewCredit[];
