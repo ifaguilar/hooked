@@ -29,10 +29,7 @@ export function VideoDialog({ video, open, onClose }: VideoDialogProps) {
         }
       }}
     >
-      <DialogContent
-        showCloseButton={false}
-        className="w-[min(94vw,70rem,calc((100svh-9rem)*16/9))] max-w-none gap-4 rounded-frame p-4 sm:max-w-none md:p-5"
-      >
+      <DialogContent className="w-[min(94vw,70rem,calc((100svh-9rem)*16/9))] max-w-none gap-4 rounded-frame p-4 sm:max-w-none md:p-5">
         <div className="flex items-center justify-between gap-4 pl-2">
           <DialogTitle className="line-clamp-2 text-lg leading-tight font-bold md:text-xl">
             {video.name}
