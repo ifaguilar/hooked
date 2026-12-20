@@ -5,11 +5,15 @@ export async function forEachLimited<T>(
 ): Promise<void> {
   const queue = items.values();
 
-  async function work() {
-    for (const item of queue) {
-      // oxlint-disable-next-line eslint/no-await-in-loop
-      await task(item);
+  async function work(): Promise<void> {
+    const next = queue.next();
+
+    if (next.done) {
+      return;
     }
+
+    await task(next.value);
+    await work();
   }
 
   await Promise.all(Array.from({ length: limit }, work));
