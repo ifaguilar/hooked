@@ -8,7 +8,7 @@ A site for browsing popular, trending and top-rated movies, TV shows and people,
 - **Validate on the server:** env vars and server function inputs are parsed with Zod (strict inputs, so junk payloads can't become new cache keys or TMDB calls). Zod stays off the client; the browser checks URL params with `lib/tmdb/utils/route-params.ts`.
 - **Fast and cacheable:** SSR with CDN cache headers, and the React Compiler instead of hand-written memoization.
 - **Accessible:** jsx-a11y lint rules; Base UI primitives for interactive widgets.
-- **Host-agnostic:** Nitro builds for Netlify by default and any other preset; only `netlify/edge-functions/guard.ts` (bot filter, rate limit) is Netlify-specific.
+- **Host-agnostic:** Nitro builds for Netlify by default and any other preset; only `netlify/edge-functions/` is Netlify-specific: `guard.ts` (bot filter, rate limit) and `country.ts` (visitor's country; elsewhere the app uses the United States).
 
 ## Tech stack
 
@@ -39,7 +39,7 @@ src/
   lib/                  tmdb (fetch, schemas, types), tanstack-query, seo, http cache headers, router helpers
   config/               client-env.ts, server-env.ts, constants.ts
   utils/                small shared helpers (cn, format)
-netlify/edge-functions/ guard.ts
+netlify/edge-functions/ guard.ts, country.ts
 ```
 
 ## Conventions
