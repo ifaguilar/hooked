@@ -18,20 +18,20 @@ export function MediaHero(props: MediaItem) {
   const rating = formatVoteAverage(media.vote_average);
 
   return (
-    <div className="relative flex min-h-[80svh] w-full flex-col justify-end overflow-hidden bg-muted">
+    <div className="under-header relative flex min-h-[80svh] w-full flex-col justify-end overflow-hidden bg-muted">
       <BackdropImage path={media.backdrop_path} className="object-top" />
       <div className="absolute inset-0 bg-linear-to-r from-background/40 via-transparent to-transparent" />
 
       <div className="relative bg-linear-to-t from-background to-background/90">
         <div className="absolute inset-x-0 bottom-full h-32 bg-linear-to-t from-background/90 to-transparent" />
-        <div className="container mx-auto flex flex-col gap-4 p-6 md:p-12 lg:p-16">
+        <div className="wrap flex flex-col gap-4 pb-10">
           <div className="flex items-center gap-3">
             <Badge
               variant="secondary"
               size="lg"
               className="border border-white/10 bg-background/90 font-semibold shadow-sm backdrop-blur-xl"
             >
-              <StarIcon className="fill-primary text-primary" />
+              <StarIcon className="fill-rating text-rating" />
               <span>{rating}</span>
             </Badge>
             <span className="text-muted-foreground">•</span>
@@ -50,12 +50,7 @@ export function MediaHero(props: MediaItem) {
 
           <Link
             {...linkOptions}
-            className={cn(
-              buttonVariants({
-                size: "lg",
-              }),
-              "mt-4 h-12 self-start rounded-full px-8 text-base font-semibold",
-            )}
+            className={cn(buttonVariants(), "mt-4 self-start")}
           >
             <PlayCircle className="size-5" />
             View Details

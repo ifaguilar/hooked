@@ -40,7 +40,7 @@ export function PersonBiography({ name, paragraphs }: PersonBiographyProps) {
       {isLong ? (
         <Button
           variant="link"
-          className="px-0"
+          size="text"
           aria-expanded={expanded}
           aria-controls="person-biography"
           onClick={() => setExpanded((value) => !value)}

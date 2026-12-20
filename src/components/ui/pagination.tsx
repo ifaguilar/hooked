@@ -49,12 +49,12 @@ type PaginationLinkProps = {
 export function PaginationLink({
   className,
   isActive,
-  size = "icon",
+  size = "icon-sm",
   ...props
 }: PaginationLinkProps) {
   return (
     <Button
-      variant={isActive ? "outline" : "ghost"}
+      variant={isActive ? "quiet" : "ghost"}
       size={size}
       className={cn(className)}
       nativeButton={false}
@@ -78,7 +78,7 @@ export function PaginationPrevious({
   return (
     <PaginationLink
       aria-label="Go to previous page"
-      size="default"
+      size="sm"
       className={cn("pl-2!", className)}
       {...props}
     >
@@ -96,7 +96,7 @@ export function PaginationNext({
   return (
     <PaginationLink
       aria-label="Go to next page"
-      size="default"
+      size="sm"
       className={cn("pr-2!", className)}
       {...props}
     >

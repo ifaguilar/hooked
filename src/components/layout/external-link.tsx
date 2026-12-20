@@ -11,7 +11,7 @@ export function ExternalLink({ href, children }: ExternalLinkProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-1 text-primary underline-offset-4 hover:underline"
+      className="text-link flex items-center gap-1"
     >
       {children}
       <ExternalLinkIcon className="size-3.5" />

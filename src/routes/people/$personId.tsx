@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageSection } from "@/components/layout/page-section";
 import { TypographyH2 } from "@/components/ui/typography";
-import { MediaCarousel } from "@/features/media/components/media-carousel";
+import { MediaRow } from "@/features/media/components/media-row";
 import { personQueries } from "@/features/people/api/queries";
 import { PersonBiography } from "@/features/people/components/person-biography";
 import { PersonFilmography } from "@/features/people/components/person-filmography";
@@ -44,17 +44,14 @@ function PersonDetailsPage() {
     <>
       <PersonHero person={person} />
 
-      <PageContainer className="lg:px-16">
+      <PageContainer>
         <PageSection>
           <TypographyH2>Biography</TypographyH2>
           <PersonBiography name={person.name} paragraphs={person.biography} />
         </PageSection>
 
         {person.knownFor.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Known For</TypographyH2>
-            <MediaCarousel items={person.knownFor} label="Known for" />
-          </PageSection>
+          <MediaRow title="Known for" items={person.knownFor} />
         ) : null}
 
         {person.filmography.length > 0 ? (

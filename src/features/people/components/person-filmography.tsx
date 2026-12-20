@@ -13,12 +13,8 @@ export function PersonFilmography({ departments }: PersonFilmographyProps) {
   return (
     <div className="flex flex-col gap-4">
       {departments.map(({ department, open, credits }) => (
-        <details
-          key={department}
-          open={open}
-          className="rounded-2xl border border-border/20 bg-card/50"
-        >
-          <summary className="cursor-pointer rounded-2xl p-5 font-semibold">
+        <details key={department} open={open} className="rounded-art bg-card">
+          <summary className="cursor-pointer rounded-art p-5 font-semibold">
             {department}{" "}
             <span className="font-normal text-muted-foreground">
               ({credits.length})
@@ -57,7 +53,7 @@ function FilmographyRow({ credit }: { credit: FilmographyCredit }) {
           <Link
             to="/movies/$movieId"
             params={{ movieId: credit.id }}
-            className="font-semibold hover:text-primary"
+            className="font-semibold underline-offset-4 hover:underline"
           >
             {credit.title}
           </Link>
@@ -65,7 +61,7 @@ function FilmographyRow({ credit }: { credit: FilmographyCredit }) {
           <Link
             to="/tv-shows/$tvShowId"
             params={{ tvShowId: credit.id }}
-            className="font-semibold hover:text-primary"
+            className="font-semibold underline-offset-4 hover:underline"
           >
             {credit.title}
           </Link>

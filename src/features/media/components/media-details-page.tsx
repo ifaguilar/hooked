@@ -1,11 +1,9 @@
 import { PageContainer } from "@/components/layout/page-container";
-import { PageSection } from "@/components/layout/page-section";
-import { TypographyH2 } from "@/components/ui/typography";
-import { MediaCarousel } from "@/features/media/components/media-carousel";
 import { MediaDetailsCast } from "@/features/media/components/media-details-cast";
 import { MediaDetailsHero } from "@/features/media/components/media-details-hero";
 import { MediaDetailsStats } from "@/features/media/components/media-details-stats";
 import { MediaDetailsTrailers } from "@/features/media/components/media-details-trailers";
+import { MediaRow } from "@/features/media/components/media-row";
 import type { MediaPage } from "@/features/media/types";
 
 type MediaDetailsPageProps = {
@@ -17,28 +15,17 @@ export function MediaDetailsPage({ page }: MediaDetailsPageProps) {
     <>
       <MediaDetailsHero page={page} />
 
-      <PageContainer className="lg:px-16">
+      <PageContainer>
         <MediaDetailsStats page={page} />
 
-        {page.cast.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Top Billed Cast</TypographyH2>
-            <MediaDetailsCast cast={page.cast} />
-          </PageSection>
-        ) : null}
+        {page.cast.length > 0 ? <MediaDetailsCast cast={page.cast} /> : null}
 
         {page.trailers.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Trailers</TypographyH2>
-            <MediaDetailsTrailers trailers={page.trailers} />
-          </PageSection>
+          <MediaDetailsTrailers trailers={page.trailers} />
         ) : null}
 
         {page.similar.length > 0 ? (
-          <PageSection>
-            <TypographyH2>More Like This</TypographyH2>
-            <MediaCarousel items={page.similar} label="More like this" />
-          </PageSection>
+          <MediaRow title="More like this" items={page.similar} />
         ) : null}
       </PageContainer>
     </>

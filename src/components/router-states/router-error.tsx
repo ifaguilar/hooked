@@ -39,7 +39,7 @@ export function RouterError() {
           >
             Try again
           </Button>
-          <Link to="/" className={buttonVariants({ variant: "outline" })}>
+          <Link to="/" className={buttonVariants({ variant: "quiet" })}>
             Go home
           </Link>
         </div>

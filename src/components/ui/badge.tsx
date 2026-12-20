@@ -20,7 +20,7 @@ export const badgeVariants = cva(
           "border-border bg-input/30 text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-link",
       },
       size: {
         sm: "h-6 gap-1 px-2 py-0.5 text-xs [&>svg]:size-3!",

@@ -1,3 +1,4 @@
+import { Picture } from "@/components/layout/picture";
 import {
   getTMDBImageSrcSet,
   getTMDBImageUrl,
@@ -7,23 +8,35 @@ import { cn } from "@/utils/cn";
 type BackdropImageProps = {
   path: string | null | undefined;
   className?: string;
+  isGrowTarget?: boolean;
 };
 
-// The hero backdrop is the page's largest paint: fetched first, never lazy.
-// Decorative: the title is in the heading next to it.
-export function BackdropImage({ path, className }: BackdropImageProps) {
+export function BackdropImage({
+  path,
+  className,
+  isGrowTarget,
+}: BackdropImageProps) {
   if (!path) {
     return null;
   }
 
   return (
-    <img
-      src={getTMDBImageUrl(path, "w1280")}
-      srcSet={getTMDBImageSrcSet(path, ["w780", "w1280"])}
-      sizes="100vw"
-      alt=""
-      fetchPriority="high"
-      className={cn("absolute inset-0 size-full object-cover", className)}
-    />
+    <>
+      <div
+        data-grow-target={isGrowTarget || undefined}
+        style={{ backgroundImage: `url(${getTMDBImageUrl(path, "w300")})` }}
+        className="absolute inset-0 bg-cover bg-center"
+      >
+        <Picture
+          src={getTMDBImageUrl(path, "w1280")}
+          srcSet={getTMDBImageSrcSet(path, ["w780", "w1280"])}
+          sizes="100vw"
+          fetchPriority="high"
+          fallback={null}
+          className={cn("size-full object-cover", className)}
+        />
+      </div>
+      <div className="hero-menu-shade absolute inset-x-0 top-0" />
+    </>
   );
 }
