@@ -21,7 +21,7 @@ const openings = new Map<string, Opening>();
 let click: Click | undefined;
 let findNextPicture: (() => Element | undefined) | undefined;
 
-function keyOf({ state, href }: ParsedLocation): string {
+export function locationKey({ state, href }: ParsedLocation): string {
   const { __TSR_key: key } = state;
 
   return key ?? href;
@@ -76,8 +76,8 @@ export function transitionTypes({
     return false;
   }
 
-  const fromKey = keyOf(fromLocation);
-  const toKey = keyOf(toLocation);
+  const fromKey = locationKey(fromLocation);
+  const toKey = locationKey(toLocation);
 
   if (opened?.href === toLocation.href) {
     openings.set(toKey, { fromKey, label: opened.label });
