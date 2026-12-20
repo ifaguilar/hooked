@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+
 import {
   FACE_EYES_PATH,
   FACE_MOUTH_PATH,
@@ -5,14 +7,53 @@ import {
 } from "@/components/branding/face-paths";
 import { cn } from "@/utils/cn";
 
+const LOOK_DISTANCE_PX = 300;
+const LOOK_REACH_PX = 3;
+const HALF = 2;
+
 type FaceProps = {
   mood: "surprised" | "sad";
+  followsPointer?: boolean;
   className?: string;
 };
 
-export function Face({ mood, className }: FaceProps) {
+export function Face({ mood, followsPointer, className }: FaceProps) {
+  const faceRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    const face = faceRef.current;
+
+    if (
+      !followsPointer ||
+      !face ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    function look(event: PointerEvent) {
+      if (!face || event.pointerType !== "mouse") {
+        return;
+      }
+
+      const box = face.getBoundingClientRect();
+      const x = event.clientX - (box.left + box.width / HALF);
+      const y = event.clientY - (box.top + box.height / HALF);
+      const distance = Math.hypot(x, y) || 1;
+      const reach = Math.min(distance / LOOK_DISTANCE_PX, 1) * LOOK_REACH_PX;
+
+      face.style.setProperty("--look-x", `${(x / distance) * reach}px`);
+      face.style.setProperty("--look-y", `${(y / distance) * reach}px`);
+    }
+
+    window.addEventListener("pointermove", look);
+
+    return () => window.removeEventListener("pointermove", look);
+  }, [followsPointer]);
+
   return (
     <svg
+      ref={faceRef}
       viewBox="0 0 48 48"
       aria-hidden
       className={cn("shrink-0 forced-color-adjust-none", className)}

@@ -1,28 +1,39 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { SearchIcon } from "lucide-react";
 
-import { buttonVariants } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-} from "@/components/ui/empty";
-import { TypographyH1 } from "@/components/ui/typography";
+import { PageContainer } from "@/components/layout/page-container";
+import { MessagePage } from "@/components/router-states/message-page";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { mediaQueries } from "@/features/media/api/queries";
+import { MediaRow } from "@/features/media/components/media-row";
+import { SearchTrigger } from "@/features/search/components/search-dialog";
 
 export function RouterNotFound() {
+  const { data: trending = [] } = useQuery(mediaQueries.trending());
+
   return (
-    <Empty className="min-h-[60svh]">
-      <EmptyHeader>
-        <TypographyH1>Page not found</TypographyH1>
-        <EmptyDescription>
-          The address may be wrong, or the page may have been removed.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Link to="/" className={buttonVariants()}>
-          Go home
-        </Link>
-      </EmptyContent>
-    </Empty>
+    <MessagePage
+      mood="surprised"
+      title="Page not found"
+      text="The address may be wrong, or the page may have been removed."
+      actions={
+        <>
+          <Link to="/" className={buttonVariants()}>
+            Go home
+          </Link>
+          <SearchTrigger render={<Button variant="quiet" />}>
+            <SearchIcon />
+            Search
+          </SearchTrigger>
+        </>
+      }
+    >
+      {trending.length > 0 ? (
+        <PageContainer className="pt-0 pb-12 md:pt-0">
+          <MediaRow title="Trending today" items={trending} />
+        </PageContainer>
+      ) : null}
+    </MessagePage>
   );
 }
