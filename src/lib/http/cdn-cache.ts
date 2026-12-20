@@ -7,6 +7,7 @@ import {
 
 const HOUR_SECONDS = MINUTES_PER_HOUR * SECONDS_PER_MINUTE;
 const DAY_SECONDS = HOURS_PER_DAY * HOUR_SECONDS;
+const INCOMPLETE_MINUTES = 5;
 const WEEK_SECONDS = DAYS_PER_WEEK * DAY_SECONDS;
 
 export type CdnCachePolicy = {
@@ -19,6 +20,11 @@ export type CdnCachePolicy = {
 export const DAILY_CACHE: CdnCachePolicy = {
   maxAge: DAY_SECONDS,
   staleWhileRevalidate: WEEK_SECONDS,
+};
+
+export const INCOMPLETE_CACHE: CdnCachePolicy = {
+  maxAge: INCOMPLETE_MINUTES * SECONDS_PER_MINUTE,
+  staleWhileRevalidate: 0,
 };
 
 export const NOT_FOUND_CACHE: CdnCachePolicy = {

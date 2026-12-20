@@ -13,6 +13,7 @@ export type MediaCardItem = {
 export type MediaListItem = MediaCardItem & {
   backdropPath?: string;
   genre?: string;
+  length?: string;
   overview?: string;
 };
 

@@ -5,6 +5,12 @@ const LONG_DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const MONTH_AND_DAY_FORMAT = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
 const NEW_YORK_DATE_FORMAT = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   month: "2-digit",
@@ -26,6 +32,18 @@ export function parseTMDBDate(
   }
 
   return parsed.toISOString().startsWith(date) ? parsed : undefined;
+}
+
+export function formatMonthAndDay(date: Date): string {
+  return MONTH_AND_DAY_FORMAT.format(date);
+}
+
+export function monthsFrom(date: Date, months: number): Date {
+  const moved = new Date(date);
+
+  moved.setUTCMonth(moved.getUTCMonth() + months);
+
+  return moved;
 }
 
 export function formatLongDate(date: Date): string {

@@ -1,4 +1,3 @@
-import { MINUTES_PER_HOUR } from "@/config/constants";
 import type {
   MediaCollection,
   MediaPage,
@@ -10,6 +9,7 @@ import {
   toMovieFacts,
   toTvShowFacts,
 } from "@/features/media/utils/facts";
+import { movieLength, tvShowLength } from "@/features/media/utils/length";
 import { toPictures } from "@/features/media/utils/pictures";
 import { movieReleaseDate } from "@/features/media/utils/release-date";
 import { toSeasons } from "@/features/media/utils/seasons";
@@ -22,22 +22,9 @@ import type {
 } from "@/lib/tmdb/types/model";
 import { isUpcoming } from "@/lib/tmdb/utils/dates";
 import { genreNames } from "@/lib/tmdb/utils/genres";
-import { countLabel, formatMediaYear, formatVoteAverage } from "@/utils/format";
+import { formatMediaYear, formatVoteAverage } from "@/utils/format";
 
 const MAX_CAST = 14;
-
-function movieLength(runtime: number | null): string | undefined {
-  if (!runtime) {
-    return undefined;
-  }
-
-  const hours = Math.floor(runtime / MINUTES_PER_HOUR);
-  const minutes = runtime % MINUTES_PER_HOUR;
-
-  return [hours && `${hours}h`, minutes && `${minutes}m`]
-    .filter(Boolean)
-    .join(" ");
-}
 
 function tvShowYears(tvShow: TvShowDetails, now: Date): string | undefined {
   const first = formatMediaYear(tvShow.first_air_date);
@@ -127,10 +114,7 @@ export function toTvShowPage(
     type: "tv",
     ...sharedFields(tvShow, tvShow.name),
     year: tvShowYears(tvShow, now),
-    length:
-      tvShow.number_of_seasons > 0
-        ? countLabel(tvShow.number_of_seasons, "season")
-        : undefined,
+    length: tvShowLength(tvShow.number_of_seasons),
     facts: toTvShowFacts(tvShow, now),
     seasons: toSeasons(tvShow.seasons, now),
     cast: toTvShowCast(tvShow.aggregate_credits.cast),

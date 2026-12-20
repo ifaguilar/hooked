@@ -18,15 +18,17 @@ const TIMEOUT_MS = TIMEOUT_SECONDS * MS_PER_SECOND;
 
 export type TMDBFetchOptions = {
   params?: Record<string, string | number | boolean>;
+  signal?: AbortSignal;
 };
 
-async function requestTMDB<T>(url: URL): Promise<T> {
+async function requestTMDB<T>(url: URL, signal?: AbortSignal): Promise<T> {
+  const timeout = AbortSignal.timeout(TIMEOUT_MS);
   const response = await fetch(url, {
     headers: {
       accept: "application/json",
       Authorization: `Bearer ${serverEnv.TMDB_API_KEY}`,
     },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
 
   if (response.status === HTTP_NOT_FOUND) {
@@ -41,7 +43,10 @@ async function requestTMDB<T>(url: URL): Promise<T> {
 }
 
 export const tmdbFetch = createServerOnlyFn(
-  async <T>(path: string, { params }: TMDBFetchOptions = {}): Promise<T> => {
+  async <T>(
+    path: string,
+    { params, signal }: TMDBFetchOptions = {},
+  ): Promise<T> => {
     const url = new URL(`${serverEnv.TMDB_API_BASE_URL}${path}`);
 
     const mergedParams = {
@@ -56,7 +61,7 @@ export const tmdbFetch = createServerOnlyFn(
     });
 
     try {
-      return await requestTMDB<T>(url);
+      return await requestTMDB<T>(url, signal);
     } catch (error) {
       if (!isNotFound(error)) {
         console.error(`TMDB request failed: ${path}`, error);

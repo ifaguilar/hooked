@@ -10,18 +10,18 @@ import {
   recommendedMovies,
   toSuggestions,
 } from "@/features/media/utils/suggestions";
+import {
+  REGION,
+  upcomingMoviesParams,
+} from "@/features/movies/utils/list-params";
 import type {
   Movie,
   MovieCollection,
   MovieDetails,
 } from "@/lib/tmdb/types/model";
 import { IMAGE_LANGUAGES } from "@/lib/tmdb/utils/constants";
-import { dayAfter, newYorkDate } from "@/lib/tmdb/utils/dates";
 import { TMDBIdSchema, TMDBListInputSchema } from "@/lib/tmdb/utils/schemas";
 import { tmdbFetch, tmdbFetchList } from "@/lib/tmdb/utils/tmdb-fetch";
-
-const REGION = "US";
-const CINEMA_RELEASES = "2|3";
 
 export const getNowPlayingMovies = createServerFn()
   .validator(TMDBListInputSchema)
@@ -58,17 +58,9 @@ export const getTopRatedMovies = createServerFn()
 export const getUpcomingMovies = createServerFn()
   .validator(TMDBListInputSchema)
   .handler(({ data }) => {
-    const tomorrow = dayAfter(newYorkDate(new Date()));
-
     return tmdbFetchList("/3/discover/movie", {
       ...data,
-      params: {
-        region: REGION,
-        with_release_type: CINEMA_RELEASES,
-        "release_date.gte": tomorrow,
-        "primary_release_date.gte": tomorrow,
-        sort_by: "popularity.desc",
-      },
+      params: upcomingMoviesParams(new Date()),
       toItem: toMovieListItem,
     });
   });

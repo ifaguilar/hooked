@@ -3,13 +3,16 @@ import {
   createMiddleware,
   createStart,
 } from "@tanstack/react-start";
-import { getRequest, setResponseHeaders } from "@tanstack/react-start/server";
+import { setResponseHeaders } from "@tanstack/react-start/server";
 
 import {
   cdnCacheHeaders,
   DAILY_CACHE,
+  INCOMPLETE_CACHE,
   NOT_FOUND_CACHE,
 } from "@/lib/http/cdn-cache";
+import { isIncompleteResponse } from "@/lib/http/incomplete-response";
+import { isServerFnRequest } from "@/lib/http/server-fn-request";
 import { HTTP_MOVED_PERMANENTLY } from "@/lib/http/status";
 
 const HTTP_OK = 200;
@@ -45,7 +48,11 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
       return result;
     }
 
-    const headers = PAGE_HEADERS_BY_STATUS[result.response.status];
+    const { status } = result.response;
+    const headers =
+      status === HTTP_OK && isIncompleteResponse()
+        ? cdnCacheHeaders(INCOMPLETE_CACHE, "page")
+        : PAGE_HEADERS_BY_STATUS[status];
 
     for (const [name, value] of Object.entries(headers ?? {})) {
       result.response.headers.set(name, value);
@@ -54,13 +61,6 @@ const pageCacheMiddleware = createMiddleware({ type: "request" }).server(
     return result;
   },
 );
-
-// Start defines TSS_SERVER_FN_BASE at build time and routes by the same check.
-function isServerFnRequest(): boolean {
-  const base = process.env.TSS_SERVER_FN_BASE;
-
-  return !!base && new URL(getRequest().url).pathname.startsWith(base);
-}
 
 // Every server function is a public TMDB read. Headers are set only after the
 // handler succeeds, so a failed TMDB call or a rejected payload is never cached.
@@ -72,7 +72,9 @@ const dataCacheMiddleware = createMiddleware({ type: "function" }).server(
     // here would land on the page and win over the page middleware's, so
     // `Netlify-Vary: query=payload` made every `?page=` share one cache entry.
     if (isServerFnRequest()) {
-      setResponseHeaders(new Headers(cdnCacheHeaders(DAILY_CACHE, "payload")));
+      const policy = isIncompleteResponse() ? INCOMPLETE_CACHE : DAILY_CACHE;
+
+      setResponseHeaders(new Headers(cdnCacheHeaders(policy, "payload")));
     }
 
     return result;
