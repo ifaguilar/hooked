@@ -9,6 +9,7 @@ import { personQueries } from "@/features/people/api/queries";
 import { PersonBiography } from "@/features/people/components/person-biography";
 import { PersonFilmography } from "@/features/people/components/person-filmography";
 import { PersonHero } from "@/features/people/components/person-hero";
+import { loadPreview } from "@/lib/router/growing-picture";
 import { pageHead } from "@/lib/seo/page-head";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { parseTMDBIdParam } from "@/lib/tmdb/utils/route-params";
@@ -23,6 +24,8 @@ export const Route = createFileRoute("/people/$personId")({
     const person = await context.queryClient.ensureQueryData(
       personQueries.details(params.personId),
     );
+
+    await loadPreview(getTMDBImageUrl(person.profilePath, "w185"));
 
     return {
       title: person.name,
