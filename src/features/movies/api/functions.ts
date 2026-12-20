@@ -3,7 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { fetchTrendingTitles } from "@/features/media/api/trending";
-import { toMovieListItem } from "@/features/media/utils/cards";
+import { toMovieListItem, withYearOnly } from "@/features/media/utils/cards";
 import { toCollection } from "@/features/media/utils/collection";
 import { toMoviePage } from "@/features/media/utils/media-page";
 import {
@@ -38,10 +38,11 @@ export const getPopularMovies = createServerFn()
   .handler(({ data }) => {
     return tmdbFetchList("/3/movie/popular", {
       ...data,
-      toItem: (movie: Movie) => ({
-        ...toMovieListItem(movie),
-        overview: movie.overview,
-      }),
+      toItem: (movie: Movie) =>
+        withYearOnly(
+          { ...toMovieListItem(movie), overview: movie.overview },
+          movie.release_date,
+        ),
     });
   });
 
