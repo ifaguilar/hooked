@@ -10,9 +10,9 @@ import {
   DAILY_CACHE,
   NOT_FOUND_CACHE,
 } from "@/lib/http/cdn-cache";
+import { HTTP_MOVED_PERMANENTLY } from "@/lib/http/status";
 
 const HTTP_OK = 200;
-const HTTP_MOVED_PERMANENTLY = 301;
 const HTTP_TEMPORARY_REDIRECT = 307;
 const HTTP_NOT_FOUND = 404;
 

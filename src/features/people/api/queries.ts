@@ -2,16 +2,16 @@ import { queryOptions } from "@tanstack/react-query";
 
 import {
   getPersonDetails,
-  getPopularPeople,
+  getTrendingPeople,
 } from "@/features/people/api/functions";
 import { queryKeys } from "@/lib/tanstack-query/query-keys";
 import type { TMDBListParams } from "@/lib/tmdb/types/api";
 
 export const personQueries = {
-  popular: (params: TMDBListParams) =>
+  trending: (params: TMDBListParams) =>
     queryOptions({
-      queryKey: [...queryKeys.POPULAR_PEOPLE, params],
-      queryFn: () => getPopularPeople({ data: params }),
+      queryKey: [...queryKeys.TRENDING_PEOPLE, params],
+      queryFn: () => getTrendingPeople({ data: params }),
     }),
 
   details: (personId: number) =>
