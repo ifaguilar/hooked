@@ -17,10 +17,16 @@ function toLogo({ images }: PictureSource): MediaLogo | undefined {
     : undefined;
 }
 
-export function toPictures(source: PictureSource) {
-  const [main, ...others] = source.images.backdrops
+export function largePictures({
+  images,
+}: Pick<PictureSource, "images">): string[] {
+  return images.backdrops
     .filter((image) => !image.iso_639_1 && image.width >= MIN_PICTURE_WIDTH)
     .map((image) => image.file_path);
+}
+
+export function toPictures(source: PictureSource) {
+  const [main, ...others] = largePictures(source);
 
   return {
     picturePath: main ?? source.backdrop_path ?? undefined,

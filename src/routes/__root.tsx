@@ -28,8 +28,8 @@ type RouterContext = {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: ({ match }) => {
-    // oxlint-disable-next-line eslint/no-underscore-dangle
-    const title = match._notFound ? "Page not found" : undefined;
+    const { _notFound: isNotFound } = match;
+    const title = isNotFound ? "Page not found" : undefined;
 
     return {
       meta: [

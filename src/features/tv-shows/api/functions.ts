@@ -8,7 +8,7 @@ import {
   recommendedTvShows,
   toSuggestions,
 } from "@/features/media/utils/suggestions";
-import type { TvShow, TvShowDetails } from "@/lib/tmdb/types/model";
+import type { TvShowDetails } from "@/lib/tmdb/types/model";
 import { IMAGE_LANGUAGES } from "@/lib/tmdb/utils/constants";
 import { TMDBIdSchema, TMDBListInputSchema } from "@/lib/tmdb/utils/schemas";
 import { tmdbFetch, tmdbFetchList } from "@/lib/tmdb/utils/tmdb-fetch";
@@ -18,10 +18,7 @@ export const getPopularTvShows = createServerFn()
   .handler(({ data }) => {
     return tmdbFetchList("/3/tv/popular", {
       ...data,
-      toItem: (tvShow: TvShow) => ({
-        ...toTvShowListItem(tvShow),
-        overview: tvShow.overview,
-      }),
+      toItem: toTvShowListItem,
     });
   });
 

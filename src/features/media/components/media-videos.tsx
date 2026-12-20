@@ -4,6 +4,11 @@ import { PageSection } from "@/components/layout/page-section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { Glow } from "@/features/media/components/glow";
+import {
+  VideoCard,
+  VideoCardGrid,
+  VideoCardGridItem,
+} from "@/features/media/components/video-card";
 import { VideoPicture } from "@/features/media/components/video-picture";
 import type { MediaVideo } from "@/features/media/types";
 import { cn } from "@/utils/cn";
@@ -27,37 +32,23 @@ export function MediaVideos({ videos, onPlay }: MediaVideosProps) {
   return (
     <PageSection>
       <SectionHeading title="Trailers and videos" />
-      <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 md:grid-cols-4 md:gap-x-5 md:gap-y-7">
+      <VideoCardGrid>
         {videos.map((video) => (
-          <li
-            key={video.id}
-            className="group/item first:col-span-2 md:first:row-span-2"
-          >
-            <button
-              type="button"
-              onClick={() => onPlay(video)}
-              className="group block w-full rounded-art text-left"
-            >
-              <span className="relative block aspect-video overflow-hidden rounded-art bg-card">
+          <VideoCardGridItem key={video.id}>
+            <VideoCard
+              title={video.name}
+              detail={video.detail}
+              picture={
                 <VideoPicture
                   videoKey={video.key}
                   className="size-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-105"
                 />
-                <span className="absolute right-3 bottom-3 grid size-11 place-items-center rounded-control bg-primary text-primary-foreground transition-transform duration-300 ease-out-soft group-first/item:size-14 group-hover:scale-110 forced-colors:border">
-                  <PlayIcon aria-hidden className="size-5 fill-current" />
-                </span>
-              </span>
-              <span className="sr-only">Play </span>
-              <strong className="mt-3.5 block leading-tight font-bold text-balance wrap-break-word group-first/item:text-xl md:group-first/item:text-2xl">
-                {video.name}
-              </strong>
-              <span className="mt-1 block text-[0.9375rem] text-muted-foreground">
-                {video.detail}
-              </span>
-            </button>
-          </li>
+              }
+              onPlay={() => onPlay(video)}
+            />
+          </VideoCardGridItem>
         ))}
-      </ul>
+      </VideoCardGrid>
     </PageSection>
   );
 }

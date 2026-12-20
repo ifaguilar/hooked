@@ -12,14 +12,20 @@ function isWellKnown({ known_for }: Person): boolean {
   return known_for.some((work) => work.vote_count >= MIN_TITLE_VOTES);
 }
 
+export function wellKnownPeople(people: Person[]): Person[] {
+  return [
+    ...new Map(
+      people.filter(isWellKnown).map((person) => [person.id, person]),
+    ).values(),
+  ];
+}
+
 export function toTrendingPeoplePage(
   people: Person[],
   page: number,
 ): ListPageData<PersonCardItem> {
-  const unique = new Map(
-    people.filter(isWellKnown).map((person) => [person.id, person]),
-  );
-  const totalPages = Math.ceil(unique.size / PEOPLE_PER_PAGE);
+  const wellKnown = wellKnownPeople(people);
+  const totalPages = Math.ceil(wellKnown.length / PEOPLE_PER_PAGE);
   const start = (page - FIRST_PAGE) * PEOPLE_PER_PAGE;
 
   assertPageExists(page, totalPages);
@@ -27,8 +33,6 @@ export function toTrendingPeoplePage(
   return {
     page,
     totalPages,
-    items: [...unique.values()]
-      .slice(start, start + PEOPLE_PER_PAGE)
-      .map(toPersonCard),
+    items: wellKnown.slice(start, start + PEOPLE_PER_PAGE).map(toPersonCard),
   };
 }

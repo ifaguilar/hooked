@@ -25,10 +25,42 @@ function pick(videos: VideoResult[], type: string): VideoResult[] {
   return videos.filter((video) => video.type === type);
 }
 
-export function toVideos(videos: VideoResult[], title: string): MediaVideo[] {
-  const newestFirst = videos
+function newestOnYouTube(videos: VideoResult[]): VideoResult[] {
+  return videos
     .filter((video) => video.site === "YouTube")
     .toSorted((a, b) => b.published_at.localeCompare(a.published_at));
+}
+
+function toVideo(
+  { id, key, name, type, published_at }: VideoResult,
+  title: string,
+): MediaVideo {
+  return {
+    id,
+    key,
+    name: name.replace(`${title} - `, ""),
+    detail: [KIND_LABELS[type] ?? type, formatMonth(published_at)]
+      .filter(Boolean)
+      .join(", "),
+    isTrailer: type === TRAILER,
+  };
+}
+
+export function latestOfficialTrailer(videos: VideoResult[], title: string) {
+  const trailer = pick(newestOnYouTube(videos), TRAILER).find(
+    (video) => video.official,
+  );
+
+  return (
+    trailer && {
+      video: toVideo(trailer, title),
+      publishedAt: trailer.published_at,
+    }
+  );
+}
+
+export function toVideos(videos: VideoResult[], title: string): MediaVideo[] {
+  const newestFirst = newestOnYouTube(videos);
   const official = newestFirst.filter((video) => video.official);
 
   const officialTrailers = pick(official, TRAILER);
@@ -41,13 +73,5 @@ export function toVideos(videos: VideoResult[], title: string): MediaVideo[] {
     ...pick(official, "Featurette"),
   ]
     .slice(0, MAX_VIDEOS)
-    .map(({ id, key, name, type, published_at }) => ({
-      id,
-      key,
-      name: name.replace(`${title} - `, ""),
-      detail: [KIND_LABELS[type] ?? type, formatMonth(published_at)]
-        .filter(Boolean)
-        .join(", "),
-      isTrailer: type === TRAILER,
-    }));
+    .map((video) => toVideo(video, title));
 }

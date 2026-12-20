@@ -46,8 +46,9 @@ function isOnScreen(element: Element): boolean {
 }
 
 function findCardPicture(label: string): Element | undefined {
+  const name = CSS.escape(label);
   const picture = document.querySelector(
-    `[data-grow="${CSS.escape(label)}"] [data-grow-picture]`,
+    `[data-grow="${name}"] [data-grow-picture], [data-grow-picture="${name}"]`,
   );
 
   return picture && isOnScreen(picture) ? picture : undefined;

@@ -3,12 +3,19 @@ import { Link } from "@tanstack/react-router";
 import { PosterImage } from "@/features/media/components/poster-image";
 import type { PersonCardItem } from "@/features/people/types";
 
+const GRID_SIZES = "(min-width: 1280px) 16vw, (min-width: 801px) 30vw, 45vw";
+
 type PersonCardProps = {
   person: PersonCardItem;
   priority?: boolean;
+  sizes?: string;
 };
 
-export function PersonCard({ person, priority }: PersonCardProps) {
+export function PersonCard({
+  person,
+  priority,
+  sizes = GRID_SIZES,
+}: PersonCardProps) {
   return (
     <Link
       to="/people/$personId"
@@ -24,7 +31,7 @@ export function PersonCard({ person, priority }: PersonCardProps) {
           path={person.profilePath}
           kind="profile"
           priority={priority}
-          sizes="(min-width: 1280px) 16vw, (min-width: 801px) 30vw, 45vw"
+          sizes={sizes}
           className="object-top transition-transform duration-700 ease-out-soft group-hover:scale-105"
         />
       </span>
