@@ -47,7 +47,10 @@ export function MobileNavigation({
         </svg>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Popup className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background transition-opacity duration-250 data-ending-style:opacity-0 data-starting-style:opacity-0">
+        <Dialog.Popup
+          data-menu
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background transition-opacity duration-250 data-ending-style:opacity-0 data-starting-style:opacity-0"
+        >
           <Dialog.Title className="sr-only">Menu</Dialog.Title>
           <div className="wrap flex h-(--header-height) items-center justify-between">
             <Link

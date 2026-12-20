@@ -1,17 +1,21 @@
 import { Link } from "@tanstack/react-router";
+import { SearchIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { HookedLogo } from "@/components/branding/hooked-logo";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
-import { SearchDialog } from "@/features/search/components/search-dialog";
+import { Button } from "@/components/ui/button";
+import {
+  SearchDialog,
+  searchHandle,
+  SearchTrigger,
+} from "@/features/search/components/search-dialog";
 
 const SOLID_AFTER_PX = 24;
 
-type HeaderDialog = "menu" | "search";
-
 export function Header() {
-  const [dialog, setDialog] = useState<HeaderDialog>();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -25,6 +29,35 @@ export function Header() {
     return () => window.removeEventListener("scroll", update);
   }, []);
 
+  useEffect(() => {
+    function openSearch(event: KeyboardEvent) {
+      if (
+        event.key.toLowerCase() !== "k" ||
+        !(event.ctrlKey || event.metaKey) ||
+        event.altKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (
+        searchHandle.isOpen ||
+        document.querySelector('[role="dialog"]:not([data-menu])')
+      ) {
+        return;
+      }
+
+      setIsMenuOpen(false);
+      searchHandle.open(null);
+    }
+
+    window.addEventListener("keydown", openSearch);
+
+    return () => window.removeEventListener("keydown", openSearch);
+  }, []);
+
   return (
     <header
       data-scrolled={isScrolled || undefined}
@@ -36,15 +69,27 @@ export function Header() {
         </Link>
         <DesktopNavigation />
         <div className="ml-auto flex gap-[8px]">
-          <SearchDialog
-            open={dialog === "search"}
-            onOpenChange={(open) => setDialog(open ? "search" : undefined)}
-          />
+          <SearchTrigger
+            render={
+              <Button
+                variant="quiet"
+                size="icon"
+                aria-label="Search"
+                aria-keyshortcuts="Control+K Meta+K"
+              />
+            }
+          >
+            <SearchIcon />
+          </SearchTrigger>
           <MobileNavigation
-            open={dialog === "menu"}
-            onOpenChange={(open) => setDialog(open ? "menu" : undefined)}
-            onSearch={() => setDialog("search")}
+            open={isMenuOpen}
+            onOpenChange={setIsMenuOpen}
+            onSearch={() => {
+              setIsMenuOpen(false);
+              searchHandle.open(null);
+            }}
           />
+          <SearchDialog />
         </div>
       </div>
     </header>

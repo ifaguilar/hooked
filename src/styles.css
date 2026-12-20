@@ -192,6 +192,10 @@
     }
   }
 
+  .search-popup {
+    scrollbar-width: none;
+  }
+
   .featured-frame {
     aspect-ratio: 10 / 9;
     background-position: 50% 30%;
@@ -500,6 +504,10 @@
 html:active-view-transition-type(grow) {
   .site-header {
     view-transition-name: site-header;
+  }
+
+  &:has([data-search-open]) .site-header {
+    view-transition-name: none;
   }
 
   [data-growing] {
