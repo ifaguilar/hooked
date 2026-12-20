@@ -10,7 +10,7 @@ const DAY_SECONDS = HOURS_PER_DAY * HOUR_SECONDS;
 const INCOMPLETE_MINUTES = 5;
 const WEEK_SECONDS = DAYS_PER_WEEK * DAY_SECONDS;
 
-export type CdnCachePolicy = {
+type CdnCachePolicy = {
   maxAge: number;
   staleWhileRevalidate: number;
 };

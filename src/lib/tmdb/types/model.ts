@@ -137,7 +137,7 @@ export type WatchService = {
   logo_path: string;
 };
 
-export type WatchServiceKind = "flatrate" | "free" | "ads" | "rent" | "buy";
+type WatchServiceKind = "flatrate" | "free" | "ads" | "rent" | "buy";
 
 export type CountryWatchServices = Partial<
   Record<WatchServiceKind, WatchService[]>
@@ -234,7 +234,7 @@ export type PersonCastCredit = (PersonMovieCredit | PersonTvCredit) & {
   order?: number;
 };
 
-export type PersonCrewCredit = (PersonMovieCredit | PersonTvCredit) & {
+type PersonCrewCredit = (PersonMovieCredit | PersonTvCredit) & {
   department: string;
   job: string;
 };
