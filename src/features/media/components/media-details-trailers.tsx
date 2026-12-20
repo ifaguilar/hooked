@@ -1,20 +1,9 @@
 import { PlayIcon } from "lucide-react";
 import { useState } from "react";
 
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
-import type { CarouselOptions } from "@/components/ui/carousel";
+import { Picture } from "@/components/layout/picture";
+import { ScrollRow } from "@/components/layout/scroll-row";
 import type { MediaPageTrailer } from "@/features/media/types";
-
-const carouselOptions: Partial<CarouselOptions> = {
-  align: "start",
-  slidesToScroll: 1,
-};
 
 type MediaDetailsTrailersProps = {
   trailers: MediaPageTrailer[];
@@ -22,20 +11,13 @@ type MediaDetailsTrailersProps = {
 
 export function MediaDetailsTrailers({ trailers }: MediaDetailsTrailersProps) {
   return (
-    <Carousel opts={carouselOptions} aria-label="Trailers">
-      <CarouselContent className="-ml-4">
-        {trailers.map((trailer) => (
-          <CarouselItem
-            key={trailer.id}
-            className="basis-full pl-4 sm:basis-4/5 md:basis-3/5 lg:basis-2/5"
-          >
-            <TrailerCard trailer={trailer} />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <CarouselPrevious className="hidden lg:flex" />
-      <CarouselNext className="hidden lg:flex" />
-    </Carousel>
+    <ScrollRow title="Trailers">
+      {trailers.map((trailer) => (
+        <li key={trailer.id} className="w-[80vw] max-w-140">
+          <TrailerCard trailer={trailer} />
+        </li>
+      ))}
+    </ScrollRow>
   );
 }
 
@@ -45,7 +27,7 @@ function TrailerCard({ trailer }: { trailer: MediaPageTrailer }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-border/10 bg-muted shadow-md">
+      <div className="relative aspect-video overflow-hidden rounded-art bg-muted">
         {isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
@@ -59,11 +41,10 @@ function TrailerCard({ trailer }: { trailer: MediaPageTrailer }) {
           <button
             type="button"
             onClick={() => setIsPlaying(true)}
-            className="group/play absolute inset-0 size-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group/play absolute inset-0 size-full focus-visible:-outline-offset-3"
           >
-            <img
+            <Picture
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-              alt=""
               loading="lazy"
               className="size-full object-cover"
             />

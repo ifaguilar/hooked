@@ -3,15 +3,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRightIcon } from "lucide-react";
 
 import { PageContainer } from "@/components/layout/page-container";
-import { PageSection } from "@/components/layout/page-section";
 import { buttonVariants } from "@/components/ui/button";
-import { TypographyH2 } from "@/components/ui/typography";
 import { FIRST_PAGE } from "@/config/constants";
-import { MediaCarousel } from "@/features/media/components/media-carousel";
 import { MediaHero } from "@/features/media/components/media-hero";
+import { MediaRow } from "@/features/media/components/media-row";
 import { movieQueries } from "@/features/movies/api/queries";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
-import { cn } from "@/utils/cn";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -55,36 +52,38 @@ function HomePage() {
     <>
       {featured ? <MediaHero {...featured} /> : null}
 
-      <PageContainer className="lg:px-16">
-        <PageSection>
-          <div className="flex items-center justify-between">
-            <TypographyH2>Trending Movies</TypographyH2>
+      <PageContainer>
+        <MediaRow
+          title="Trending movies"
+          items={movies}
+          action={
             <Link
               to="/movies/popular"
               search={{ page: FIRST_PAGE }}
-              className={cn(buttonVariants({ variant: "link" }))}
+              aria-label="View all popular movies"
+              className={buttonVariants({ variant: "link", size: "text" })}
             >
-              <span>View all</span>
+              View all
               <ArrowRightIcon />
             </Link>
-          </div>
-          <MediaCarousel items={movies} label="Trending movies" />
-        </PageSection>
+          }
+        />
 
-        <PageSection>
-          <div className="flex items-center justify-between">
-            <TypographyH2>Trending TV Shows</TypographyH2>
+        <MediaRow
+          title="Trending TV shows"
+          items={tvShows}
+          action={
             <Link
               to="/tv-shows/popular"
               search={{ page: FIRST_PAGE }}
-              className={cn(buttonVariants({ variant: "link" }))}
+              aria-label="View all popular TV shows"
+              className={buttonVariants({ variant: "link", size: "text" })}
             >
-              <span>View all</span>
+              View all
               <ArrowRightIcon />
             </Link>
-          </div>
-          <MediaCarousel items={tvShows} label="Trending TV shows" />
-        </PageSection>
+          }
+        />
       </PageContainer>
     </>
   );

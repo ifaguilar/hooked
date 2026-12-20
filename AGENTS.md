@@ -1,6 +1,6 @@
 # Hooked
 
-A site for browsing popular, trending and top-rated movies, TV shows and people, with data from [TMDB](https://www.themoviedb.org/). Detail pages for each title and person, search, and a light/dark theme.
+A site for browsing popular, trending and top-rated movies, TV shows and people, with data from [TMDB](https://www.themoviedb.org/). Detail pages for each title and person, and search. Dark only.
 
 ## Principles
 
@@ -12,7 +12,7 @@ A site for browsing popular, trending and top-rated movies, TV shows and people,
 
 ## Tech stack
 
-TanStack Start (React 19, TypeScript 7, TanStack Router), TanStack Query, Nitro, Vite 8, Zod 4, Tailwind CSS 4, shadcn/ui on Base UI, Embla Carousel, oxlint, oxfmt, pnpm, Node 26.
+TanStack Start (React 19, TypeScript 7, TanStack Router), TanStack Query, Nitro, Vite 8, Zod 4, Tailwind CSS 4, shadcn/ui on Base UI, oxlint, oxfmt, pnpm, Node 26.
 
 ## Commands
 
@@ -35,7 +35,7 @@ src/
   routes/               TanStack file routes (movies/, tv-shows/, people/); routeTree.gen.ts is generated
   features/<name>/      code grouped by feature; api/functions.ts are server functions, api/queries.ts the query options
   components/           shared layout, navigation, router states
-    ui/                 shadcn components; don't hand-edit
+    ui/                 shadcn components in the site's own style; edit them directly
   lib/                  tmdb (fetch, schemas, types), tanstack-query, seo, http cache headers, router helpers
   config/               client-env.ts, server-env.ts, constants.ts
   utils/                small shared helpers (cn, format)
