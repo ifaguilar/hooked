@@ -14,8 +14,12 @@ export function MediaRow({ title, items, action }: MediaRowProps) {
   return (
     <ScrollRow title={title} action={action}>
       {items.map((item) => (
-        <li key={`${item.type}-${item.media.id}`} className="w-38 md:w-55">
-          <MediaCard section={title} {...item} />
+        <li key={`${item.type}-${item.id}`} className="w-38 md:w-55">
+          <MediaCard
+            item={item}
+            section={title}
+            sizes="(min-width: 801px) 220px, 152px"
+          />
         </li>
       ))}
     </ScrollRow>

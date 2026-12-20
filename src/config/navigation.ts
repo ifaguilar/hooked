@@ -76,13 +76,13 @@ export const navGroups: readonly NavGroup[] = [
   {
     title: "People",
     basePath: "/people/",
-    href: "/people/popular",
+    href: "/people/trending",
     tabsLabel: "People lists",
     items: [
       {
-        title: "Popular",
-        heading: "Popular people",
-        href: "/people/popular",
+        title: "Trending",
+        heading: "Trending people",
+        href: "/people/trending",
       },
     ],
   },

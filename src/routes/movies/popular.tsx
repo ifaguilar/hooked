@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ListPage } from "@/components/layout/list-page";
 import { findList } from "@/config/navigation";
-import { MediaCard } from "@/features/media/components/media-card";
+import { MediaList } from "@/features/media/components/media-list";
 import { movieQueries } from "@/features/movies/api/queries";
 import { listRouteOptions } from "@/lib/router/list-route-options";
 
@@ -20,17 +20,11 @@ function PopularMoviesPage() {
 
   return (
     <ListPage
-      list={data}
       from={Route.fullPath}
-      renderCard={(media, priority) => (
-        <MediaCard
-          key={media.id}
-          section="list"
-          type="movie"
-          media={media}
-          priority={priority}
-        />
-      )}
-    />
+      page={data.page}
+      totalPages={data.totalPages}
+    >
+      <MediaList items={data.items} />
+    </ListPage>
   );
 }

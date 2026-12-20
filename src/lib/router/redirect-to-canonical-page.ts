@@ -1,7 +1,7 @@
 import { redirect } from "@tanstack/react-router";
 import type { ParsedLocation } from "@tanstack/react-router";
 
-const HTTP_MOVED_PERMANENTLY = 301;
+import { HTTP_MOVED_PERMANENTLY } from "@/lib/http/status";
 
 /**
  * List pages have one URL per page: `?page=N` and nothing else. Any other query
