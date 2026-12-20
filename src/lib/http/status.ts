@@ -1,0 +1,1 @@
+export const HTTP_MOVED_PERMANENTLY = 301;

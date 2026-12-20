@@ -17,6 +17,7 @@ import { Route as MoviesTopRatedRouteImport } from './routes/movies/top-rated'
 import { Route as MoviesUpcomingRouteImport } from './routes/movies/upcoming'
 import { Route as PeoplePersonIdRouteImport } from './routes/people/$personId'
 import { Route as PeoplePopularRouteImport } from './routes/people/popular'
+import { Route as PeopleTrendingRouteImport } from './routes/people/trending'
 import { Route as TvShowsTvShowIdRouteImport } from './routes/tv-shows/$tvShowId'
 import { Route as TvShowsAiringTodayRouteImport } from './routes/tv-shows/airing-today'
 import { Route as TvShowsOnTheAirRouteImport } from './routes/tv-shows/on-the-air'
@@ -63,6 +64,11 @@ const PeoplePopularRoute = PeoplePopularRouteImport.update({
   path: '/people/popular',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PeopleTrendingRoute = PeopleTrendingRouteImport.update({
+  id: '/people/trending',
+  path: '/people/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TvShowsTvShowIdRoute = TvShowsTvShowIdRouteImport.update({
   id: '/tv-shows/$tvShowId',
   path: '/tv-shows/$tvShowId',
@@ -98,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/movies/upcoming': typeof MoviesUpcomingRoute
   '/people/$personId': typeof PeoplePersonIdRoute
   '/people/popular': typeof PeoplePopularRoute
+  '/people/trending': typeof PeopleTrendingRoute
   '/tv-shows/$tvShowId': typeof TvShowsTvShowIdRoute
   '/tv-shows/airing-today': typeof TvShowsAiringTodayRoute
   '/tv-shows/on-the-air': typeof TvShowsOnTheAirRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/movies/upcoming': typeof MoviesUpcomingRoute
   '/people/$personId': typeof PeoplePersonIdRoute
   '/people/popular': typeof PeoplePopularRoute
+  '/people/trending': typeof PeopleTrendingRoute
   '/tv-shows/$tvShowId': typeof TvShowsTvShowIdRoute
   '/tv-shows/airing-today': typeof TvShowsAiringTodayRoute
   '/tv-shows/on-the-air': typeof TvShowsOnTheAirRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/movies/upcoming': typeof MoviesUpcomingRoute
   '/people/$personId': typeof PeoplePersonIdRoute
   '/people/popular': typeof PeoplePopularRoute
+  '/people/trending': typeof PeopleTrendingRoute
   '/tv-shows/$tvShowId': typeof TvShowsTvShowIdRoute
   '/tv-shows/airing-today': typeof TvShowsAiringTodayRoute
   '/tv-shows/on-the-air': typeof TvShowsOnTheAirRoute
@@ -146,6 +155,7 @@ export interface FileRouteTypes {
     | '/movies/upcoming'
     | '/people/$personId'
     | '/people/popular'
+    | '/people/trending'
     | '/tv-shows/$tvShowId'
     | '/tv-shows/airing-today'
     | '/tv-shows/on-the-air'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
     | '/movies/upcoming'
     | '/people/$personId'
     | '/people/popular'
+    | '/people/trending'
     | '/tv-shows/$tvShowId'
     | '/tv-shows/airing-today'
     | '/tv-shows/on-the-air'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/movies/upcoming'
     | '/people/$personId'
     | '/people/popular'
+    | '/people/trending'
     | '/tv-shows/$tvShowId'
     | '/tv-shows/airing-today'
     | '/tv-shows/on-the-air'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   MoviesUpcomingRoute: typeof MoviesUpcomingRoute
   PeoplePersonIdRoute: typeof PeoplePersonIdRoute
   PeoplePopularRoute: typeof PeoplePopularRoute
+  PeopleTrendingRoute: typeof PeopleTrendingRoute
   TvShowsTvShowIdRoute: typeof TvShowsTvShowIdRoute
   TvShowsAiringTodayRoute: typeof TvShowsAiringTodayRoute
   TvShowsOnTheAirRoute: typeof TvShowsOnTheAirRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PeoplePopularRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/people/trending': {
+      id: '/people/trending'
+      path: '/people/trending'
+      fullPath: '/people/trending'
+      preLoaderRoute: typeof PeopleTrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tv-shows/$tvShowId': {
       id: '/tv-shows/$tvShowId'
       path: '/tv-shows/$tvShowId'
@@ -304,6 +324,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoviesUpcomingRoute: MoviesUpcomingRoute,
   PeoplePersonIdRoute: PeoplePersonIdRoute,
   PeoplePopularRoute: PeoplePopularRoute,
+  PeopleTrendingRoute: PeopleTrendingRoute,
   TvShowsTvShowIdRoute: TvShowsTvShowIdRoute,
   TvShowsAiringTodayRoute: TvShowsAiringTodayRoute,
   TvShowsOnTheAirRoute: TvShowsOnTheAirRoute,
