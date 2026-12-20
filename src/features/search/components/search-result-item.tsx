@@ -80,7 +80,7 @@ export function SearchResultItem({ result, onSelect }: SearchResultItemProps) {
       <span className="min-w-0">
         <span className="line-clamp-2 font-medium">{result.title}</span>{" "}
         <span className="text-muted-foreground">
-          {result.detail ? `${label} · ${result.detail}` : label}
+          {result.year ? `${label} · ${result.year}` : label}
         </span>
       </span>
     </Autocomplete.Item>

@@ -1,27 +1,52 @@
+import { MIN_VOTES } from "@/features/media/utils/cards";
 import { MAX_RESULTS } from "@/features/search/constants";
 import type { SearchResult } from "@/features/search/types";
 import type { MultiSearchItem } from "@/lib/tmdb/types/model";
-import { formatMediaYear } from "@/utils/format";
+import { formatMediaYear, formatVoteAverage } from "@/utils/format";
+
+type SearchTitle = Extract<MultiSearchItem, { media_type: "movie" | "tv" }>;
+type SearchPerson = Extract<MultiSearchItem, { media_type: "person" }>;
+
+function ratingOf({
+  vote_average = 0,
+  vote_count = 0,
+}: SearchTitle): string | undefined {
+  return vote_count >= MIN_VOTES ? formatVoteAverage(vote_average) : undefined;
+}
+
+function titleFields(item: SearchTitle) {
+  return {
+    id: item.id,
+    rating: ratingOf(item),
+    imagePath: item.poster_path ?? undefined,
+    widePath: item.backdrop_path ?? undefined,
+  };
+}
+
+function knownForNote({ known_for = [] }: SearchPerson): string {
+  const [first] = known_for;
+  const title = first?.media_type === "movie" ? first.title : first?.name;
+
+  return title ? `Known for ${title}` : "Person";
+}
 
 function toSearchResult(item: MultiSearchItem): SearchResult | undefined {
   switch (item.media_type) {
     case "movie": {
       return {
         type: "movie",
-        id: item.id,
         title: item.title,
-        detail: formatMediaYear(item.release_date) ?? undefined,
-        imagePath: item.poster_path ?? undefined,
+        year: formatMediaYear(item.release_date) ?? undefined,
+        ...titleFields(item),
       };
     }
 
     case "tv": {
       return {
         type: "tv",
-        id: item.id,
         title: item.name,
-        detail: formatMediaYear(item.first_air_date) ?? undefined,
-        imagePath: item.poster_path ?? undefined,
+        year: formatMediaYear(item.first_air_date) ?? undefined,
+        ...titleFields(item),
       };
     }
 
@@ -30,7 +55,7 @@ function toSearchResult(item: MultiSearchItem): SearchResult | undefined {
         type: "person",
         id: item.id,
         title: item.name,
-        detail: item.known_for_department || undefined,
+        note: knownForNote(item),
         imagePath: item.profile_path ?? undefined,
       };
     }

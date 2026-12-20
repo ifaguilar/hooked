@@ -4,6 +4,9 @@ export type SearchResult = {
   type: MediaType | "person";
   id: number;
   title: string;
-  detail?: string;
+  rating?: string;
+  year?: string;
+  note?: string;
   imagePath?: string;
+  widePath?: string;
 };
