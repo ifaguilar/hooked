@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Picture } from "@/components/layout/picture";
 import { CardDetails } from "@/features/media/components/card-details";
+import { Glow } from "@/features/media/components/glow";
 import type { MediaListItem } from "@/features/media/types";
 import { mediaLink } from "@/features/media/utils/media-link";
 import {
@@ -22,11 +23,7 @@ export function WideMediaCard({ item, section }: WideMediaCardProps) {
       className="group block rounded-art"
     >
       <span className="relative isolate block">
-        <Picture
-          src={getTMDBImageUrl(item.backdropPath, "w300")}
-          fallback={null}
-          className="absolute inset-0 -z-10 size-full object-cover opacity-40 blur-3xl saturate-140 contrast-more:hidden forced-colors:hidden"
-        />
+        <Glow src={getTMDBImageUrl(item.backdropPath, "w300")} />
         <span
           data-grow-picture
           className="relative block aspect-video overflow-hidden rounded-art bg-card"

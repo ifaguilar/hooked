@@ -2,11 +2,13 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { MediaDetailsPage } from "@/features/media/components/media-details-page";
-import { mediaPageHeadData } from "@/features/media/utils/page-head-data";
+import {
+  mediaPageHeadData,
+  mediaPagePreview,
+} from "@/features/media/utils/page-head-data";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
 import { loadPreview } from "@/lib/router/growing-picture";
 import { pageHead } from "@/lib/seo/page-head";
-import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { parseTMDBIdParam } from "@/lib/tmdb/utils/route-params";
 
 export const Route = createFileRoute("/tv-shows/$tvShowId")({
@@ -20,7 +22,7 @@ export const Route = createFileRoute("/tv-shows/$tvShowId")({
       tvShowQueries.details(params.tvShowId),
     );
 
-    await loadPreview(getTMDBImageUrl(page.backdropPath, "w300"));
+    await loadPreview(mediaPagePreview(page));
 
     return mediaPageHeadData(page);
   },

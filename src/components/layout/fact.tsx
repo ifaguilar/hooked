@@ -7,11 +7,11 @@ type FactProps = {
 
 export function Fact({ label, children }: FactProps) {
   return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
-        {label}
-      </dt>
-      <dd className="text-sm font-semibold">{children}</dd>
+    <div className="min-w-0">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="mt-0.5 text-lg leading-snug font-bold wrap-break-word">
+        {children}
+      </dd>
     </div>
   );
 }

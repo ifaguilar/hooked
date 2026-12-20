@@ -23,28 +23,71 @@ export type MediaPageCastMember = {
   profilePath?: string;
 };
 
-export type MediaPageTrailer = {
+export type MediaFact = {
+  label: string;
+  text?: string;
+  language?: string;
+  people?: { id: number; name: string }[];
+};
+
+export type MediaLogo = {
+  path: string;
+  ratio: number;
+};
+
+export type MediaVideo = {
   id: string;
   key: string;
   name: string;
+  detail: string;
+  isTrailer: boolean;
+};
+
+export type MediaSeason = {
+  id: number;
+  name: string;
+  detail: string;
+  rating?: string;
+  story?: string;
+  posterPath?: string;
+};
+
+export type CollectionPart = {
+  id: number;
+  title: string;
+  year?: string;
+  backdropPath?: string;
+};
+
+export type MediaCollection = {
+  title: string;
+  parts: CollectionPart[];
+};
+
+export type MediaSuggestions = {
+  title: string;
+  items: MediaCardItem[];
 };
 
 export type MediaPage = {
   type: MediaType;
+  id: number;
   title: string;
   year?: string;
-  rating: string;
+  rating?: string;
   length?: string;
   tagline?: string;
-  overview: string;
+  overview?: string;
   genres: string[];
-  backdropPath?: string;
+  picturePath?: string;
   posterPath?: string;
-  status?: string;
-  language: string;
-  votes: string;
-  homepage?: string;
+  logo?: MediaLogo;
+  hasServices: boolean;
+  facts: MediaFact[];
+  seasons: MediaSeason[];
   cast: MediaPageCastMember[];
-  trailers: MediaPageTrailer[];
-  similar: MediaCardItem[];
+  videos: MediaVideo[];
+  scenes: string[];
+  collection?: MediaCollection;
+  suggestions: MediaSuggestions;
 };

@@ -55,6 +55,15 @@ export function dayAfter(date: Date): string {
   return day;
 }
 
+export function isUpcoming(
+  date: string | null | undefined,
+  now: Date,
+): boolean {
+  const released = parseTMDBDate(date);
+
+  return released !== undefined && released > newYorkDate(now);
+}
+
 export function formatReleaseDate(
   date: string | null | undefined,
   now: Date,
@@ -65,7 +74,7 @@ export function formatReleaseDate(
     return undefined;
   }
 
-  return released > newYorkDate(now)
+  return isUpcoming(date, now)
     ? formatLongDate(released)
     : String(released.getUTCFullYear());
 }
