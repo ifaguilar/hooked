@@ -131,10 +131,10 @@ export type TvShowDetails = {
 type PersonCreditBase = {
   adult: boolean;
   id: number;
-  genre_ids: number[];
+  genre_ids?: number[];
   poster_path: string | null;
-  vote_average: number;
-  vote_count: number;
+  vote_average?: number;
+  vote_count?: number;
 };
 
 type PersonMovieCredit = PersonCreditBase & {
