@@ -1,10 +1,9 @@
 import { MINUTES_PER_HOUR } from "@/config/constants";
-import type { MediaCardItem, MediaPage } from "@/features/media/types";
+import type { MediaPage } from "@/features/media/types";
+import { toMovieCard, toTvShowCard } from "@/features/media/utils/cards";
 import type {
   CastMember,
-  Movie,
   MovieDetails,
-  TvShow,
   TvShowDetails,
   VideoResult,
 } from "@/lib/tmdb/types/model";
@@ -67,24 +66,6 @@ function toTrailers(videos: VideoResult[]): MediaPage["trailers"] {
   return videos
     .filter((video) => video.site === "YouTube" && video.type === "Trailer")
     .map(({ id, key, name }) => ({ id, key, name }));
-}
-
-function toMovieCard(movie: Movie): MediaCardItem {
-  const { id, title, release_date, poster_path, vote_average } = movie;
-
-  return {
-    type: "movie",
-    media: { id, title, release_date, poster_path, vote_average },
-  };
-}
-
-function toTvShowCard(tvShow: TvShow): MediaCardItem {
-  const { id, name, first_air_date, poster_path, vote_average } = tvShow;
-
-  return {
-    type: "tv",
-    media: { id, name, first_air_date, poster_path, vote_average },
-  };
 }
 
 function sharedFields(details: MovieDetails | TvShowDetails) {

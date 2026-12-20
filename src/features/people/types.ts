@@ -1,6 +1,13 @@
 import type { MediaCardItem } from "@/features/media/types";
 import type { MediaType } from "@/lib/tmdb/types/model";
 
+export type PersonCardItem = {
+  id: number;
+  name: string;
+  profilePath?: string;
+  knownFor?: string;
+};
+
 export type FilmographyCredit = {
   mediaType: MediaType;
   id: number;
