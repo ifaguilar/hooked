@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { PageContainer } from "@/components/layout/page-container";
+import { PictureHold } from "@/components/layout/picture-hold";
 import { MediaAbout } from "@/features/media/components/media-about";
 import { MediaActions } from "@/features/media/components/media-actions";
 import { MediaCollection } from "@/features/media/components/media-collection";
@@ -33,7 +34,7 @@ export function MediaDetailsPage({ page }: MediaDetailsPageProps) {
   }
 
   return (
-    <>
+    <PictureHold enabled={Boolean(page.picturePath ?? page.posterPath)}>
       <Stage page={page} actions={<MediaActions page={page} onPlay={play} />} />
 
       <PageContainer className="pt-[clamp(72px,9vw,128px)] md:pt-[clamp(72px,9vw,128px)]">
@@ -64,6 +65,6 @@ export function MediaDetailsPage({ page }: MediaDetailsPageProps) {
         open={isPlaying}
         onClose={() => setIsPlaying(false)}
       />
-    </>
+    </PictureHold>
   );
 }

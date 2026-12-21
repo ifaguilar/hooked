@@ -47,6 +47,7 @@ export function PersonStage({ person }: { person: PersonPage }) {
             height={PORTRAIT_HEIGHT}
             alt={`Portrait of ${name}`}
             fetchPriority="high"
+            releasesHold
             className="size-full object-cover object-[50%_20%]"
           />
         </div>
