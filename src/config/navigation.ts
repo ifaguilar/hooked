@@ -8,7 +8,7 @@ export type ListLink = {
   href: ListHref;
 };
 
-export type NavGroup = {
+type NavGroup = {
   title: string;
   basePath: string;
   href: ListHref;

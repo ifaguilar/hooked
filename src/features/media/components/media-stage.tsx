@@ -31,6 +31,7 @@ export function MediaStage({ page, actions }: MediaStageProps) {
           srcSet={getTMDBImageSrcSet(picturePath, ["w780", "w1280", "w1920"])}
           sizes="100vw"
           fetchPriority="high"
+          releasesHold
           fallback={null}
           className="stage-art"
         />

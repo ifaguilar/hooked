@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Fragment } from "react";
 
 import { PageContainer } from "@/components/layout/page-container";
+import { PictureHold } from "@/components/layout/picture-hold";
 import { MediaRow } from "@/features/media/components/media-row";
 import { personQueries } from "@/features/people/api/queries";
 import { PersonBestKnown } from "@/features/people/components/person-best-known";
@@ -45,26 +46,28 @@ function PersonDetailsPage() {
 
   return (
     <Fragment key={personId}>
-      <PersonStage person={person} />
+      <PictureHold enabled={Boolean(person.profilePath)}>
+        <PersonStage person={person} />
 
-      <PageContainer className="pt-[clamp(72px,9vw,128px)] md:pt-[clamp(72px,9vw,128px)]">
-        {person.bestKnownFor.length > 0 ? (
-          <PersonBestKnown titles={person.bestKnownFor} />
-        ) : null}
+        <PageContainer className="pt-[clamp(72px,9vw,128px)] md:pt-[clamp(72px,9vw,128px)]">
+          {person.bestKnownFor.length > 0 ? (
+            <PersonBestKnown titles={person.bestKnownFor} />
+          ) : null}
 
-        {person.photos.length > 0 ? (
-          <PersonPhotos name={person.name} photos={person.photos} />
-        ) : null}
+          {person.photos.length > 0 ? (
+            <PersonPhotos name={person.name} photos={person.photos} />
+          ) : null}
 
-        <PersonFilmography groups={person.filmography} />
+          <PersonFilmography groups={person.filmography} />
 
-        {person.suggestions && person.suggestions.items.length > 0 ? (
-          <MediaRow
-            title={person.suggestions.title}
-            items={person.suggestions.items}
-          />
-        ) : null}
-      </PageContainer>
+          {person.suggestions && person.suggestions.items.length > 0 ? (
+            <MediaRow
+              title={person.suggestions.title}
+              items={person.suggestions.items}
+            />
+          ) : null}
+        </PageContainer>
+      </PictureHold>
     </Fragment>
   );
 }

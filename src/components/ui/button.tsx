@@ -4,7 +4,7 @@ import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/utils/cn";
 
-export const buttonVariants = cva(
+const buttonStyles = cva(
   "inline-flex shrink-0 items-center justify-center rounded-control font-bold whitespace-nowrap transition-[background-color,scale] duration-200 select-none active:scale-95 disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 contrast-more:inset-ring-2 contrast-more:inset-ring-white/75 forced-colors:border [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
@@ -26,16 +26,20 @@ export const buttonVariants = cva(
   },
 );
 
+export function buttonVariants(options?: Parameters<typeof buttonStyles>[0]) {
+  return cn(buttonStyles(options));
+}
+
 export function Button({
   className,
   variant = "default",
   size = "default",
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonStyles>) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   );

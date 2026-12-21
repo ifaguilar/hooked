@@ -33,7 +33,7 @@ pnpm dev               # http://localhost:3000
 
 The server runs on [Nitro](https://nitro.build/), so the same build deploys to any host it supports. On Netlify, Nitro detects the build and writes the server function to `.netlify/v1/functions/` and static files to `dist` (`netlify.toml`). Elsewhere, `pnpm build && pnpm start` runs a Node server, or set a preset (for example `NITRO_PRESET=cloudflare-module`).
 
-`netlify/edge-functions/guard.ts` is Netlify-only: bot filtering and a rate limit.
+The two edge functions in `netlify/edge-functions/` are Netlify-only: `guard.ts` filters bots and sets a rate limit, and `country.ts` answers `/api/country` with the visitor's country code for "Where to watch". Elsewhere the app uses the United States.
 
 CI runs `format:check`, `lint` and `build` on every pull request to `main` and `dev`.
 

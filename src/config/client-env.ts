@@ -6,7 +6,6 @@ function requireUrl(name: string, value: string | undefined): string {
   return value;
 }
 
-// Each variable is named in full so Vite inlines it at build time.
 export const clientEnv = {
   VITE_TMDB_IMAGE_BASE_URL: requireUrl(
     "VITE_TMDB_IMAGE_BASE_URL",

@@ -12,7 +12,7 @@ A site for browsing popular, trending and top-rated movies, TV shows and people,
 
 ## Tech stack
 
-TanStack Start (React 19, TypeScript 7, TanStack Router), TanStack Query, Nitro, Vite 8, Zod 4, Tailwind CSS 4, shadcn/ui on Base UI, oxlint, oxfmt, pnpm, Node 26.
+TanStack Start (React 19, TypeScript 7, TanStack Router), TanStack Query, Nitro, Vite 8, Zod 4, Tailwind CSS 4, Base UI, Gabarito (Fontsource), lucide-react, oxlint, oxfmt, pnpm, Node 26.
 
 ## Commands
 
@@ -34,11 +34,11 @@ Copy `.env.example` to `.env`; `TMDB_API_KEY` is the TMDB v4 read access token.
 src/
   routes/               TanStack file routes (movies/, tv-shows/, people/); routeTree.gen.ts is generated
   features/<name>/      code grouped by feature; api/functions.ts are server functions, api/queries.ts the query options
-  components/           shared layout, navigation, router states
-    ui/                 shadcn components in the site's own style; edit them directly
+  components/           shared layout (Picture, ScrollRow, SectionHeading, Tabs), navigation, branding (logo, faces), router states (404, error)
+    ui/                 button and dialog on Base UI, in the site's own style
   lib/                  tmdb (fetch, schemas, types), tanstack-query, seo, http cache headers, router helpers
   config/               client-env.ts, server-env.ts, constants.ts
-  utils/                small shared helpers (cn, format)
+  utils/                small shared helpers (cn, format, pick-transition)
 netlify/edge-functions/ guard.ts, country.ts
 ```
 
@@ -47,3 +47,8 @@ netlify/edge-functions/ guard.ts, country.ts
 - Named constants live in `config/constants.ts` or the module's `constants.ts`; no magic numbers.
 - Read app env through `clientEnv` / `serverEnv` in `config/`, not `import.meta.env` or `process.env`. Client vars need the `VITE_` prefix and must be public.
 - Query keys come from `lib/tanstack-query/query-keys.ts`.
+- Styles live in one stylesheet, `styles.css`: Tailwind classes inline, plus a few shared classes such as `.tab` where Tailwind can't say it once. Dark only, one red (`red-600`) with white text.
+- Every change keeps contrast, the focus outline, stronger contrast (`contrast-more:`), Windows contrast themes (`forced-colors:`), reduced motion and double-size text working.
+- A section without content is left out; a failed picture shows the grey face, a failed logo the title as text.
+- Cards come from `toMovieCard`, `toTvShowCard` (`features/media/utils/cards.ts`) and the people cards, built on the server.
+- The growing picture (`lib/router/growing-picture.ts`): a card link has `data-grow="<label unique on the page>"`, its picture `data-grow-picture`, and the next page's main picture `data-grow-target`.

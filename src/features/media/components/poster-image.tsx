@@ -18,6 +18,7 @@ type PosterImageProps = {
   path: string | null | undefined;
   kind?: keyof typeof SIZES;
   priority?: boolean;
+  releasesHold?: boolean;
   sizes: string;
   className?: string;
 };
@@ -26,6 +27,7 @@ export function PosterImage({
   path,
   kind = "poster",
   priority,
+  releasesHold,
   sizes,
   className,
 }: PosterImageProps) {
@@ -34,6 +36,7 @@ export function PosterImage({
       src={getTMDBImageUrl(path, SIZES[kind].src)}
       srcSet={getTMDBImageSrcSet(path, SIZES[kind].srcSet)}
       sizes={sizes}
+      releasesHold={releasesHold}
       width={POSTER_WIDTH}
       height={POSTER_HEIGHT}
       loading={priority ? "eager" : "lazy"}

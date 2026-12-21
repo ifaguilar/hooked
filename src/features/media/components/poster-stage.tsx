@@ -32,6 +32,7 @@ export function PosterStage({ page, actions }: PosterStageProps) {
           <PosterImage
             path={posterPath}
             priority
+            releasesHold
             sizes="(min-width: 1280px) 400px, (min-width: 801px) 30vw, 60vw"
           />
         </div>

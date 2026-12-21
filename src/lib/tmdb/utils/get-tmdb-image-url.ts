@@ -6,7 +6,6 @@ import type {
 
 type TMDBSize = TMDBImageSize | TMDBProfileSize | "original";
 
-// Rendered width of each size; h632 is a 632 px tall 2:3 profile photo.
 const TMDB_SIZE_WIDTHS: Record<Exclude<TMDBSize, "original">, number> = {
   w45: 45,
   w92: 92,
@@ -34,7 +33,6 @@ export function getTMDBImageUrl(
   return `${clientEnv.VITE_TMDB_IMAGE_BASE_URL}${size}${normalizedPath}`;
 }
 
-/** A `srcset` so the browser downloads the smallest size that fits the slot. */
 export function getTMDBImageSrcSet(
   path: string | null | undefined,
   sizes: readonly Exclude<TMDBSize, "original">[],

@@ -16,7 +16,7 @@ type CardSource = {
   voteCount: number | undefined;
 };
 
-export function toMediaCard({
+function toMediaCard({
   type,
   id,
   title,
