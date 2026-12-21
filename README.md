@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ifaguilar-hooked.netlify.app"><strong>Visit Hooked</strong></a>
+  <a href="https://hooked.isaacaguilar.dev"><strong>Visit Hooked</strong></a>
 </p>
 
 <img src=".github/readme/home.webp" alt="The top of Hooked's home page: today's featured movie with its trailer button, and the picker of featured titles below it">
