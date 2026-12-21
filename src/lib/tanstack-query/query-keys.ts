@@ -1,4 +1,5 @@
 export const queryKeys = {
+  HOME: ["home"],
   NOW_PLAYING_MOVIES: ["movies", "now-playing"],
   POPULAR_MOVIES: ["movies", "popular"],
   TOP_RATED_MOVIES: ["movies", "top-rated"],
@@ -9,7 +10,10 @@ export const queryKeys = {
   POPULAR_TV_SHOWS: ["tv-shows", "popular"],
   TOP_RATED_TV_SHOWS: ["tv-shows", "top-rated"],
   TV_SHOW_DETAILS: ["tv-shows", "details"],
-  POPULAR_PEOPLE: ["people", "popular"],
+  TRENDING_TITLES: ["media", "trending"],
+  TRENDING_PEOPLE: ["people", "trending"],
   PERSON_DETAILS: ["people", "details"],
   SEARCH: ["search"],
+  COUNTRY: ["watch", "country"],
+  WATCH_SERVICES: ["watch", "services"],
 } as const;

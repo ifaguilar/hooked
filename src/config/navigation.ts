@@ -1,44 +1,101 @@
-import { Film, Tv, Users } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
 import type { FileRouteTypes } from "@/routeTree.gen";
 
-type NavLink = {
+type ListHref = FileRouteTypes["fullPaths"];
+
+export type ListLink = {
   title: string;
-  href: FileRouteTypes["fullPaths"];
+  heading: string;
+  href: ListHref;
 };
 
-export type NavItem = {
+type NavGroup = {
   title: string;
-  href?: FileRouteTypes["fullPaths"];
-  items?: NavLink[];
-  icon?: LucideIcon;
+  basePath: string;
+  href: ListHref;
+  tabsLabel: string;
+  items: readonly ListLink[];
 };
 
-export const navItems: readonly NavItem[] = [
+export const navGroups: readonly NavGroup[] = [
   {
     title: "Movies",
-    icon: Film,
+    basePath: "/movies/",
+    href: "/movies/popular",
+    tabsLabel: "Movie lists",
     items: [
-      { title: "Popular", href: "/movies/popular" },
-      { title: "Now Playing", href: "/movies/now-playing" },
-      { title: "Upcoming", href: "/movies/upcoming" },
-      { title: "Top Rated", href: "/movies/top-rated" },
+      {
+        title: "Popular",
+        heading: "Popular movies",
+        href: "/movies/popular",
+      },
+      {
+        title: "In cinemas",
+        heading: "Movies in cinemas",
+        href: "/movies/now-playing",
+      },
+      {
+        title: "Top rated",
+        heading: "Top rated movies",
+        href: "/movies/top-rated",
+      },
+      {
+        title: "Coming soon",
+        heading: "Movies coming soon",
+        href: "/movies/upcoming",
+      },
     ],
   },
   {
-    title: "TV Shows",
-    icon: Tv,
+    title: "TV shows",
+    basePath: "/tv-shows/",
+    href: "/tv-shows/popular",
+    tabsLabel: "TV show lists",
     items: [
-      { title: "Popular", href: "/tv-shows/popular" },
-      { title: "Airing Today", href: "/tv-shows/airing-today" },
-      { title: "On The Air", href: "/tv-shows/on-the-air" },
-      { title: "Top Rated", href: "/tv-shows/top-rated" },
+      {
+        title: "Popular",
+        heading: "Popular TV shows",
+        href: "/tv-shows/popular",
+      },
+      {
+        title: "Airing today",
+        heading: "TV shows airing today",
+        href: "/tv-shows/airing-today",
+      },
+      {
+        title: "This week",
+        heading: "TV shows this week",
+        href: "/tv-shows/on-the-air",
+      },
+      {
+        title: "Top rated",
+        heading: "Top rated TV shows",
+        href: "/tv-shows/top-rated",
+      },
     ],
   },
   {
     title: "People",
-    icon: Users,
-    items: [{ title: "Popular", href: "/people/popular" }],
+    basePath: "/people/",
+    href: "/people/trending",
+    tabsLabel: "People lists",
+    items: [
+      {
+        title: "Trending",
+        heading: "Trending people",
+        href: "/people/trending",
+      },
+    ],
   },
 ];
+
+export function findList(href: ListHref) {
+  for (const group of navGroups) {
+    const list = group.items.find((item) => item.href === href);
+
+    if (list) {
+      return { group, list };
+    }
+  }
+
+  throw new Error(`No list at ${href}`);
+}

@@ -1,134 +1,129 @@
+import { Dialog } from "@base-ui/react/dialog";
 import { Link, useLocation } from "@tanstack/react-router";
-import { MenuIcon } from "lucide-react";
-import { Fragment, useState } from "react";
+import { SearchIcon } from "lucide-react";
 
 import { HookedLogo } from "@/components/branding/hooked-logo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { navItems } from "@/config/navigation";
+import { navGroups } from "@/config/navigation";
 
-export function MobileNavigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+type MobileNavigationProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSearch: () => void;
+};
 
-  const activeItem = navItems.find((item) =>
-    item.items?.some((subItem) => location.pathname.startsWith(subItem.href)),
-  );
+const activeOptions = { exact: true, includeSearch: false };
+
+export function MobileNavigation({
+  open,
+  onOpenChange,
+  onSearch,
+}: MobileNavigationProps) {
+  const pathname = useLocation({ select: (location) => location.pathname });
+
+  function close() {
+    onOpenChange(false);
+  }
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Trigger
         render={
           <Button
-            variant="outline"
+            variant="quiet"
             size="icon"
-            aria-label="Open navigation menu"
-          >
-            <MenuIcon />
-            <span className="sr-only">Open navigation menu</span>
-          </Button>
+            aria-label="Open menu"
+            className="md:hidden"
+          />
         }
-      />
-
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-          <SheetDescription className="sr-only">
-            Navigation menu for the website
-          </SheetDescription>
-
-          <Link
-            to="/"
-            aria-label="Hooked home"
-            className="self-start rounded-lg"
-            onClick={() => setIsOpen(false)}
-          >
-            <HookedLogo className="h-8 w-auto text-foreground" />
-          </Link>
-        </SheetHeader>
-
-        <div className="flex flex-col gap-2 px-4">
-          <Accordion
-            className="flex w-full flex-col gap-2"
-            defaultValue={[activeItem?.title]}
-          >
-            {navItems.map((item, index) => {
-              const showSeparator = index < navItems.length - 1;
-              const ItemIcon = item.icon;
-
-              if (item.items && item.items.length > 0) {
-                return (
-                  <Fragment key={item.title}>
-                    <AccordionItem value={item.title} className="border-b-0">
-                      <AccordionTrigger className="py-3 text-base font-semibold hover:no-underline">
-                        <div className="flex items-center gap-2">
-                          {ItemIcon ? <ItemIcon className="size-5" /> : null}
-                          <span>{item.title}</span>
-                        </div>
-                      </AccordionTrigger>
-                      <AccordionContent className="flex flex-col gap-2 pb-2 pl-4">
-                        {item.items.map((subItem) => (
-                          <Link
-                            key={subItem.href}
-                            to={subItem.href}
-                            onClick={() => setIsOpen(false)}
-                            className="py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-                            activeProps={{
-                              className: "text-foreground font-semibold",
-                            }}
-                          >
-                            {subItem.title}
-                          </Link>
-                        ))}
-                      </AccordionContent>
-                    </AccordionItem>
-                    {showSeparator ? <Separator /> : null}
-                  </Fragment>
-                );
-              }
-
-              if (item.href) {
-                return (
-                  <Fragment key={item.title}>
-                    <Link
-                      to={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="flex w-full items-center gap-2 py-3 text-base font-semibold text-muted-foreground transition-colors hover:text-foreground/80"
-                      activeProps={{
-                        className: "text-foreground",
-                      }}
-                    >
-                      {ItemIcon ? <ItemIcon className="size-5" /> : null}
-                      <span>{item.title}</span>
-                    </Link>
-                    {showSeparator ? <Separator /> : null}
-                  </Fragment>
-                );
-              }
-
-              return (
-                <Fragment key={item.title}>
-                  {showSeparator ? <Separator /> : null}
-                </Fragment>
-              );
-            })}
-          </Accordion>
-        </div>
-      </SheetContent>
-    </Sheet>
+      >
+        <svg viewBox="0 0 24 24" aria-hidden>
+          <path
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            d="M4 8h16M4 16h16"
+          />
+        </svg>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Popup
+          data-menu
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background transition-opacity duration-250 data-ending-style:opacity-0 data-starting-style:opacity-0"
+        >
+          <Dialog.Title className="sr-only">Menu</Dialog.Title>
+          <div className="wrap flex h-(--header-height) items-center justify-between">
+            <Link
+              to="/"
+              aria-label="Hooked home"
+              onClick={close}
+              className="rounded-[10px]"
+            >
+              <HookedLogo className="h-[34px] w-auto" />
+            </Link>
+            <div className="flex gap-[8px]">
+              <Button
+                variant="quiet"
+                size="icon"
+                aria-label="Search"
+                onClick={onSearch}
+              >
+                <SearchIcon />
+              </Button>
+              <Dialog.Close
+                render={
+                  <Button variant="quiet" size="icon" aria-label="Close menu" />
+                }
+              >
+                <svg viewBox="0 0 24 24" aria-hidden className="menu-cross">
+                  <path
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    d="M4 8h16"
+                  />
+                  <path
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    d="M4 16h16"
+                  />
+                </svg>
+              </Dialog.Close>
+            </div>
+          </div>
+          <nav aria-label="Menu" className="wrap grid gap-7.5 pt-7 pb-12">
+            {navGroups.map((group) => (
+              <div key={group.href} className="menu-group">
+                <Link
+                  to={group.href}
+                  onClick={close}
+                  aria-current={
+                    pathname.startsWith(group.basePath) ? "true" : undefined
+                  }
+                  className="inline-block rounded-control text-[clamp(3rem,16vw,5rem)] leading-none font-black tracking-[-0.035em]"
+                >
+                  {group.title}
+                </Link>
+                <ul className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(max(9.5rem,40%),1fr))]">
+                  {group.items.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        to={item.href}
+                        onClick={close}
+                        activeOptions={activeOptions}
+                        className="nav-link flex min-h-11.5 items-center rounded-control text-[1.1875rem] font-semibold"
+                      >
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }

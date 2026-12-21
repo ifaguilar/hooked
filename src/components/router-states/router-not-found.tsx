@@ -1,28 +1,37 @@
-import { Link } from "@tanstack/react-router";
+import { Link, lazyRouteComponent } from "@tanstack/react-router";
+import { SearchIcon } from "lucide-react";
+import { Suspense } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-} from "@/components/ui/empty";
-import { TypographyH1 } from "@/components/ui/typography";
+import { MessagePage } from "@/components/router-states/message-page";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { SearchTrigger } from "@/features/search/components/search-dialog";
+
+const TrendingRow = lazyRouteComponent(
+  () => import("@/components/router-states/trending-row"),
+  "TrendingRow",
+);
 
 export function RouterNotFound() {
   return (
-    <Empty className="min-h-[60svh]">
-      <EmptyHeader>
-        <TypographyH1>Page not found</TypographyH1>
-        <EmptyDescription>
-          The address may be wrong, or the page may have been removed.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Link to="/" className={buttonVariants()}>
-          Go home
-        </Link>
-      </EmptyContent>
-    </Empty>
+    <MessagePage
+      mood="surprised"
+      title="Page not found"
+      text="The address may be wrong, or the page may have been removed."
+      actions={
+        <>
+          <Link to="/" className={buttonVariants()}>
+            Go home
+          </Link>
+          <SearchTrigger render={<Button variant="quiet" />}>
+            <SearchIcon />
+            Search
+          </SearchTrigger>
+        </>
+      }
+    >
+      <Suspense fallback={null}>
+        <TrendingRow />
+      </Suspense>
+    </MessagePage>
   );
 }

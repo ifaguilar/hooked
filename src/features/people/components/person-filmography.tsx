@@ -1,82 +1,124 @@
-import { Link } from "@tanstack/react-router";
+import { Tabs } from "@base-ui/react/tabs";
+import { useRef } from "react";
+import { flushSync } from "react-dom";
 
-import type {
-  FilmographyCredit,
-  FilmographyDepartment,
-} from "@/features/people/types";
+import { CardGrid, CardGridItem } from "@/components/layout/card-grid";
+import { PageSection } from "@/components/layout/page-section";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { Button } from "@/components/ui/button";
+import { MediaCard } from "@/features/media/components/media-card";
+import type { FilmographyGroup } from "@/features/people/types";
+import { useVisitState } from "@/lib/router/use-visit-state";
 
-type PersonFilmographyProps = {
-  departments: FilmographyDepartment[];
+const TITLES_SHOWN = 12;
+const TITLE = "Full filmography";
+
+type FilmographyView = {
+  active: FilmographyGroup["id"];
+  expanded: FilmographyGroup["id"][];
 };
 
-export function PersonFilmography({ departments }: PersonFilmographyProps) {
-  return (
-    <div className="flex flex-col gap-4">
-      {departments.map(({ department, open, credits }) => (
-        <details
-          key={department}
-          open={open}
-          className="rounded-2xl border border-border/20 bg-card/50"
-        >
-          <summary className="cursor-pointer rounded-2xl p-5 font-semibold">
-            {department}{" "}
-            <span className="font-normal text-muted-foreground">
-              ({credits.length})
-            </span>
-          </summary>
+const visits = new Map<string, FilmographyView>();
 
-          <ul className="flex flex-col divide-y divide-border/50 px-5 pb-3">
-            {credits.map((credit) => (
-              <FilmographyRow
-                key={`${credit.mediaType}-${credit.id}`}
-                credit={credit}
-              />
+export function PersonFilmography({ groups }: { groups: FilmographyGroup[] }) {
+  const [firstGroup] = groups;
+  const [view, setView] = useVisitState<FilmographyView>(visits, {
+    active: firstGroup?.id ?? "movies",
+    expanded: [],
+  });
+
+  if (!firstGroup) {
+    return null;
+  }
+
+  function grid(group: FilmographyGroup) {
+    return (
+      <TitleGrid
+        titles={group.titles}
+        showsAll={view.expanded.includes(group.id)}
+        onShowAll={() =>
+          setView({ ...view, expanded: [...view.expanded, group.id] })
+        }
+      />
+    );
+  }
+
+  return (
+    <PageSection>
+      <SectionHeading title={TITLE} />
+      {groups.length === 1 ? (
+        grid(firstGroup)
+      ) : (
+        <Tabs.Root
+          value={view.active}
+          onValueChange={(active: FilmographyGroup["id"]) =>
+            setView({ ...view, active })
+          }
+          className="flex flex-col gap-7 md:gap-10"
+        >
+          <Tabs.List
+            activateOnFocus
+            aria-label={TITLE}
+            className="flex flex-wrap gap-2"
+          >
+            {groups.map(({ id, label, titles }) => (
+              <Tabs.Tab key={id} value={id} className="tab">
+                {label}
+                <span className="hidden font-medium opacity-75 md:inline">
+                  {titles.length}
+                </span>
+              </Tabs.Tab>
             ))}
-          </ul>
-        </details>
-      ))}
-    </div>
+          </Tabs.List>
+          {groups.map((group) => (
+            <Tabs.Panel key={group.id} value={group.id} className="rounded-art">
+              {grid(group)}
+            </Tabs.Panel>
+          ))}
+        </Tabs.Root>
+      )}
+    </PageSection>
   );
 }
 
-function FilmographyRow({ credit }: { credit: FilmographyCredit }) {
-  const details = [
-    credit.roles.join(", "),
-    credit.episodeCount
-      ? `${credit.episodeCount} episode${credit.episodeCount === 1 ? "" : "s"}`
-      : "",
-  ].filter(Boolean);
+type TitleGridProps = {
+  titles: FilmographyGroup["titles"];
+  showsAll: boolean;
+  onShowAll: () => void;
+};
+
+function TitleGrid({ titles, showsAll, onShowAll }: TitleGridProps) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  const shown = showsAll ? titles : titles.slice(0, TITLES_SHOWN);
+
+  function showAll() {
+    flushSync(onShowAll);
+
+    const links = gridRef.current?.querySelectorAll("a");
+
+    links?.[TITLES_SHOWN]?.focus({ preventScroll: true });
+  }
 
   return (
-    <li className="flex items-baseline gap-4 py-2 text-sm">
-      <span className="w-10 shrink-0 text-muted-foreground tabular-nums">
-        {credit.year ?? "—"}
-      </span>
-      <span className="min-w-0">
-        {credit.mediaType === "movie" ? (
-          <Link
-            to="/movies/$movieId"
-            params={{ movieId: credit.id }}
-            className="font-semibold hover:text-primary"
-          >
-            {credit.title}
-          </Link>
-        ) : (
-          <Link
-            to="/tv-shows/$tvShowId"
-            params={{ tvShowId: credit.id }}
-            className="font-semibold hover:text-primary"
-          >
-            {credit.title}
-          </Link>
-        )}
-        {details.length > 0 ? (
-          <span className="text-muted-foreground">
-            {" · "}
-            {details.join(" · ")}
-          </span>
-        ) : null}
-      </span>
-    </li>
+    <div ref={gridRef} className="flex flex-col items-center gap-10">
+      <div className="w-full">
+        <CardGrid>
+          {shown.map((title) => (
+            <CardGridItem key={`${title.type}-${title.id}`}>
+              <MediaCard
+                item={title}
+                section="filmography"
+                sizes="(min-width: 1280px) 16vw, (min-width: 801px) 30vw, 45vw"
+              />
+            </CardGridItem>
+          ))}
+        </CardGrid>
+      </div>
+      {shown.length < titles.length ? (
+        <Button variant="quiet" onClick={showAll}>
+          Show all {titles.length}
+        </Button>
+      ) : null}
+    </div>
   );
 }

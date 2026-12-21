@@ -1,14 +1,16 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
+import { Fragment } from "react";
 
 import { PageContainer } from "@/components/layout/page-container";
-import { PageSection } from "@/components/layout/page-section";
-import { TypographyH2 } from "@/components/ui/typography";
-import { MediaCarousel } from "@/features/media/components/media-carousel";
+import { PictureHold } from "@/components/layout/picture-hold";
+import { MediaRow } from "@/features/media/components/media-row";
 import { personQueries } from "@/features/people/api/queries";
-import { PersonBiography } from "@/features/people/components/person-biography";
+import { PersonBestKnown } from "@/features/people/components/person-best-known";
 import { PersonFilmography } from "@/features/people/components/person-filmography";
-import { PersonHero } from "@/features/people/components/person-hero";
+import { PersonPhotos } from "@/features/people/components/person-photos";
+import { PersonStage } from "@/features/people/components/person-stage";
+import { loadPreview } from "@/lib/router/growing-picture";
 import { pageHead } from "@/lib/seo/page-head";
 import { getTMDBImageUrl } from "@/lib/tmdb/utils/get-tmdb-image-url";
 import { parseTMDBIdParam } from "@/lib/tmdb/utils/route-params";
@@ -23,6 +25,8 @@ export const Route = createFileRoute("/people/$personId")({
     const person = await context.queryClient.ensureQueryData(
       personQueries.details(params.personId),
     );
+
+    await loadPreview(getTMDBImageUrl(person.profilePath, "w185"));
 
     return {
       title: person.name,
@@ -41,29 +45,29 @@ function PersonDetailsPage() {
   const { data: person } = useSuspenseQuery(personQueries.details(personId));
 
   return (
-    <>
-      <PersonHero person={person} />
+    <Fragment key={personId}>
+      <PictureHold enabled={Boolean(person.profilePath)}>
+        <PersonStage person={person} />
 
-      <PageContainer className="lg:px-16">
-        <PageSection>
-          <TypographyH2>Biography</TypographyH2>
-          <PersonBiography name={person.name} paragraphs={person.biography} />
-        </PageSection>
+        <PageContainer className="pt-[clamp(72px,9vw,128px)] md:pt-[clamp(72px,9vw,128px)]">
+          {person.bestKnownFor.length > 0 ? (
+            <PersonBestKnown titles={person.bestKnownFor} />
+          ) : null}
 
-        {person.knownFor.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Known For</TypographyH2>
-            <MediaCarousel items={person.knownFor} label="Known for" />
-          </PageSection>
-        ) : null}
+          {person.photos.length > 0 ? (
+            <PersonPhotos name={person.name} photos={person.photos} />
+          ) : null}
 
-        {person.filmography.length > 0 ? (
-          <PageSection>
-            <TypographyH2>Filmography</TypographyH2>
-            <PersonFilmography departments={person.filmography} />
-          </PageSection>
-        ) : null}
-      </PageContainer>
-    </>
+          <PersonFilmography groups={person.filmography} />
+
+          {person.suggestions && person.suggestions.items.length > 0 ? (
+            <MediaRow
+              title={person.suggestions.title}
+              items={person.suggestions.items}
+            />
+          ) : null}
+        </PageContainer>
+      </PictureHold>
+    </Fragment>
   );
 }

@@ -1,13 +1,30 @@
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 
-// Cards visible when a list opens on a phone (two rows of two): their images
-// load at once, the rest lazily.
-export const PRIORITY_CARD_COUNT = 4;
+import { cn } from "@/utils/cn";
 
-export function CardGrid({ children }: ComponentProps<"div">) {
+export const PRIORITY_CARD_COUNT = 8;
+
+export function CardGrid({ children }: { children: ReactNode }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-x-3.5 gap-y-7 md:grid-cols-6 md:gap-x-5 md:gap-y-10">
       {children}
-    </div>
+    </ul>
+  );
+}
+
+type CardGridItemProps = {
+  wide?: boolean;
+  children: ReactNode;
+};
+
+export function CardGridItem({ wide, children }: CardGridItemProps) {
+  return (
+    <li
+      className={cn(
+        wide ? "col-span-2 md:col-span-3" : "md:col-span-2 xl:col-span-1",
+      )}
+    >
+      {children}
+    </li>
   );
 }

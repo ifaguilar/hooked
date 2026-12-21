@@ -1,72 +1,135 @@
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
-import { FIRST_PAGE, MAX_PAGES } from "@/config/constants";
+import { Link } from "@tanstack/react-router";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import type { ReactNode } from "react";
+
+import { FIRST_PAGE } from "@/config/constants";
 import type { FileRouteTypes } from "@/routeTree.gen";
 import { cn } from "@/utils/cn";
+
+type ListRoute = FileRouteTypes["fullPaths"];
 
 type ListPaginationProps = {
   currentPage: number;
   totalPages: number;
-  from: FileRouteTypes["fullPaths"];
+  from: ListRoute;
 };
 
-type PaginationEntry =
-  | { kind: "page"; page: number }
-  | { kind: "ellipsis"; side: "start" | "end" };
+const ALL_PAGES_LIMIT = 5;
+const EDGE_RUN = 3;
 
-// Up to this many pages show without an ellipsis.
-const ALL_PAGES_LIMIT = 7;
-// Pages shown in a row next to the first or last page.
-const EDGE_RUN = 5;
-// Pages shown on each side of the current one in the middle.
-const SIBLINGS = 1;
+function visiblePages(
+  current: number,
+  total: number,
+  siblings: number,
+): Set<number> {
+  const all = Array.from({ length: total }, (_, index) => index + FIRST_PAGE);
 
-function pageRange(start: number, end: number): PaginationEntry[] {
-  return Array.from({ length: end - start + 1 }, (_, offset) => ({
-    kind: "page",
-    page: start + offset,
+  if (total <= ALL_PAGES_LIMIT) {
+    return new Set(all);
+  }
+
+  const isNearStart = current < EDGE_RUN;
+  const isNearEnd = current > total - EDGE_RUN + 1;
+  const shown = all.filter(
+    (page) =>
+      page === FIRST_PAGE ||
+      page === total ||
+      Math.abs(page - current) <= siblings ||
+      (isNearStart && page <= EDGE_RUN) ||
+      (isNearEnd && page > total - EDGE_RUN),
+  );
+
+  return new Set(shown);
+}
+
+function fillSingleGaps(pages: Set<number>): Set<number> {
+  const filled = [...pages].flatMap((page) => {
+    const next = page + 1;
+
+    return !pages.has(next) && pages.has(next + 1) ? [page, next] : [page];
+  });
+
+  return new Set(filled);
+}
+
+function hasGapBefore(page: number, shown: Set<number>): boolean {
+  return shown.has(page) && page > FIRST_PAGE && !shown.has(page - 1);
+}
+
+type PageEntry = {
+  page: number;
+  onPhone: boolean;
+  onDesktop: boolean;
+  gapOnPhone: boolean;
+  gapOnDesktop: boolean;
+};
+
+function pageEntries(current: number, total: number): PageEntry[] {
+  const phone = visiblePages(current, total, 0);
+  const desktop = fillSingleGaps(visiblePages(current, total, 1));
+  const pages = [...new Set([...phone, ...desktop])].toSorted((a, b) => a - b);
+
+  return pages.map((page) => ({
+    page,
+    onPhone: phone.has(page),
+    onDesktop: desktop.has(page),
+    gapOnPhone: hasGapBefore(page, phone),
+    gapOnDesktop: hasGapBefore(page, desktop),
   }));
 }
 
-function getPaginationItems(
-  currentPage: number,
-  maxPages: number,
-): PaginationEntry[] {
-  if (maxPages <= ALL_PAGES_LIMIT) {
-    return pageRange(FIRST_PAGE, maxPages);
+function visibility(onPhone: boolean, onDesktop: boolean) {
+  return cn(!onPhone && "max-md:hidden", !onDesktop && "md:hidden");
+}
+
+type PageLinkProps = {
+  from: ListRoute;
+  page: number;
+  label: string;
+  isCurrent?: boolean;
+  children: ReactNode;
+};
+
+function PageLink({ from, page, label, isCurrent, children }: PageLinkProps) {
+  return (
+    <Link
+      from={from}
+      to="."
+      search={{ page }}
+      aria-label={label}
+      aria-current={isCurrent ? "page" : undefined}
+      className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-control bg-card px-2 font-bold tabular-nums transition-colors hover:bg-secondary aria-[current=page]:bg-foreground aria-[current=page]:text-background contrast-more:inset-ring-2 contrast-more:inset-ring-white/75 md:h-12 md:min-w-12 md:px-3 forced-colors:border forced-colors:aria-[current=page]:outline-3 forced-colors:aria-[current=page]:-outline-offset-3 forced-colors:aria-[current=page]:outline-[Highlight]"
+    >
+      {children}
+    </Link>
+  );
+}
+
+type PageStepProps = {
+  from: ListRoute;
+  page: number;
+  label: string;
+  isAvailable: boolean;
+  children: ReactNode;
+};
+
+function PageStep({ from, page, label, isAvailable, children }: PageStepProps) {
+  if (isAvailable) {
+    return (
+      <PageLink from={from} page={page} label={label}>
+        {children}
+      </PageLink>
+    );
   }
 
-  const first: PaginationEntry = { kind: "page", page: FIRST_PAGE };
-  const last: PaginationEntry = { kind: "page", page: maxPages };
-  const startEllipsis: PaginationEntry = { kind: "ellipsis", side: "start" };
-  const endEllipsis: PaginationEntry = { kind: "ellipsis", side: "end" };
-
-  if (currentPage < FIRST_PAGE + EDGE_RUN - SIBLINGS) {
-    return [...pageRange(FIRST_PAGE, EDGE_RUN), endEllipsis, last];
-  }
-
-  if (currentPage > maxPages - EDGE_RUN + SIBLINGS) {
-    return [
-      first,
-      startEllipsis,
-      ...pageRange(maxPages - EDGE_RUN + 1, maxPages),
-    ];
-  }
-
-  return [
-    first,
-    startEllipsis,
-    ...pageRange(currentPage - SIBLINGS, currentPage + SIBLINGS),
-    endEllipsis,
-    last,
-  ];
+  return (
+    <span
+      aria-hidden
+      className="flex h-11 min-w-11 items-center justify-center gap-2 px-2 font-bold text-muted-foreground opacity-60 contrast-more:opacity-100 md:h-12 md:px-3"
+    >
+      {children}
+    </span>
+  );
 }
 
 export function ListPagination({
@@ -74,69 +137,64 @@ export function ListPagination({
   totalPages,
   from,
 }: ListPaginationProps) {
-  const maxPages = Math.min(totalPages, MAX_PAGES);
-  const items = getPaginationItems(currentPage, maxPages);
+  if (totalPages <= FIRST_PAGE) {
+    return null;
+  }
 
   return (
-    <Pagination>
-      <PaginationContent className="min-w-0 gap-0.5 sm:gap-1">
-        <PaginationItem className="min-w-0">
-          <PaginationPrevious
-            from={from}
-            to="."
-            search={(prev) => ({
-              ...prev,
-              page: Math.max(FIRST_PAGE, currentPage - 1),
-            })}
-            aria-disabled={currentPage <= FIRST_PAGE}
-            disabled={currentPage <= FIRST_PAGE}
+    <nav
+      aria-label="Pages"
+      className="mt-3 flex flex-wrap items-center justify-center gap-1.5 md:mt-9 md:gap-3"
+    >
+      <PageStep
+        from={from}
+        page={currentPage - 1}
+        label="Previous page"
+        isAvailable={currentPage > FIRST_PAGE}
+      >
+        <ChevronLeftIcon aria-hidden className="size-5" />
+        <span className="max-md:hidden">Previous</span>
+      </PageStep>
+      <ol className="flex flex-wrap items-center justify-center gap-1.5 md:gap-2">
+        {pageEntries(currentPage, totalPages).map((entry) => (
+          <li
+            key={entry.page}
             className={cn(
-              "max-w-full max-sm:w-9 max-sm:px-0!",
-              currentPage <= FIRST_PAGE && "pointer-events-none opacity-50",
+              "flex items-center gap-1.5 md:gap-2",
+              visibility(entry.onPhone, entry.onDesktop),
             )}
-          />
-        </PaginationItem>
-
-        {items.map((item) =>
-          item.kind === "ellipsis" ? (
-            <PaginationItem key={`ellipsis-${item.side}`} className="min-w-0">
-              <PaginationEllipsis className="max-w-full" />
-            </PaginationItem>
-          ) : (
-            <PaginationItem key={item.page} className="min-w-0">
-              <PaginationLink
-                from={from}
-                to="."
-                search={(prev) => ({
-                  ...prev,
-                  page: item.page,
-                })}
-                isActive={currentPage === item.page}
-                className="max-w-full"
+          >
+            {entry.gapOnPhone || entry.gapOnDesktop ? (
+              <span
+                aria-hidden
+                className={cn(
+                  "px-1 text-muted-foreground",
+                  visibility(entry.gapOnPhone, entry.gapOnDesktop),
+                )}
               >
-                {item.page}
-              </PaginationLink>
-            </PaginationItem>
-          ),
-        )}
-
-        <PaginationItem className="min-w-0">
-          <PaginationNext
-            from={from}
-            to="."
-            search={(prev) => ({
-              ...prev,
-              page: Math.min(maxPages, currentPage + 1),
-            })}
-            aria-disabled={currentPage >= maxPages}
-            disabled={currentPage >= maxPages}
-            className={cn(
-              "max-w-full max-sm:w-9 max-sm:px-0!",
-              currentPage >= maxPages && "pointer-events-none opacity-50",
-            )}
-          />
-        </PaginationItem>
-      </PaginationContent>
-    </Pagination>
+                …
+              </span>
+            ) : null}
+            <PageLink
+              from={from}
+              page={entry.page}
+              label={`Page ${entry.page}`}
+              isCurrent={entry.page === currentPage}
+            >
+              {entry.page}
+            </PageLink>
+          </li>
+        ))}
+      </ol>
+      <PageStep
+        from={from}
+        page={currentPage + 1}
+        label="Next page"
+        isAvailable={currentPage < totalPages}
+      >
+        <span className="max-md:hidden">Next</span>
+        <ChevronRightIcon aria-hidden className="size-5" />
+      </PageStep>
+    </nav>
   );
 }

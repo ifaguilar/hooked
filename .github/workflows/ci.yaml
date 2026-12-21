@@ -20,7 +20,6 @@ jobs:
       matrix:
         task: [format:check, lint, build]
     env:
-      # Placeholders: the build never calls TMDB.
       TMDB_API_BASE_URL: https://api.themoviedb.org
       TMDB_API_KEY: ci-placeholder
       VITE_TMDB_IMAGE_BASE_URL: https://image.tmdb.org/t/p/

@@ -1,31 +1,35 @@
-import type { MediaCardItem } from "@/features/media/types";
-import type { MediaType } from "@/lib/tmdb/types/model";
+import type {
+  MediaCardItem,
+  MediaFact,
+  MediaSuggestions,
+} from "@/features/media/types";
 
-export type FilmographyCredit = {
-  mediaType: MediaType;
+export type PersonCardItem = {
   id: number;
-  title: string;
-  year?: string;
-  roles: string[];
-  episodeCount?: number;
+  name: string;
+  profilePath?: string;
+  knownFor?: string;
 };
 
-export type FilmographyDepartment = {
-  department: string;
-  open: boolean;
-  credits: FilmographyCredit[];
+export type BestKnownTitle = MediaCardItem & {
+  backdropPath: string;
+};
+
+export type FilmographyGroup = {
+  id: "movies" | "tv-shows" | "appearances";
+  label: string;
+  titles: MediaCardItem[];
 };
 
 export type PersonPage = {
   id: number;
   name: string;
-  profilePath?: string;
   department: string;
-  born?: { date: string; age?: number; place?: string };
-  died?: { date: string; age?: number };
+  profilePath?: string;
   biography: string[];
-  imdbUrl?: string;
-  homepage?: string;
-  knownFor: MediaCardItem[];
-  filmography: FilmographyDepartment[];
+  facts: MediaFact[];
+  bestKnownFor: BestKnownTitle[];
+  photos: string[];
+  filmography: FilmographyGroup[];
+  suggestions?: MediaSuggestions;
 };

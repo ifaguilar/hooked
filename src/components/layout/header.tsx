@@ -1,33 +1,95 @@
 import { Link } from "@tanstack/react-router";
-import type { ComponentProps } from "react";
+import { SearchIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { HookedLogo } from "@/components/branding/hooked-logo";
 import { DesktopNavigation } from "@/components/navigation/desktop-navigation";
 import { MobileNavigation } from "@/components/navigation/mobile-navigation";
-import { SearchDialog } from "@/features/search/components/search-dialog";
-import { ThemeDropdown } from "@/features/theme/components/theme-dropdown";
+import { Button } from "@/components/ui/button";
+import {
+  SearchDialog,
+  searchHandle,
+  SearchTrigger,
+} from "@/features/search/components/search-dialog";
 
-export function Header(props: ComponentProps<"header">) {
+const SOLID_AFTER_PX = 24;
+
+export function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function update() {
+      setIsScrolled(window.scrollY > SOLID_AFTER_PX);
+    }
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    function openSearch(event: KeyboardEvent) {
+      if (
+        event.key.toLowerCase() !== "k" ||
+        !(event.ctrlKey || event.metaKey) ||
+        event.altKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (
+        searchHandle.isOpen ||
+        document.querySelector('[role="dialog"]:not([data-menu])')
+      ) {
+        return;
+      }
+
+      setIsMenuOpen(false);
+      searchHandle.open(null);
+    }
+
+    window.addEventListener("keydown", openSearch);
+
+    return () => window.removeEventListener("keydown", openSearch);
+  }, []);
+
   return (
     <header
-      {...props}
-      className="sticky inset-x-0 top-0 z-50 border-b border-border/10 bg-background shadow-sm"
+      data-scrolled={isScrolled || undefined}
+      className="site-header sticky inset-x-0 top-0 z-20 transition-colors duration-300 data-scrolled:bg-background"
     >
-      <div className="container mx-auto flex justify-between px-4 py-2">
-        <Link to="/" aria-label="Hooked home" className="rounded-lg">
-          <HookedLogo className="h-8 w-auto text-foreground" />
+      <div className="wrap flex h-(--header-height) items-center gap-10">
+        <Link to="/" aria-label="Hooked home" className="rounded-[10px]">
+          <HookedLogo className="h-[34px] w-auto md:h-[38px]" />
         </Link>
-
-        <div className="hidden lg:block">
-          <DesktopNavigation />
-        </div>
-
-        <div className="flex gap-2">
+        <DesktopNavigation />
+        <div className="ml-auto flex gap-[8px]">
+          <SearchTrigger
+            render={
+              <Button
+                variant="quiet"
+                size="icon"
+                aria-label="Search"
+                aria-keyshortcuts="Control+K Meta+K"
+              />
+            }
+          >
+            <SearchIcon />
+          </SearchTrigger>
+          <MobileNavigation
+            open={isMenuOpen}
+            onOpenChange={setIsMenuOpen}
+            onSearch={() => {
+              setIsMenuOpen(false);
+              searchHandle.open(null);
+            }}
+          />
           <SearchDialog />
-          <ThemeDropdown />
-          <div className="lg:hidden">
-            <MobileNavigation />
-          </div>
         </div>
       </div>
     </header>

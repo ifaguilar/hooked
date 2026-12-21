@@ -3,34 +3,21 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/utils/cn";
 
-const CLAMP_THRESHOLD_CHARS = 500;
+const CLAMP_THRESHOLD_CHARS = 600;
 
 type PersonBiographyProps = {
-  name: string;
   paragraphs: string[];
 };
 
-export function PersonBiography({ name, paragraphs }: PersonBiographyProps) {
+export function PersonBiography({ paragraphs }: PersonBiographyProps) {
   const [expanded, setExpanded] = useState(false);
-
-  if (paragraphs.length === 0) {
-    return (
-      <p className="text-muted-foreground">
-        We don&apos;t have a biography for {name}.
-      </p>
-    );
-  }
-
   const isLong = paragraphs.join(" ").length > CLAMP_THRESHOLD_CHARS;
 
   return (
-    <div className="flex max-w-prose flex-col items-start gap-2">
+    <div className="flex w-full max-w-[62ch] flex-col items-start gap-3 text-pretty wrap-anywhere md:text-lg">
       <div
         id="person-biography"
-        className={cn(
-          "flex flex-col gap-4 leading-relaxed text-muted-foreground",
-          isLong && !expanded && "line-clamp-5",
-        )}
+        className={cn("space-y-4", isLong && !expanded && "line-clamp-7")}
       >
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -40,7 +27,7 @@ export function PersonBiography({ name, paragraphs }: PersonBiographyProps) {
       {isLong ? (
         <Button
           variant="link"
-          className="px-0"
+          size="text"
           aria-expanded={expanded}
           aria-controls="person-biography"
           onClick={() => setExpanded((value) => !value)}

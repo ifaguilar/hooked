@@ -1,13 +1,7 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 
+import { MessagePage } from "@/components/router-states/message-page";
 import { Button, buttonVariants } from "@/components/ui/button";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-} from "@/components/ui/empty";
-import { TypographyH1 } from "@/components/ui/typography";
 
 const RETRY_BUTTON_ID = "router-error-retry";
 
@@ -21,15 +15,13 @@ export function RouterError() {
   }
 
   return (
-    <Empty className="min-h-[60svh]">
-      <EmptyHeader role="alert" className="max-w-lg">
-        <TypographyH1>Something went wrong</TypographyH1>
-        <EmptyDescription>
-          This page couldn&apos;t load. Try again in a moment.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <div className="flex gap-2">
+    <MessagePage
+      mood="sad"
+      title="Something went wrong"
+      text="This page couldn’t load. Try again in a moment."
+      isAlert
+      actions={
+        <>
           <Button
             id={RETRY_BUTTON_ID}
             disabled={isLoading}
@@ -39,11 +31,11 @@ export function RouterError() {
           >
             Try again
           </Button>
-          <Link to="/" className={buttonVariants({ variant: "outline" })}>
+          <Link to="/" className={buttonVariants({ variant: "quiet" })}>
             Go home
           </Link>
-        </div>
-      </EmptyContent>
-    </Empty>
+        </>
+      }
+    />
   );
 }

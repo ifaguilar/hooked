@@ -2,13 +2,14 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ListPage } from "@/components/layout/list-page";
-import { MediaCard } from "@/features/media/components/media-card";
+import { findList } from "@/config/navigation";
+import { MediaList } from "@/features/media/components/media-list";
 import { tvShowQueries } from "@/features/tv-shows/api/queries";
 import { listRouteOptions } from "@/lib/router/list-route-options";
 
 export const Route = createFileRoute("/tv-shows/popular")({
   ...listRouteOptions({
-    title: "Popular TV Shows",
+    title: findList("/tv-shows/popular").list.heading,
     query: tvShowQueries.popular,
   }),
   component: PopularTvShowsPage,
@@ -19,12 +20,11 @@ function PopularTvShowsPage() {
 
   return (
     <ListPage
-      heading="Popular"
-      list={data}
       from={Route.fullPath}
-      renderCard={(media, priority) => (
-        <MediaCard key={media.id} type="tv" media={media} priority={priority} />
-      )}
-    />
+      page={data.page}
+      totalPages={data.totalPages}
+    >
+      <MediaList items={data.items} />
+    </ListPage>
   );
 }
