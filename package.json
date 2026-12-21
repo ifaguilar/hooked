@@ -1,8 +1,21 @@
 {
   "name": "hooked",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "description": "Find your next movie or TV show: what's trending, popular and top rated, with trailers, where to watch in your country, and the people behind them. Data from TMDB.",
+  "keywords": [
+    "base-ui",
+    "movies",
+    "netlify",
+    "oxc",
+    "react",
+    "server-side-rendering",
+    "tailwindcss",
+    "tanstack-query",
+    "tanstack-start",
+    "tmdb-api",
+    "tv-shows",
+    "typescript"
+  ],
   "license": "MIT",
   "author": "Isaac Aguilar",
   "type": "module",
