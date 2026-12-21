@@ -8,3 +8,9 @@ NODE_VERSION = "26"
 [dev]
 command = "vite dev"
 port = 3000
+
+[[redirects]]
+from = "https://ifaguilar-hooked.netlify.app/*"
+to = "https://hooked.isaacaguilar.dev/:splat"
+status = 301
+force = true
